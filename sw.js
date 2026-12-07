@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'planner-2027-v3';
+const CACHE_VERSION = 'planner-2027-v4';
 const HTML_CACHE = CACHE_VERSION + '-html';
 const ASSETS_CACHE = CACHE_VERSION + '-assets';
 
@@ -25,7 +25,6 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Navigation HTML : network-first avec timeout
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')){
     event.respondWith(
       Promise.race([
@@ -40,7 +39,6 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Fonts Google : cache-first
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com'){
     event.respondWith(
       caches.match(req).then(cached => {
@@ -57,7 +55,6 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Autres : cache-first + runtime cache
   event.respondWith(
     caches.match(req).then(cached => {
       if (cached) return cached;
