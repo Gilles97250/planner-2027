@@ -1,11 +1,11 @@
 {
   "name": "Planner 2027 · Student Edition",
   "short_name": "Planner 27",
-  "description": "Planner digital esthétique pour étudiants — calendrier, contacts, habitudes, objectifs, notes, annotations au stylet, plein écran. 100% hors ligne.",
+  "description": "Planner digital esthétique pour étudiants — calendrier, contacts, habitudes, objectifs, notes, annotations au stylet. 100% hors ligne.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#fdf6f4",
   "theme_color": "#f4e4e1",
@@ -15,4 +15,4 @@
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
-} 
+}
