@@ -1,7 +1,7 @@
 {
   "name": "Planner 2027 · Student Edition",
   "short_name": "Planner 27",
-  "description": "Planner digital esthétique pour étudiants — calendrier, contacts, habitudes, objectifs, notes. 100% hors ligne.",
+  "description": "Planner digital esthétique pour étudiants — calendrier, contacts, habitudes, objectifs, notes, annotations au stylet. 100% hors ligne.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
