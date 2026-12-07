@@ -688,36 +688,7 @@
   .purge-contact .pc-name{ font-weight:500; }
   .purge-contact .pc-detail{ font-size:11.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
-  /* ===== TOP BAR MOBILE ===== */
-  .top-bar{
-    display:none; position:fixed; top:0; left:0; right:0;
-    height:calc(54px + env(safe-area-inset-top));
-    padding-top:env(safe-area-inset-top);
-    padding-left:max(16px,calc(16px + env(safe-area-inset-left)));
-    padding-right:max(16px,calc(16px + env(safe-area-inset-right)));
-    background:var(--sidebar-bg); color:#fff; z-index:300;
-    align-items:center; justify-content:space-between;
-    backdrop-filter:saturate(180%) blur(20px);
-    -webkit-backdrop-filter:saturate(180%) blur(20px);
-    border-bottom:1px solid rgba(255,255,255,.08);
-  }
-  .top-bar .tb-brand{ display:flex; align-items:center; gap:10px; font-family:'Cormorant Garamond',Georgia,serif; font-size:18px; font-weight:500; letter-spacing:.02em; }
-  .top-bar .tb-brand-mark{
-    width:32px; height:32px; border-radius:10px;
-    background:linear-gradient(135deg,var(--accent),var(--accent-strong));
-    display:grid; place-items:center; font-size:14px; font-weight:700;
-    font-family:'Cormorant Garamond',Georgia,serif;
-  }
-  .top-bar .tb-page-title{ font-size:12px; color:rgba(255,255,255,.55); margin-left:8px; font-family:'JetBrains Mono',monospace; letter-spacing:.04em; }
-  .top-bar .tb-menu{
-    width:44px; height:44px; border-radius:12px;
-    background:rgba(255,255,255,.08); border:none; color:#fff;
-    font-size:20px; display:grid; place-items:center;
-    cursor:pointer; touch-action:manipulation;
-  }
-  .top-bar .tb-menu:active{ background:rgba(255,255,255,.2); }
-
-  /* ===== MOBILE NAV ===== */
+  /* ===== MOBILE NAV (bas uniquement, plus de barre haut) ===== */
   .mobile-nav{
     display:none; position:fixed; bottom:0; left:0; right:0;
     height:calc(60px + env(safe-area-inset-bottom));
@@ -727,6 +698,7 @@
     z-index:100; justify-content:space-around; align-items:stretch;
     backdrop-filter:saturate(180%) blur(20px);
     -webkit-backdrop-filter:saturate(180%) blur(20px);
+    transition: transform .35s cubic-bezier(.32,.72,0,1), opacity .28s ease;
   }
   .mobile-nav-btn{
     flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -1013,7 +985,7 @@
     .annotation-hint { display: none; }
   }
 
-  /* ===== PLEIN ÉCRAN & AUTO-HIDE ===== */
+  /* ===== PLEIN ÉCRAN & AUTO-HIDE (bottom nav uniquement) ===== */
   html:fullscreen,
   html:-webkit-full-screen {
     background: var(--bg);
@@ -1024,23 +996,12 @@
     overflow: auto;
   }
 
-  .top-bar,
-  .mobile-nav {
-    transition: transform .35s cubic-bezier(.32,.72,0,1), opacity .28s ease;
-  }
-
-  body.nav-hidden .top-bar {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
   body.nav-hidden .mobile-nav {
     transform: translateY(100%);
     opacity: 0;
   }
 
-  body.overlay-open .top-bar,
   body.overlay-open .mobile-nav,
-  body.annotating .top-bar,
   body.annotating .mobile-nav {
     transform: none !important;
     opacity: 1 !important;
@@ -1054,10 +1015,14 @@
   @media (max-width:1000px){ .day-grid{ grid-template-columns:1fr; } .week-grid{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:900px){
     .sidebar{ display:none !important; }
-    .top-bar{ display:flex !important; }
     .mobile-nav{ display:flex !important; }
     .app{ flex-direction:column; padding-bottom:calc(60px + env(safe-area-inset-bottom) + 8px); }
-    .content{ padding-top:calc(68px + env(safe-area-inset-top)) !important; padding-left:calc(18px + env(safe-area-inset-left)); padding-right:calc(18px + env(safe-area-inset-right)); padding-bottom:18px; }
+    .content{
+      padding-top:calc(20px + env(safe-area-inset-top)) !important;
+      padding-left:calc(18px + env(safe-area-inset-left));
+      padding-right:calc(18px + env(safe-area-inset-right));
+      padding-bottom:18px;
+    }
     .section-head{ padding-bottom:14px; margin-bottom:18px; }
     .section-head h2{ font-size:34px; }
     .day{ min-height:60px; padding:7px 9px 7px 20px; border-radius:10px; }
@@ -1095,11 +1060,10 @@
     .mobile-nav{ height:calc(48px + env(safe-area-inset-bottom)); }
     .mobile-nav-btn{ flex-direction:row; gap:5px; font-size:10px; }
     .mobile-nav-btn .mn-icon{ font-size:16px; }
-    .content{ padding-top:calc(60px + env(safe-area-inset-top)) !important; }
+    .content{ padding-top:calc(16px + env(safe-area-inset-top)) !important; }
   }
   @supports (-webkit-touch-callout:none){
     @media (display-mode:standalone){
-      .top-bar{ display:flex !important; }
       .mobile-nav{ display:flex !important; }
     }
   }
@@ -1108,7 +1072,6 @@
     .sidebar{ grid-column:1; grid-row:1; height:100dvh; position:sticky; top:0; display:flex !important; }
     .content{ grid-column:2; grid-row:1; overflow-y:auto; height:100dvh; }
     .mobile-nav{ display:none !important; }
-    .top-bar{ display:none !important; }
     .mobile-sheet{ display:none !important; }
   }
 
@@ -1116,7 +1079,7 @@
   @media print {
     @page { size: A4; margin: 12mm; }
 
-    .sidebar, .top-bar, .mobile-nav, .mobile-sheet,
+    .sidebar, .mobile-nav, .mobile-sheet,
     .theme-picker, .sidebar-tools, .nav-pills, .nav-btn, .btn,
     .holiday-bar, .holiday-toggles, .holiday-legend,
     .contacts-toolbar, .alpha-tabs, .contact-del, .contact-select,
@@ -1125,7 +1088,7 @@
     #add-vacation-btn, #reset-calendar-btn, #pdf-sections,
     .search-input, .section-head .eyebrow,
     .offline-badge, .update-banner, .install-banner,
-    #tb-menu-btn, #tb-page-title, .cover-deco, .cover-deco-2,
+    .cover-deco, .cover-deco-2,
     .mobile-nav-btn, .annotation-toggle, .annotation-toolbar, .annotation-hint,
     #annotation-canvas, .pref-row { display: none !important; }
 
@@ -1171,15 +1134,6 @@
 </head>
 <body>
 
-<div class="top-bar" id="top-bar">
-  <div class="tb-brand">
-    <span class="tb-brand-mark">27</span>
-    <span>Planner</span>
-    <span class="tb-page-title" id="tb-page-title"></span>
-  </div>
-  <button class="tb-menu" id="tb-menu-btn" aria-label="Menu">☰</button>
-</div>
-
 <div class="offline-badge" id="offline-badge"><span class="dot"></span><span>Hors ligne</span></div>
 <div class="update-banner" id="update-banner">
   <span class="ub-text">Nouvelle version disponible</span>
@@ -1216,7 +1170,7 @@
         <span class="tool-icon">⛶</span>
         <span class="tool-label">Plein écran</span>
       </button>
-      <label class="sidebar-tool" title="Masquer les barres au défilement">
+      <label class="sidebar-tool" title="Masquer la barre au défilement">
         <input type="checkbox" id="auto-hide-toggle">
         <span class="tool-label">Auto-masquer</span>
       </label>
@@ -1417,7 +1371,7 @@
       <div class="mobile-sheet-months" id="ms-grid-months"></div>
       <div class="mobile-sheet-section-title">Préférences</div>
       <div class="pref-row">
-        <span>Masquer les barres au défilement</span>
+        <span>Masquer la barre au défilement</span>
         <label class="holiday-toggle" style="gap: 0;">
           <input type="checkbox" id="auto-hide-toggle-mobile">
           <span class="toggle-track"><span class="toggle-thumb"></span></span>
@@ -2740,7 +2694,7 @@
     updateState();
   }
 
-  /* ============ AUTO-HIDE DES NAVS ============ */
+  /* ============ AUTO-HIDE (bottom nav uniquement) ============ */
   let autoHideEnabled = store.get('autoHide', true);
   let lastScrollY = 0;
   let navHideTimer = null;
@@ -2853,7 +2807,7 @@
       const k = localStorage.key(i);
       if (k && k.startsWith('p2027_')) data[k] = localStorage.getItem(k);
     }
-    data['_meta'] = { exported: new Date().toISOString(), app:'Planner 2027 Student', version:11 };
+    data['_meta'] = { exported: new Date().toISOString(), app:'Planner 2027 Student', version:12 };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -2891,18 +2845,8 @@
     if (id === 'page-contacts') renderContacts();
     if (id === 'page-calendar'){ renderHolidaysEditor(); renderVacationsEditor(); }
     if (id === 'page-search') setTimeout(() => document.getElementById('global-search').focus(), 120);
-    updateTopBarTitle(id);
     setTimeout(refreshCanvasIfActive, 100);
     if (window.__showNavs) window.__showNavs();
-  }
-
-  function updateTopBarTitle(id){
-    const el = document.getElementById('tb-page-title');
-    if (!el) return;
-    const map = { 'page-cover':'Accueil','page-search':'Recherche','page-year':'Vue annuelle','page-week':'Semaine','page-day':'Jour','page-habits':'Habitudes','page-goals':'Objectifs','page-contacts':'Contacts','page-notes':'Notes','page-calendar':'Calendrier','page-pdf':'Impression','page-data':'Données' };
-    if (map[id]){ el.textContent = '· ' + map[id]; return; }
-    const m = id.match(/^page-m(\d+)$/);
-    if (m) el.textContent = '· ' + MONTHS[parseInt(m[1])];
   }
 
   document.addEventListener('click', e => {
@@ -2969,7 +2913,6 @@
     const sheetMain = document.getElementById('ms-grid-main');
     const sheetMonths = document.getElementById('ms-grid-months');
     const mobileNav = document.getElementById('mobile-nav');
-    const menuBtn = document.getElementById('tb-menu-btn');
     if (!sheet || !sheetMain || !mobileNav) return;
 
     const sheetItems = [
@@ -2995,7 +2938,6 @@
       if (btn.dataset.mnav === '__more') openSheet();
       else showPage(btn.dataset.mnav);
     });
-    if (menuBtn) menuBtn.addEventListener('click', openSheet);
     sheet.addEventListener('click', e => {
       if (e.target.closest('[data-mclose]')){ closeSheet(); return; }
       const btn = e.target.closest('[data-mnav]');
