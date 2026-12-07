@@ -1725,12 +1725,61 @@
   }
   window.addEventListener('afterprint', cleanupPrint);
   document.getElementById('pdf-generate').onclick = () => {
-    const selected = PDF_SECTIONS.filter(s => s.checked);
-    if (selected.length === 0){ alert('Sélectionnez au moins une section.'); return; }
-    const pages = selected.map(s => document.getElementById(s.id)).filter(Boolean);
-    pages.forEach((p, i) => { p.classList.add('print-include'); p.style.pageBreakAfter = (i === pages.length-1) ? 'auto' : 'always'; });
-    setTimeout(() => { window.print(); setTimeout(cleanupPrint, 300); }, 60);
+  const selected = PDF_SECTIONS.filter(s => s.checked);
+  if (selected.length === 0){
+    alert('Sélectionnez au moins une section à imprimer.');
+    return;
+  }
+
+  const pages = selected.map(s => document.getElementById(s.id)).filter(Boolean);
+  if (pages.length === 0){
+    alert('Aucune section valide à imprimer.');
+    return;
+  }
+
+  // 1. Appliquer les classes AVANT l'impression
+  pages.forEach((p, i) => {
+    p.classList.add('print-include');
+    p.style.pageBreakAfter = (i === pages.length - 1) ? 'auto' : 'always';
+    p.style.breakAfter = (i === pages.length - 1) ? 'auto' : 'page';
+  });
+
+  // 2. Forcer le navigateur à recalculer les styles (crucial !)
+  void document.body.offsetHeight;
+
+  // 3. Nettoyage idempotent
+  let cleaned = false;
+  const doCleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    window.removeEventListener('afterprint', doCleanup);
+    pages.forEach(p => {
+      p.classList.remove('print-include');
+      p.style.pageBreakAfter = '';
+      p.style.breakAfter = '';
+    });
   };
+
+  // 4. Écouter afterprint (se déclenche après fermeture du dialogue)
+  window.addEventListener('afterprint', doCleanup, { once: true });
+
+  // 5. IMPORTANT : appel SYNCHRONE (requis pour iOS Safari)
+  try {
+    window.print();
+  } catch (err) {
+    console.warn('Impression impossible :', err);
+    doCleanup();
+    alert(
+      'L\'impression n\'a pas pu être lancée.\n\n' +
+      'Sur iPhone : dans Safari, appuyez sur le bouton Partager → « Imprimer » ' +
+      'ou → « Options » → « PDF ».'
+    );
+    return;
+  }
+
+  // 6. Nettoyage de secours si afterprint ne se déclenche pas
+  setTimeout(doCleanup, 60000);
+};
   document.getElementById('pdf-select-all').onclick = () => { PDF_SECTIONS.forEach(s => s.checked = true); renderPdfSections(); };
   document.getElementById('pdf-select-none').onclick = () => { PDF_SECTIONS.forEach(s => s.checked = false); renderPdfSections(); };
 
