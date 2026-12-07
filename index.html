@@ -82,7 +82,7 @@
   .app{ display:flex; min-height:100vh; }
   @supports (height:100dvh){ html,body{ height:100dvh; } .sidebar{ height:100dvh; } }
 
-  /* ===== SIDEBAR (desktop) ===== */
+  /* ===== SIDEBAR ===== */
   .sidebar{
     width:250px; flex:0 0 250px;
     background:var(--sidebar-bg); color:var(--sidebar-text);
@@ -93,22 +93,11 @@
   .sidebar::-webkit-scrollbar{ width:6px; }
   .sidebar::-webkit-scrollbar-thumb{ background:var(--sidebar-hover); border-radius:3px; }
   .brand{ display:flex; align-items:center; gap:11px; padding:0 8px 16px; }
-  .brand-mark{
-    width:38px;height:38px;flex:0 0 38px; display:grid;place-items:center;border-radius:11px;
-    background:var(--accent); color:#fff; font-family:'Cormorant Garamond',Georgia,serif;
-    font-size:17px; font-weight:600;
-  }
+  .brand-mark{ width:38px;height:38px;flex:0 0 38px; display:grid;place-items:center;border-radius:11px; background:var(--accent); color:#fff; font-family:'Cormorant Garamond',Georgia,serif; font-size:17px; font-weight:600; }
   .brand strong{ display:block; color:#f3efe7; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
   .brand small{ display:block; font-size:10.5px; color:#8e877b; letter-spacing:.18em; }
-  .theme-picker{
-    display:flex; gap:8px; padding:4px 12px 14px; flex-wrap:wrap;
-    border-bottom:1px solid rgba(255,255,255,.08); margin-bottom:8px;
-  }
-  .theme-dot{
-    width:18px;height:18px;border-radius:50%;border:2px solid transparent;padding:0;
-    transition:transform .15s; outline:2px solid transparent; outline-offset:2px;
-    touch-action:manipulation;
-  }
+  .theme-picker{ display:flex; gap:8px; padding:4px 12px 14px; flex-wrap:wrap; border-bottom:1px solid rgba(255,255,255,.08); margin-bottom:8px; }
+  .theme-dot{ width:18px;height:18px;border-radius:50%;border:2px solid transparent;padding:0; transition:transform .15s; outline:2px solid transparent; outline-offset:2px; touch-action:manipulation; }
   .theme-dot:hover{ transform:scale(1.2); }
   .theme-dot.active{ outline-color:rgba(255,255,255,.4); }
   .theme-dot[data-theme="nature"]{ background:#4a6b52; }
@@ -119,12 +108,7 @@
   .theme-dot[data-theme="dark"]{ background:#7fb88a; }
   .nav-main,.nav-months{ display:flex; flex-direction:column; gap:1px; }
   .nav-label{ margin:14px 0 6px; padding:0 12px; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:#6f6a60; font-weight:600; }
-  .tab{
-    display:block; width:100%; text-align:left; background:none; border:none;
-    color:var(--sidebar-text); padding:8px 12px; border-radius:9px;
-    font-size:13.5px; transition:background .15s,color .15s;
-    touch-action:manipulation;
-  }
+  .tab{ display:block; width:100%; text-align:left; background:none; border:none; color:var(--sidebar-text); padding:8px 12px; border-radius:9px; font-size:13.5px; transition:background .15s,color .15s; touch-action:manipulation; }
   .tab:hover{ color:#fff; background:var(--sidebar-hover); }
   .tab.active{ background:var(--accent); color:#fff; font-weight:500; }
 
@@ -145,11 +129,7 @@
   .focus-field input:focus{ border-bottom-color:var(--accent); }
   .cover-actions{ display:flex; gap:12px; flex-wrap:wrap; }
 
-  .btn{
-    font-size:13.5px; font-weight:500; letter-spacing:.03em;
-    padding:11px 22px; border-radius:999px; border:1px solid var(--accent);
-    background:var(--accent); color:#fff; transition:.18s; touch-action:manipulation;
-  }
+  .btn{ font-size:13.5px; font-weight:500; letter-spacing:.03em; padding:11px 22px; border-radius:999px; border:1px solid var(--accent); background:var(--accent); color:#fff; transition:.18s; touch-action:manipulation; }
   .btn:hover{ background:var(--accent-strong); border-color:var(--accent-strong); transform:translateY(-1px); }
   .btn.ghost{ background:transparent; color:var(--accent); }
   .btn.ghost:hover{ background:var(--accent-soft); }
@@ -181,11 +161,7 @@
   .cal-head{ display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin-bottom:8px; }
   .cal-head-cell{ text-align:center; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:600; }
   .cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
-  .day{
-    position:relative; min-height:92px; background:var(--surface); border:1px solid var(--line);
-    border-radius:11px; padding:9px 11px 9px 20px; text-align:left; color:inherit;
-    transition:.15s; touch-action:manipulation;
-  }
+  .day{ position:relative; min-height:92px; background:var(--surface); border:1px solid var(--line); border-radius:11px; padding:9px 11px 9px 20px; text-align:left; color:inherit; transition:.15s; touch-action:manipulation; }
   .day:hover{ border-color:var(--accent); transform:translateY(-1px); }
   .day.out{ color:#cdc6b9; background:transparent; border-color:transparent; pointer-events:none; }
   .day.marked{ background:var(--accent-soft); border-color:var(--accent); }
@@ -206,14 +182,13 @@
   .day-banners{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
   .day-banners .day-holiday-banner{ margin:0; }
 
-  /* ===== PANELS / CARDS ===== */
+  /* ===== CARDS ===== */
   .panels{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:28px; }
   .card{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px 24px; }
   .card h3{ font-family:'Cormorant Garamond',Georgia,serif; font-size:20px; font-weight:500; margin:0 0 14px; }
   .card p.help{ color:var(--muted); margin:0 0 16px; font-size:13.5px; line-height:1.6; }
   .card textarea{ width:100%; min-height:150px; border:none; background:transparent; resize:vertical; font-size:14px; line-height:1.65; outline:none; padding:0; }
   .card textarea::placeholder{ color:var(--line-strong); }
-
   .goal{ display:flex; align-items:center; gap:11px; padding:8px 0; border-bottom:1px dashed var(--line); }
   .goal:last-child{ border-bottom:none; }
   .goal input[type="checkbox"]{ width:16px; height:16px; flex:0 0 16px; accent-color:var(--accent); cursor:pointer; }
@@ -288,13 +263,11 @@
   .contacts-toolbar input[type="search"]:focus{ border-color:var(--accent); }
   .selection-bar{ display:flex; align-items:center; gap:10px; padding:8px 14px; background:var(--accent-soft); border-radius:99px; font-size:12.5px; font-weight:500; color:var(--accent-strong); }
   .selection-bar .sel-link{ background:none; border:none; color:var(--accent); font-size:12.5px; font-weight:600; padding:2px 4px; text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
-
   .alpha-tabs{ display:flex; flex-wrap:wrap; gap:4px; margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--line); }
   .alpha-tab{ min-width:30px; height:30px; padding:0 8px; border-radius:6px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font-size:12px; font-weight:600; transition:.15s; touch-action:manipulation; }
   .alpha-tab:hover{ border-color:var(--accent); color:var(--accent); }
   .alpha-tab.active{ background:var(--accent); color:#fff; border-color:var(--accent); }
   .alpha-tab.empty{ opacity:.35; }
-
   .contact-card{ position:relative; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px 16px 56px; margin-bottom:12px; transition:border-color .15s,background .15s; }
   .contact-card:hover{ border-color:var(--line-strong); }
   .contact-card.selected{ background:var(--accent-soft); border-color:var(--accent); }
@@ -349,7 +322,7 @@
   .cal-del{ width:26px; height:26px; border-radius:50%; border:none; background:transparent; color:var(--muted); font-size:16px; display:grid; place-items:center; }
   .cal-del:hover{ background:var(--accent-soft); color:var(--accent-strong); }
 
-  /* ===== MODALS (doublons / purge) ===== */
+  /* ===== MODALS ===== */
   .duplicate-modal{ position:fixed; inset:0; z-index:600; display:none; align-items:center; justify-content:center; padding:20px; }
   .duplicate-modal.open{ display:flex; }
   .duplicate-overlay{ position:absolute; inset:0; background:rgba(0,0,0,.5); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
@@ -371,42 +344,17 @@
   .purge-contact .pc-name{ font-weight:500; }
   .purge-contact .pc-detail{ font-size:11.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
-  /* ===== TOP BAR (mobile) ===== */
-  .top-bar{
-    display:none; position:fixed; top:0; left:0; right:0;
-    height:calc(52px + var(--safe-top)); padding-top:var(--safe-top);
-    padding-left:max(12px,calc(12px + var(--safe-left)));
-    padding-right:max(12px,calc(12px + var(--safe-right)));
-    background:var(--sidebar-bg); color:#fff; z-index:300;
-    align-items:center; justify-content:space-between;
-    backdrop-filter:saturate(180%) blur(20px);
-    -webkit-backdrop-filter:saturate(180%) blur(20px);
-    border-bottom:1px solid rgba(255,255,255,.08);
-  }
+  /* ===== TOP BAR ===== */
+  .top-bar{ display:none; position:fixed; top:0; left:0; right:0; height:calc(52px + var(--safe-top)); padding-top:var(--safe-top); padding-left:max(12px,calc(12px + var(--safe-left))); padding-right:max(12px,calc(12px + var(--safe-right))); background:var(--sidebar-bg); color:#fff; z-index:300; align-items:center; justify-content:space-between; backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(255,255,255,.08); }
   .top-bar .tb-brand{ display:flex; align-items:center; gap:10px; font-family:'Cormorant Garamond',Georgia,serif; font-size:17px; font-weight:500; letter-spacing:.03em; }
   .top-bar .tb-brand-mark{ width:30px; height:30px; border-radius:8px; background:var(--accent); display:grid; place-items:center; font-size:13px; font-weight:600; font-family:'Cormorant Garamond',Georgia,serif; }
   .top-bar .tb-page-title{ font-size:13px; color:rgba(255,255,255,.6); margin-left:6px; }
   .top-bar .tb-menu{ width:44px; height:44px; border-radius:10px; background:rgba(255,255,255,.08); border:none; color:#fff; font-size:20px; display:grid; place-items:center; cursor:pointer; touch-action:manipulation; }
   .top-bar .tb-menu:active{ background:rgba(255,255,255,.2); }
 
-  /* ===== MOBILE NAV (bottom) ===== */
-  .mobile-nav{
-    display:none; position:fixed; bottom:0; left:0; right:0;
-    height:calc(58px + var(--safe-bottom));
-    padding-bottom:var(--safe-bottom);
-    padding-left:var(--safe-left); padding-right:var(--safe-right);
-    background:var(--sidebar-bg); border-top:1px solid rgba(255,255,255,.08);
-    z-index:100; justify-content:space-around; align-items:stretch;
-    backdrop-filter:saturate(180%) blur(20px);
-    -webkit-backdrop-filter:saturate(180%) blur(20px);
-  }
-  .mobile-nav-btn{
-    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:2px; padding:6px 4px; background:none; border:none;
-    color:var(--sidebar-text); font-family:inherit; font-size:10px; font-weight:500;
-    letter-spacing:.02em; min-height:44px; cursor:pointer; transition:color .15s;
-    touch-action:manipulation;
-  }
+  /* ===== MOBILE NAV ===== */
+  .mobile-nav{ display:none; position:fixed; bottom:0; left:0; right:0; height:calc(58px + var(--safe-bottom)); padding-bottom:var(--safe-bottom); padding-left:var(--safe-left); padding-right:var(--safe-right); background:var(--sidebar-bg); border-top:1px solid rgba(255,255,255,.08); z-index:100; justify-content:space-around; align-items:stretch; backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); }
+  .mobile-nav-btn{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:6px 4px; background:none; border:none; color:var(--sidebar-text); font-family:inherit; font-size:10px; font-weight:500; letter-spacing:.02em; min-height:44px; cursor:pointer; transition:color .15s; touch-action:manipulation; }
   .mobile-nav-btn:active{ opacity:.6; }
   .mobile-nav-btn .mn-icon{ font-size:20px; line-height:1; display:block; }
   .mobile-nav-btn.active{ color:var(--accent); }
@@ -416,16 +364,7 @@
   .mobile-sheet.open{ display:block; }
   .mobile-sheet-overlay{ position:absolute; inset:0; background:rgba(0,0,0,.4); opacity:0; transition:opacity .25s; backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px); pointer-events:auto; }
   .mobile-sheet.open .mobile-sheet-overlay{ opacity:1; }
-  .mobile-sheet-content{
-    position:absolute; bottom:0; left:0; right:0;
-    background:var(--surface); border-radius:20px 20px 0 0;
-    padding:12px 16px calc(20px + var(--safe-bottom)) 16px;
-    padding-left:calc(16px + var(--safe-left));
-    padding-right:calc(16px + var(--safe-right));
-    max-height:80vh; overflow-y:auto; -webkit-overflow-scrolling:touch;
-    transform:translateY(100%); transition:transform .3s cubic-bezier(.32,.72,0,1);
-    pointer-events:auto; color:var(--ink);
-  }
+  .mobile-sheet-content{ position:absolute; bottom:0; left:0; right:0; background:var(--surface); border-radius:20px 20px 0 0; padding:12px 16px calc(20px + var(--safe-bottom)) 16px; padding-left:calc(16px + var(--safe-left)); padding-right:calc(16px + var(--safe-right)); max-height:80vh; overflow-y:auto; -webkit-overflow-scrolling:touch; transform:translateY(100%); transition:transform .3s cubic-bezier(.32,.72,0,1); pointer-events:auto; color:var(--ink); }
   .mobile-sheet.open .mobile-sheet-content{ transform:translateY(0); }
   .mobile-sheet-handle{ width:36px; height:5px; background:var(--line-strong); border-radius:3px; margin:0 auto 14px; }
   .mobile-sheet h3{ font-family:'Cormorant Garamond',Georgia,serif; font-size:22px; font-weight:500; margin:0 0 14px; color:var(--ink); }
@@ -439,13 +378,11 @@
   .mobile-sheet-month{ padding:10px 6px; background:var(--bg); border:1px solid var(--line); border-radius:8px; font-size:12px; font-weight:500; color:var(--ink); cursor:pointer; text-align:center; min-height:40px; touch-action:manipulation; }
   .mobile-sheet-month:active{ background:var(--accent-soft); }
 
-  /* ===== BADGE HORS LIGNE ===== */
+  /* ===== BADGES / BANNERS ===== */
   .offline-badge{ position:fixed; top:calc(12px + var(--safe-top)); right:calc(12px + var(--safe-right)); z-index:400; display:inline-flex; align-items:center; gap:8px; padding:8px 14px; background:var(--surface); border:1px solid var(--line-strong); border-radius:99px; font-size:12px; font-weight:500; color:var(--ink); box-shadow:0 4px 16px rgba(0,0,0,.12); transform:translateY(-80px); opacity:0; transition:transform .3s,opacity .3s; pointer-events:none; }
   .offline-badge.visible{ transform:translateY(0); opacity:1; }
   .offline-badge .dot{ width:8px; height:8px; border-radius:50%; background:#c4654a; flex:0 0 8px; animation:pulse 1.6s infinite; }
   @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.4; } }
-
-  /* ===== UPDATE BANNER ===== */
   .update-banner{ position:fixed; bottom:calc(20px + var(--safe-bottom)); left:50%; transform:translate(-50%,200%); z-index:500; display:flex; align-items:center; justify-content:center; gap:12px; padding:12px 20px; padding-left:max(20px,calc(20px + var(--safe-left))); padding-right:max(20px,calc(20px + var(--safe-right))); background:var(--accent); color:#fff; border-radius:16px; font-size:13.5px; font-weight:500; line-height:1.35; box-shadow:0 8px 28px rgba(0,0,0,.28); transition:transform .4s cubic-bezier(.32,.72,0,1); width:max-content; max-width:min(calc(100vw - 32px),480px); flex-wrap:wrap; pointer-events:auto; }
   .update-banner.visible{ transform:translate(-50%,0); }
   .update-banner .ub-text{ flex:1 1 auto; min-width:0; text-align:center; overflow-wrap:anywhere; }
@@ -463,7 +400,6 @@
   }
   @media (prefers-reduced-motion:reduce){ .update-banner,.offline-badge{ transition:none; } .offline-badge .dot{ animation:none; } }
 
-  /* ===== INSTALL BANNER ===== */
   .install-banner{ position:fixed; bottom:calc(80px + var(--safe-bottom)); left:50%; transform:translate(-50%,200%); z-index:450; background:var(--surface); border:1px solid var(--line-strong); border-radius:16px; padding:14px 18px; box-shadow:0 8px 32px rgba(0,0,0,.15); max-width:calc(100vw - 32px); width:340px; transition:transform .4s cubic-bezier(.32,.72,0,1); color:var(--ink); }
   .install-banner.visible{ transform:translate(-50%,0); }
   .install-banner h4{ font-family:'Cormorant Garamond',Georgia,serif; font-size:18px; font-weight:500; margin:0 0 6px; }
@@ -476,7 +412,6 @@
 
   /* ===== RESPONSIVE ===== */
   @media (max-width:1000px){ .day-grid{ grid-template-columns:1fr; } .week-grid{ grid-template-columns:repeat(2,1fr); } }
-
   @media (max-width:900px){
     .sidebar{ display:none !important; }
     .top-bar{ display:flex !important; }
@@ -505,36 +440,29 @@
     .stats-grid{ grid-template-columns:1fr 1fr; }
     .contacts-toolbar .btn{ padding:9px 14px; font-size:12.5px; }
   }
-
   @media (max-width:480px){
     .duplicate-actions{ flex-direction:column-reverse; }
     .duplicate-actions .btn{ width:100%; }
     .contact-card{ padding-left:50px !important; }
     .contact-select{ top:18px; left:16px; }
   }
-
   @media (max-width:360px){
     .mobile-nav-btn{ font-size:9px; }
     .mobile-nav-btn .mn-icon{ font-size:18px; }
     .mobile-sheet-grid{ grid-template-columns:repeat(3,1fr); }
   }
-
   @media (max-width:900px) and (orientation:landscape) and (max-height:500px){
     .mobile-nav{ height:calc(44px + var(--safe-bottom)); }
     .mobile-nav-btn{ flex-direction:row; gap:4px; font-size:10px; }
     .mobile-nav-btn .mn-icon{ font-size:16px; }
     .content{ padding-top:calc(56px + var(--safe-top)) !important; }
   }
-
-  /* iOS standalone : force mobile UI */
   @supports (-webkit-touch-callout:none){
     @media (display-mode:standalone){
       .top-bar{ display:flex !important; }
       .mobile-nav{ display:flex !important; }
     }
   }
-
-  /* Dual-screen */
   @media (horizontal-viewport-segments:2){
     .app{ display:grid; grid-template-columns:env(viewport-segment-width 0 0) env(viewport-segment-width 1 0); grid-template-rows:1fr; gap:0 env(viewport-segment-left 1 0); }
     .sidebar{ grid-column:1; grid-row:1; height:100dvh; position:sticky; top:0; display:flex !important; }
@@ -543,7 +471,6 @@
     .top-bar{ display:none !important; }
     .mobile-sheet{ display:none !important; }
   }
-
   @media print{
     .sidebar,.theme-picker,.nav-pills,.cover-actions,.contacts-toolbar,.alpha-tabs,.contact-del,
     .goal-del,.habit-del,.nav-btn,#add-habit,#add-goal,#add-contact,
@@ -565,7 +492,6 @@
 </head>
 <body>
 
-<!-- Barre supérieure mobile -->
 <div class="top-bar" id="top-bar">
   <div class="tb-brand">
     <span class="tb-brand-mark">27</span>
@@ -575,7 +501,6 @@
   <button class="tb-menu" id="tb-menu-btn" aria-label="Menu">☰</button>
 </div>
 
-<!-- Badges / bannières -->
 <div class="offline-badge" id="offline-badge"><span class="dot"></span><span>Hors ligne</span></div>
 <div class="update-banner" id="update-banner">
   <span class="ub-text">Nouvelle version disponible</span>
@@ -729,7 +654,7 @@
     <section class="page" id="page-pdf">
       <header class="section-head"><div><p class="eyebrow">Impression sélective</p><h2>Export PDF</h2></div><span class="roman">⎙</span></header>
       <div class="card">
-        <p class="help">Cochez les sections à inclure, puis cliquez sur « Générer le PDF ». Dans la fenêtre d'impression : <b>Enregistrer au format PDF</b>, marges <b>Aucune</b>, échelle <b>100 %</b>, cocher <b>Graphiques d'arrière-plan</b>.</p>
+        <p class="help" id="pdf-help">Cochez les sections à inclure, puis cliquez sur « Générer le PDF ». Dans la fenêtre d'impression : <b>Enregistrer au format PDF</b>, marges <b>Aucune</b>, échelle <b>100 %</b>, cocher <b>Graphiques d'arrière-plan</b>.</p>
         <div id="pdf-sections"></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
           <button class="btn" id="pdf-generate">⎙ Générer le PDF</button>
@@ -762,7 +687,6 @@
 
   </main>
 
-  <!-- Navigation mobile (bas) -->
   <nav class="mobile-nav" id="mobile-nav">
     <button class="mobile-nav-btn active" data-mnav="page-m0"><span class="mn-icon">📅</span><span>Mois</span></button>
     <button class="mobile-nav-btn" data-mnav="page-day"><span class="mn-icon">☀️</span><span>Jour</span></button>
@@ -771,7 +695,6 @@
     <button class="mobile-nav-btn" data-mnav="__more"><span class="mn-icon">⋯</span><span>Plus</span></button>
   </nav>
 
-  <!-- Bottom sheet -->
   <div class="mobile-sheet" id="mobile-sheet">
     <div class="mobile-sheet-overlay" data-mclose></div>
     <div class="mobile-sheet-content">
@@ -783,7 +706,6 @@
     </div>
   </div>
 
-  <!-- Modale : doublons import -->
   <div class="duplicate-modal" id="duplicate-modal">
     <div class="duplicate-overlay" data-dup-action="cancel"></div>
     <div class="duplicate-content">
@@ -799,7 +721,6 @@
     </div>
   </div>
 
-  <!-- Modale : purge interne -->
   <div class="duplicate-modal" id="purge-modal">
     <div class="duplicate-overlay" data-purge-action="cancel"></div>
     <div class="duplicate-content">
@@ -1019,7 +940,6 @@
     applyMarked();
   }
 
-  /* ============ WEEK ============ */
   function renderWeek(){
     const start = state.weekStart;
     const wn = isoWeek(start);
@@ -1045,7 +965,6 @@
     document.getElementById('week-next').onclick = () => { const d=new Date(state.weekStart); d.setDate(d.getDate()+7); state.weekStart=d; renderWeek(); };
   }
 
-  /* ============ DAY ============ */
   function renderDay(){
     const d = state.currentDay;
     const dayName = DAY_FULL[(d.getDay()+6)%7];
@@ -1072,7 +991,6 @@
     document.getElementById('day-next').onclick = () => { const x=new Date(state.currentDay); x.setDate(x.getDate()+1); state.currentDay=x; renderDay(); };
   }
 
-  /* ============ HABITS ============ */
   function renderHabits(){
     const m = state.habitsMonth;
     const dim = new Date(YEAR,m+1,0).getDate();
@@ -1110,7 +1028,6 @@
   document.getElementById('hab-next').onclick = () => { state.habitsMonth=(state.habitsMonth+1)%12; renderHabits(); };
   document.getElementById('add-habit').onclick = () => { state.habits.push({id:'h'+Date.now(), name:'Nouvelle habitude', checks:{}}); store.set('habits',state.habits); renderHabits(); };
 
-  /* ============ GOALS ============ */
   function renderGoals(){
     const box = document.getElementById('goals-list');
     if (state.goals.length === 0){ box.innerHTML = '<p class="empty">Aucun objectif pour l\'instant.</p>'; return; }
@@ -1127,7 +1044,7 @@
   }
   document.getElementById('add-goal').onclick = () => { state.goals.push({id:'g'+Date.now(), text:'', category:'Personnel', done:false}); store.set('goals',state.goals); renderGoals(); };
 
-  /* ============ CONTACTS ============ */
+  /* ===== CONTACTS ===== */
   function getFilteredContacts(){
     const search = (document.getElementById('contact-search').value || '').toLowerCase().trim();
     const filter = state.contactFilter;
@@ -1230,7 +1147,6 @@
   document.getElementById('sel-all').onclick = () => { getFilteredContacts().forEach(c => state.selectedContacts.add(c.id)); renderContactList(); };
   document.getElementById('sel-none').onclick = () => { state.selectedContacts.clear(); renderContactList(); };
 
-  /* ============ CONTACT EXPORT vCard ============ */
   function escapeVCard(str){ return String(str||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;'); }
   function buildVCard(c){
     const lines = ['BEGIN:VCARD','VERSION:3.0','FN:'+escapeVCard(c.name||'Sans nom'),'N:'+escapeVCard(c.name||'')+';;;;'];
@@ -1264,7 +1180,6 @@
   }
   document.getElementById('export-all-contacts-btn').onclick = exportContactsToPhone;
 
-  /* ============ CONTACT EXPORT CSV ============ */
   function escapeCSVField(val){ const s = String(val||''); if (/[",\n\r]/.test(s)) return '"'+s.replace(/"/g,'""')+'"'; return s; }
   function buildCSV(contacts){
     const headers = ['Nom','Téléphone','Email','Adresse','Catégorie','Notes'];
@@ -1294,7 +1209,6 @@
   }
   document.getElementById('export-csv-btn').onclick = exportContactsToCSV;
 
-  /* ============ IMPORT vCard ============ */
   function parseVCard(text){
     const contacts = [];
     const cards = text.split(/END:VCARD/i);
@@ -1435,7 +1349,6 @@
     }
   };
 
-  /* ============ PURGE INTERNE ============ */
   function internalMatch(a, b){
     if (a.phone && b.phone && normalizePhone(a.phone) === normalizePhone(b.phone)) return 'Téléphone identique';
     if (a.email && b.email && a.email.toLowerCase().trim() === b.email.toLowerCase().trim()) return 'Email identique';
@@ -1538,7 +1451,7 @@
     applyPurge(groups, action);
   };
 
-  /* ============ CALENDAR EDITOR ============ */
+  /* ===== CALENDAR EDITOR ===== */
   function renderHolidaysEditor(){
     const box = document.getElementById('holidays-editor');
     const sorted = state.holidays.slice().sort((a,b) => (a.date||'').localeCompare(b.date||''));
@@ -1624,7 +1537,7 @@
     saveCalendar(); renderHolidaysEditor(); renderVacationsEditor();
   };
 
-  /* ============ SEARCH ============ */
+  /* ===== SEARCH ===== */
   function previewAround(text, q){
     if (!text) return '';
     const idx = text.toLowerCase().indexOf(q);
@@ -1698,7 +1611,7 @@
   document.getElementById('global-search').addEventListener('input', e => renderSearchResults(e.target.value));
   document.getElementById('global-search').addEventListener('keydown', e => { if (e.key === 'Escape'){ e.target.value=''; renderSearchResults(''); } });
 
-  /* ============ PDF EXPORT ============ */
+  /* ===== PDF EXPORT ===== */
   const PDF_SECTIONS = [
     { id:'page-cover', label:'Couverture', checked:true },
     { id:'page-year', label:'Vue annuelle', checked:true }
@@ -1720,70 +1633,93 @@
       cb.onchange = () => { PDF_SECTIONS[parseInt(cb.dataset.idx)].checked = cb.checked; };
     });
   }
+
   function cleanupPrint(){
-    document.querySelectorAll('.page.print-include').forEach(p => { p.classList.remove('print-include'); p.style.pageBreakAfter=''; });
-  }
-  window.addEventListener('afterprint', cleanupPrint);
-  document.getElementById('pdf-generate').onclick = () => {
-  const selected = PDF_SECTIONS.filter(s => s.checked);
-  if (selected.length === 0){
-    alert('Sélectionnez au moins une section à imprimer.');
-    return;
-  }
-
-  const pages = selected.map(s => document.getElementById(s.id)).filter(Boolean);
-  if (pages.length === 0){
-    alert('Aucune section valide à imprimer.');
-    return;
-  }
-
-  // 1. Appliquer les classes AVANT l'impression
-  pages.forEach((p, i) => {
-    p.classList.add('print-include');
-    p.style.pageBreakAfter = (i === pages.length - 1) ? 'auto' : 'always';
-    p.style.breakAfter = (i === pages.length - 1) ? 'auto' : 'page';
-  });
-
-  // 2. Forcer le navigateur à recalculer les styles (crucial !)
-  void document.body.offsetHeight;
-
-  // 3. Nettoyage idempotent
-  let cleaned = false;
-  const doCleanup = () => {
-    if (cleaned) return;
-    cleaned = true;
-    window.removeEventListener('afterprint', doCleanup);
-    pages.forEach(p => {
+    document.querySelectorAll('.page.print-include').forEach(p => {
       p.classList.remove('print-include');
       p.style.pageBreakAfter = '';
       p.style.breakAfter = '';
     });
-  };
-
-  // 4. Écouter afterprint (se déclenche après fermeture du dialogue)
-  window.addEventListener('afterprint', doCleanup, { once: true });
-
-  // 5. IMPORTANT : appel SYNCHRONE (requis pour iOS Safari)
-  try {
-    window.print();
-  } catch (err) {
-    console.warn('Impression impossible :', err);
-    doCleanup();
-    alert(
-      'L\'impression n\'a pas pu être lancée.\n\n' +
-      'Sur iPhone : dans Safari, appuyez sur le bouton Partager → « Imprimer » ' +
-      'ou → « Options » → « PDF ».'
-    );
-    return;
   }
 
-  // 6. Nettoyage de secours si afterprint ne se déclenche pas
-  setTimeout(doCleanup, 60000);
-};
+  function triggerPrint(){
+    const selected = PDF_SECTIONS.filter(s => s.checked);
+    if (selected.length === 0){
+      alert('Sélectionnez au moins une section à imprimer.');
+      return;
+    }
+    const pages = selected.map(s => document.getElementById(s.id)).filter(Boolean);
+    if (pages.length === 0){
+      alert('Aucune section valide à imprimer.');
+      return;
+    }
+
+    pages.forEach((p, i) => {
+      p.classList.add('print-include');
+      p.style.pageBreakAfter = (i === pages.length - 1) ? 'auto' : 'always';
+      p.style.breakAfter = (i === pages.length - 1) ? 'auto' : 'page';
+    });
+
+    void document.body.offsetHeight;
+
+    let cleaned = false;
+    const doCleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      window.removeEventListener('afterprint', doCleanup);
+      cleanupPrint();
+    };
+
+    window.addEventListener('afterprint', doCleanup, { once: true });
+
+    try {
+      window.print();
+    } catch (err) {
+      console.warn('Impression impossible :', err);
+      doCleanup();
+    }
+
+    setTimeout(doCleanup, 60000);
+  }
+
+  document.getElementById('pdf-generate').onclick = () => {
+    const isIOSDevice = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const isStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    if (isIOSDevice && isStandaloneMode){
+      const goSafari = confirm(
+        'Sur iPhone en mode application, l\'impression n\'est pas disponible.\n\n' +
+        'Pour générer le PDF, le planner doit s\'ouvrir dans Safari.\n\n' +
+        'Ouvrir dans Safari maintenant ?'
+      );
+      if (goSafari){
+        const url = location.origin + location.pathname + '?print=1';
+        window.open(url, '_blank');
+      }
+      return;
+    }
+
+    triggerPrint();
+  };
+
   document.getElementById('pdf-select-all').onclick = () => { PDF_SECTIONS.forEach(s => s.checked = true); renderPdfSections(); };
   document.getElementById('pdf-select-none').onclick = () => { PDF_SECTIONS.forEach(s => s.checked = false); renderPdfSections(); };
 
-  /* ============ DATA ============ */
+  window.addEventListener('afterprint', cleanupPrint);
+
+  /* Auto-impression si ?print=1 */
+  (function autoPrintIfRequested(){
+    const params = new URLSearchParams(location.search);
+    if (params.get('print') === '1'){
+      try { history.replaceState({}, '', location.pathname); } catch(e){}
+      setTimeout(() => {
+        showPage('page-pdf');
+        setTimeout(triggerPrint, 500);
+      }, 400);
+    }
+  })();
+
+  /* ===== DATA ===== */
   function renderStats(){
     const el = document.getElementById('data-stats');
     if (!el) return;
@@ -1809,7 +1745,7 @@
       const k = localStorage.key(i);
       if (k && k.startsWith('p2027_')) data[k] = localStorage.getItem(k);
     }
-    data['_meta'] = { exported: new Date().toISOString(), app:'Planner 2027', version:5 };
+    data['_meta'] = { exported: new Date().toISOString(), app:'Planner 2027', version:6 };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -1836,7 +1772,7 @@
     e.target.value = '';
   };
 
-  /* ============ NAVIGATION ============ */
+  /* ===== NAVIGATION ===== */
   function showPage(id){
     if (!document.getElementById(id)) return;
     document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id));
@@ -1859,7 +1795,7 @@
     if (m) el.textContent = '· ' + MONTHS[parseInt(m[1])];
   }
 
-  /* ============ CLIC DELEGATION ============ */
+  /* ===== CLIC DELEGATION ===== */
   document.addEventListener('click', e => {
     const sr = e.target.closest('.search-result');
     if (sr){
@@ -1912,7 +1848,7 @@
     if (mini){ e.preventDefault(); showPage(mini.dataset.goto); }
   });
 
-  /* ============ MOBILE NAV + SHEET + TOP BAR ============ */
+  /* ===== MOBILE NAV + SHEET ===== */
   (function initMobile(){
     const sheet = document.getElementById('mobile-sheet');
     const sheetMain = document.getElementById('ms-grid-main');
@@ -1954,7 +1890,7 @@
     });
   })();
 
-  /* ============ PWA / OFFLINE ============ */
+  /* ===== PWA / OFFLINE ===== */
   (function initOffline(){
     const supportsSW = 'serviceWorker' in navigator;
     const isHttps = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
@@ -2031,7 +1967,7 @@
     window.addEventListener('appinstalled', () => installBanner.classList.remove('visible'));
   })();
 
-  /* ============ INIT ============ */
+  /* ===== INIT ===== */
   document.documentElement.dataset.theme = state.theme;
   const activeThemeBtn = document.querySelector('.theme-dot[data-theme="'+state.theme+'"]');
   if (activeThemeBtn) document.querySelectorAll('.theme-dot').forEach(b => b.classList.toggle('active', b === activeThemeBtn));
