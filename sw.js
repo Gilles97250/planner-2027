@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'planner-2027-v4';
+const CACHE_VERSION = 'planner-2027-v5';
 const HTML_CACHE = CACHE_VERSION + '-html';
 const ASSETS_CACHE = CACHE_VERSION + '-assets';
 
@@ -71,4 +71,4 @@ self.addEventListener('fetch', event => {
 
 self.addEventListener('message', event => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
-}); 
+});
