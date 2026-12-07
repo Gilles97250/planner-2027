@@ -2180,9 +2180,17 @@
   };
 
   function showUpdateBanner(){
-    const b = document.getElementById('update-banner');
-    if (b) b.classList.add('visible');
+  const b = document.getElementById('update-banner');
+  if (!b) return;
+  const label = b.querySelector('.ub-text');
+  if (label){
+    // Texte court sur mobile, plus explicite sur desktop
+    label.textContent = window.matchMedia('(max-width: 480px)').matches
+      ? 'Mise à jour disponible'
+      : 'Nouvelle version disponible';
   }
+  b.classList.add('visible');
+}
 
   // Recharger quand le nouveau SW prend la main
   if (navigator.serviceWorker.controller){
