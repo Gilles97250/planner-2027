@@ -2150,7 +2150,10 @@
   // --- Enregistrement ---
   let swRegistration = null;
 
-  navigator.serviceWorker.register('sw.js', { scope: './' })
+  navigator.serviceWorker.register('sw.js', {
+  scope: './',
+  updateViaCache: 'none'   // ← AJOUT CRUCIAL
+})
     .then(reg => {
       swRegistration = reg;
       console.log('[Offline] Service Worker enregistré :', reg.scope);
