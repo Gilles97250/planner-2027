@@ -307,7 +307,7 @@
   .search-hint{ color:var(--muted); font-style:italic; padding:30px 0; text-align:center; }
   .search-count{ font-size:12px; color:var(--muted); margin-bottom:14px; }
 
-  /* PDF */
+  /* PDF EXPORT UI */
   #pdf-sections{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; margin-bottom:20px; }
   .pdf-check{ display:flex; align-items:center; gap:10px; padding:10px 14px; background:var(--bg); border-radius:8px; cursor:pointer; font-size:13.5px; }
   .pdf-check:hover{ background:var(--accent-soft); }
@@ -410,68 +410,6 @@
   .install-banner .ib-later{ background:var(--bg); color:var(--ink); border:1px solid var(--line); }
   .ios-hint{ display:flex; align-items:center; gap:8px; padding:10px 12px; background:var(--bg); border-radius:10px; font-size:12px; color:var(--muted); line-height:1.5; }
 
-  /* PDF MODE (client-side generation) */
-  .pdf-mode .sidebar,
-  .pdf-mode .top-bar,
-  .pdf-mode .mobile-nav,
-  .pdf-mode .mobile-sheet,
-  .pdf-mode .theme-picker,
-  .pdf-mode .nav-pills,
-  .pdf-mode .nav-btn,
-  .pdf-mode .btn,
-  .pdf-mode .holiday-bar,
-  .pdf-mode .holiday-toggles,
-  .pdf-mode .selection-bar,
-  .pdf-mode .contacts-toolbar,
-  .pdf-mode .alpha-tabs,
-  .pdf-mode .contact-del,
-  .pdf-mode .contact-select,
-  .pdf-mode .goal-del,
-  .pdf-mode .habit-del,
-  .pdf-mode .cal-del,
-  .pdf-mode .cal-edit-row,
-  .pdf-mode #add-habit,
-  .pdf-mode #add-goal,
-  .pdf-mode #add-contact,
-  .pdf-mode #add-holiday-btn,
-  .pdf-mode #add-vacation-btn,
-  .pdf-mode #reset-calendar-btn,
-  .pdf-mode #pdf-sections,
-  .pdf-mode .offline-badge,
-  .pdf-mode .update-banner,
-  .pdf-mode .install-banner,
-  .pdf-mode .section-head .eyebrow,
-  .pdf-mode #pdf-help {
-    display: none !important;
-  }
-  .pdf-mode .page{
-    display: block !important;
-    padding: 0 !important;
-    max-width: none !important;
-    animation: none !important;
-  }
-  .pdf-mode .contact-card{
-    padding-left: 20px !important;
-  }
-  .pdf-mode .card,
-  .pdf-mode .mini,
-  .pdf-mode .day,
-  .pdf-mode .week-col,
-  .pdf-mode .contact-card{
-    box-shadow: none !important;
-    break-inside: avoid;
-  }
-  .pdf-mode .section-head{
-    break-after: avoid;
-  }
-  .pdf-mode .cover{
-    min-height: auto !important;
-    padding: 60mm 0 !important;
-  }
-  .pdf-mode .big-notes{
-    min-height: 220mm !important;
-  }
-
   /* RESPONSIVE */
   @media (max-width:1000px){ .day-grid{ grid-template-columns:1fr; } .week-grid{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:900px){
@@ -533,20 +471,80 @@
     .top-bar{ display:none !important; }
     .mobile-sheet{ display:none !important; }
   }
-  @media print{
-    .sidebar,.theme-picker,.nav-pills,.cover-actions,.contacts-toolbar,.alpha-tabs,.contact-del,
-    .goal-del,.habit-del,.nav-btn,#add-habit,#add-goal,#add-contact,
-    .btn,.search-input,#pdf-sections,.section-head .eyebrow,.holiday-bar,
-    .cal-edit-row,.cal-del,#add-holiday-btn,#add-vacation-btn,#reset-calendar-btn,
-    .holiday-toggles,.mobile-nav,.top-bar,.mobile-sheet,
-    .offline-badge,.update-banner,.install-banner,.contact-select,.selection-bar
-    { display:none !important; }
-    body{ background:#fff !important; padding:0 !important; }
-    .content{ padding:0 !important; max-width:none !important; padding-top:0 !important; }
-    .app{ display:block !important; padding-bottom:0 !important; }
-    .page{ display:none !important; margin:0 !important; }
-    .page.print-include{ display:block !important; page-break-after:always; }
-    .page.print-include:last-of-type{ page-break-after:auto; }
+
+  /* ===== PRINT STYLES (méthode standard) ===== */
+  @media print {
+    @page { size: A4; margin: 10mm; }
+
+    /* Masquer toute l'interface */
+    .sidebar, .top-bar, .mobile-nav, .mobile-sheet,
+    .theme-picker, .nav-pills, .nav-btn, .btn,
+    .holiday-bar, .holiday-toggles, .holiday-legend,
+    .contacts-toolbar, .alpha-tabs, .contact-del, .contact-select,
+    .selection-bar, .goal-del, .habit-del, .cal-del, .cal-edit-row,
+    #add-habit, #add-goal, #add-contact, #add-holiday-btn,
+    #add-vacation-btn, #reset-calendar-btn, #pdf-sections,
+    .search-input, .section-head .eyebrow,
+    .offline-badge, .update-banner, .install-banner,
+    #tb-menu-btn, #tb-page-title { display: none !important; }
+
+    /* Reset du layout */
+    html, body {
+      background: #fff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      color: #000 !important;
+    }
+    .app {
+      display: block !important;
+      padding: 0 !important;
+      min-height: 0 !important;
+      flex-direction: column !important;
+    }
+    .content {
+      padding: 0 !important;
+      margin: 0 !important;
+      max-width: none !important;
+    }
+
+    /* Pages : cacher toutes, afficher seulement .print-include */
+    .page { display: none !important; margin: 0 !important; padding: 0 !important; animation: none !important; }
+    .page.print-include {
+      display: block !important;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page.print-include:last-of-type {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Contenu des pages */
+    .page.print-include .section-head { padding-bottom: 8mm; margin-bottom: 6mm; }
+    .page.print-include .section-head h2 { font-size: 28pt; color: #000; }
+    .page.print-include .roman { color: #999; }
+    .page.print-include .card,
+    .page.print-include .mini,
+    .page.print-include .day,
+    .page.print-include .week-col,
+    .page.print-include .contact-card {
+      box-shadow: none !important;
+      border: 1px solid #ddd !important;
+      break-inside: avoid;
+    }
+    .page.print-include .day.out { border-color: transparent !important; }
+    .page.print-include .day.holiday { background: #fef3e6 !important; }
+    .page.print-include .day.vacation { background: #eaf2f7 !important; }
+    .page.print-include .big-notes { min-height: 200mm; }
+    .page.print-include .cover { min-height: auto !important; padding: 50mm 0 !important; }
+    .page.print-include .cover h1 { color: #000 !important; }
+    .page.print-include .contact-card { padding-left: 20px !important; }
+    .page.print-include textarea { border: none !important; background: transparent !important; }
+
+    /* Cacher les inputs checkbox/select dans les contacts */
+    .page.print-include .contact-select { display: none !important; }
   }
 </style>
 </head>
@@ -603,7 +601,7 @@
       <button class="tab" data-target="page-contacts">Contacts</button>
       <button class="tab" data-target="page-notes">Notes</button>
       <button class="tab" data-target="page-calendar">⚙ Calendrier</button>
-      <button class="tab" data-target="page-pdf">⎙ Export PDF</button>
+      <button class="tab" data-target="page-pdf">⎙ Impression</button>
       <button class="tab" data-target="page-data">Données</button>
     </nav>
     <p class="nav-label">Mois</p>
@@ -712,12 +710,16 @@
     </section>
 
     <section class="page" id="page-pdf">
-      <header class="section-head"><div><p class="eyebrow">Impression sélective</p><h2>Export PDF</h2></div><span class="roman">⎙</span></header>
+      <header class="section-head"><div><p class="eyebrow">Impression</p><h2>Impression / PDF</h2></div><span class="roman">⎙</span></header>
       <div class="card">
-        <p class="help" id="pdf-help">Cochez les sections à inclure, puis cliquez sur « Générer le PDF ». Le PDF sera généré automatiquement et vous pourrez l'enregistrer dans Fichiers.</p>
+        <p class="help" id="pdf-help">
+          Cochez les sections à inclure, puis cliquez sur « <b>Imprimer</b> ».<br>
+          Dans la fenêtre d'impression : choisissez <b>« Enregistrer au format PDF »</b> comme destination,
+          marges <b>Aucune</b> ou <b>Par défaut</b>, et cochez <b>Graphiques d'arrière-plan</b> pour conserver les couleurs.
+        </p>
         <div id="pdf-sections"></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
-          <button class="btn" id="pdf-generate">⎙ Générer le PDF</button>
+          <button class="btn" id="pdf-generate">⎙ Imprimer</button>
           <button class="btn ghost" id="pdf-select-all">Tout sélectionner</button>
           <button class="btn ghost" id="pdf-select-none">Tout décocher</button>
         </div>
@@ -1671,7 +1673,7 @@
   document.getElementById('global-search').addEventListener('input', e => renderSearchResults(e.target.value));
   document.getElementById('global-search').addEventListener('keydown', e => { if (e.key === 'Escape'){ e.target.value=''; renderSearchResults(''); } });
 
-  /* ===== PDF EXPORT ===== */
+  /* ===== PRINT (méthode standard window.print) ===== */
   const PDF_SECTIONS = [
     { id:'page-cover', label:'Couverture', checked:true },
     { id:'page-year', label:'Vue annuelle', checked:true }
@@ -1694,164 +1696,76 @@
     });
   }
 
-  function cleanupPrint(){
+  function doPrint(){
+    // 1. Nettoyer les anciens marqueurs
     document.querySelectorAll('.page.print-include').forEach(p => {
       p.classList.remove('print-include');
-      p.style.pageBreakAfter = '';
-      p.style.breakAfter = '';
-    });
-  }
-
-  function triggerPrint(){
-    const selected = PDF_SECTIONS.filter(s => s.checked);
-    if (selected.length === 0){ alert('Sélectionnez au moins une section à imprimer.'); return; }
-    const pages = selected.map(s => document.getElementById(s.id)).filter(Boolean);
-    if (pages.length === 0){ alert('Aucune section valide à imprimer.'); return; }
-
-    pages.forEach((p, i) => {
-      p.classList.add('print-include');
-      p.style.pageBreakAfter = (i === pages.length - 1) ? 'auto' : 'always';
-      p.style.breakAfter = (i === pages.length - 1) ? 'auto' : 'page';
     });
 
-    void document.body.offsetHeight;
-
-    let cleaned = false;
-    const doCleanup = () => {
-      if (cleaned) return;
-      cleaned = true;
-      window.removeEventListener('afterprint', doCleanup);
-      cleanupPrint();
-    };
-
-    window.addEventListener('afterprint', doCleanup, { once: true });
-
-    try { window.print(); }
-    catch (err){ console.warn('Impression impossible :', err); doCleanup(); }
-
-    setTimeout(doCleanup, 60000);
-  }
-
-  /* Chargement html2pdf lazy */
-  let html2pdfLoading = null;
-  function loadHtml2Pdf(){
-    if (window.html2pdf) return Promise.resolve();
-    if (html2pdfLoading) return html2pdfLoading;
-    if (!navigator.onLine && !window.html2pdf){
-      return Promise.reject(new Error('Connexion Internet requise la première fois pour télécharger la bibliothèque PDF. Elle sera ensuite disponible hors ligne.'));
-    }
-    html2pdfLoading = new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
-      s.onload = () => resolve();
-      s.onerror = () => { html2pdfLoading = null; reject(new Error('Impossible de télécharger la bibliothèque PDF.')); };
-      document.head.appendChild(s);
-    });
-    return html2pdfLoading;
-  }
-
-  function showPdfOverlay(text){
-    const div = document.createElement('div');
-    div.id = 'pdf-overlay';
-    div.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;display:flex;align-items:center;justify-content:center;color:#fff;font-family:inherit;font-size:15px;text-align:center;padding:24px;';
-    div.innerHTML = '<div><div style="font-size:44px;margin-bottom:16px;animation:spin 1.2s linear infinite;display:inline-block;">⏳</div><div style="margin-top:8px;">' + text + '</div></div><style>@keyframes spin{to{transform:rotate(360deg)}}</style>';
-    document.body.appendChild(div);
-    return div;
-  }
-
-  function downloadBlob(blob, filename){
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 3000);
-  }
-
-  async function generatePdfClientSide(){
+    // 2. Sélectionner les pages
     const selected = PDF_SECTIONS.filter(s => s.checked);
     if (selected.length === 0){ alert('Sélectionnez au moins une section.'); return; }
 
-    const overlay = showPdfOverlay('Préparation du PDF…');
-
-    try {
-      await loadHtml2Pdf();
-      try { await document.fonts.ready; } catch(e){}
-      await new Promise(r => setTimeout(r, 300));
-
-      // Construire un conteneur temporaire
-      const temp = document.createElement('div');
-      temp.className = 'pdf-mode';
-      temp.style.cssText = 'position:fixed;left:-99999px;top:0;width:210mm;background:#fff;z-index:-1;';
-
-      selected.forEach(s => {
-        const orig = document.getElementById(s.id);
-        if (!orig) return;
-        const clone = orig.cloneNode(true);
-        clone.style.cssText = 'display:block !important;width:210mm;min-height:277mm;padding:15mm;box-sizing:border-box;background:#fff;page-break-after:always;break-after:page;position:relative;';
-        temp.appendChild(clone);
-      });
-
-      document.body.appendChild(temp);
-      await new Promise(r => setTimeout(r, 400));
-
-      overlay.querySelector('div').innerHTML = '<div style="font-size:44px;margin-bottom:16px;display:inline-block;">⏳</div><div>Génération du PDF…</div><div style="opacity:.7;font-size:12px;margin-top:6px;">Cela peut prendre 10–30 secondes</div>';
-
-      const pdfBlob = await html2pdf()
-        .set({
-          margin: 0,
-          filename: 'planner-2027-' + new Date().toISOString().slice(0,10) + '.pdf',
-          image: { type: 'jpeg', quality: 0.92 },
-          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false, allowTaint: true },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
-          pagebreak: { mode: ['css', 'legacy'] }
-        })
-        .from(temp)
-        .outputPdf('blob');
-
-      document.body.removeChild(temp);
-      overlay.remove();
-
-      const filename = 'planner-2027-' + new Date().toISOString().slice(0,10) + '.pdf';
-      const file = new File([pdfBlob], filename, { type: 'application/pdf' });
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })){
-        try {
-          await navigator.share({ files: [file], title: 'Planner 2027', text: 'Export du planner' });
-          return;
-        } catch(err){
-          if (err.name === 'AbortError') return;
-        }
+    let count = 0;
+    selected.forEach(s => {
+      const page = document.getElementById(s.id);
+      if (page){
+        page.classList.add('print-include');
+        count++;
       }
-      downloadBlob(pdfBlob, filename);
+    });
 
-    } catch(err){
-      console.error('[PDF]', err);
-      if (overlay && overlay.parentNode) overlay.remove();
-      alert('Erreur lors de la génération du PDF :\n\n' + err.message);
+    if (count === 0){ alert('Aucune section valide.'); return; }
+
+    // 3. Forcer le reflow pour que les styles soient appliqués
+    void document.body.offsetHeight;
+
+    // 4. Nettoyage après impression (afterprint + fallback)
+    let cleaned = false;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      window.removeEventListener('afterprint', cleanup);
+      document.querySelectorAll('.page.print-include').forEach(p => {
+        p.classList.remove('print-include');
+      });
+    };
+    window.addEventListener('afterprint', cleanup, { once: true });
+    setTimeout(cleanup, 60000);
+
+    // 5. Appel SYNCHRONE de window.print()
+    try {
+      window.print();
+    } catch (err) {
+      console.warn('window.print() a échoué :', err);
+      cleanup();
+      alert(
+        'L\'impression n\'a pas pu être lancée sur cet appareil.\n\n' +
+        'Si vous utilisez l\'application installée sur iPhone (mode PWA), ' +
+        'ouvrez le planner dans Safari pour imprimer.'
+      );
     }
   }
 
-  document.getElementById('pdf-generate').onclick = async () => {
+  document.getElementById('pdf-generate').onclick = () => {
+    // Avertir sur iOS standalone (limitation Apple connue)
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-    if (isIOS){
-      await generatePdfClientSide();
-    } else {
-      triggerPrint();
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+                         window.navigator.standalone === true;
+
+    if (isIOS && isStandalone){
+      alert(
+        'Sur iPhone en mode application, l\'impression n\'est pas disponible (limitation iOS).\n\n' +
+        'Pour imprimer ou créer un PDF, ouvrez le planner dans Safari.'
+      );
+      return;
     }
+
+    doPrint();
   };
 
   document.getElementById('pdf-select-all').onclick = () => { PDF_SECTIONS.forEach(s => s.checked = true); renderPdfSections(); };
   document.getElementById('pdf-select-none').onclick = () => { PDF_SECTIONS.forEach(s => s.checked = false); renderPdfSections(); };
-
-  window.addEventListener('afterprint', cleanupPrint);
-
-  /* Précharger html2pdf en arrière-plan */
-  if (navigator.onLine){
-    setTimeout(() => { loadHtml2Pdf().catch(() => {}); }, 4000);
-  }
 
   /* DATA */
   function renderStats(){
@@ -1879,7 +1793,7 @@
       const k = localStorage.key(i);
       if (k && k.startsWith('p2027_')) data[k] = localStorage.getItem(k);
     }
-    data['_meta'] = { exported: new Date().toISOString(), app:'Planner 2027', version:7 };
+    data['_meta'] = { exported: new Date().toISOString(), app:'Planner 2027', version:8 };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -1923,7 +1837,7 @@
   function updateTopBarTitle(id){
     const el = document.getElementById('tb-page-title');
     if (!el) return;
-    const map = { 'page-cover':'Accueil','page-search':'Recherche','page-year':'Vue annuelle','page-week':'Semaine','page-day':'Jour','page-habits':'Habitudes','page-goals':'Objectifs','page-contacts':'Contacts','page-notes':'Notes','page-calendar':'Calendrier','page-pdf':'Export PDF','page-data':'Données' };
+    const map = { 'page-cover':'Accueil','page-search':'Recherche','page-year':'Vue annuelle','page-week':'Semaine','page-day':'Jour','page-habits':'Habitudes','page-goals':'Objectifs','page-contacts':'Contacts','page-notes':'Notes','page-calendar':'Calendrier','page-pdf':'Impression','page-data':'Données' };
     if (map[id]){ el.textContent = '· ' + map[id]; return; }
     const m = id.match(/^page-m(\d+)$/);
     if (m) el.textContent = '· ' + MONTHS[parseInt(m[1])];
@@ -1999,7 +1913,7 @@
       { label:'Habitudes',    icon:'✧',  target:'page-habits' },
       { label:'Objectifs',    icon:'✦',  target:'page-goals' },
       { label:'Calendrier',   icon:'⚙',  target:'page-calendar' },
-      { label:'Export PDF',   icon:'⎙',  target:'page-pdf' },
+      { label:'Impression',   icon:'⎙',  target:'page-pdf' },
       { label:'Données',      icon:'⇅',  target:'page-data' }
     ];
     sheetMain.innerHTML = sheetItems.map(it => '<button class="mobile-sheet-item" data-mnav="'+it.target+'"><span class="ms-icon">'+it.icon+'</span><span>'+it.label+'</span></button>').join('');
