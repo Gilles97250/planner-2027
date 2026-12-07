@@ -109,7 +109,7 @@
   .app{ display:flex; min-height:100vh; }
   @supports (height:100dvh){ html,body{ height:100dvh; } .sidebar{ height:100dvh; } }
 
-  /* ===== SIDEBAR ===== */
+  /* ============ SIDEBAR ============ */
   .sidebar{
     width:260px; flex:0 0 260px;
     background:var(--sidebar-bg); color:var(--sidebar-text);
@@ -158,28 +158,6 @@
   .theme-dot[data-theme="sand"]{ background:linear-gradient(135deg,#ecdcc4,#c4a882); }
   .theme-dot[data-theme="dark"]{ background:linear-gradient(135deg,#4a3e36,#c99888); }
 
-  .sidebar-tools{
-    display:flex; gap:8px; padding:4px 10px 18px; flex-wrap:wrap;
-    border-bottom:1px solid rgba(255,255,255,.08); margin-bottom:14px;
-  }
-  .sidebar-tool{
-    display:flex; align-items:center; gap:8px;
-    padding:8px 12px;
-    background:rgba(255,255,255,.05);
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:8px;
-    color:var(--sidebar-text);
-    font-family:'Inter',sans-serif;
-    font-size:11.5px; font-weight:500;
-    cursor:pointer;
-    transition:background .15s, color .15s, border-color .15s;
-    touch-action:manipulation;
-  }
-  .sidebar-tool:hover{ background:rgba(255,255,255,.1); color:#fff; }
-  .sidebar-tool.active{ background:var(--accent); color:#fff; border-color:var(--accent); }
-  .sidebar-tool .tool-icon{ font-size:14px; line-height:1; }
-  .sidebar-tool input[type="checkbox"]{ width:14px; height:14px; accent-color:var(--accent); cursor:pointer; margin:0; }
-
   .nav-label{
     margin:16px 0 8px; padding:0 12px;
     font-size:9.5px; letter-spacing:.24em; text-transform:uppercase;
@@ -222,8 +200,11 @@
   }
   .tab.has-annotations .tab-anno-dot{ opacity:1; }
 
-  /* ===== CONTENT ===== */
-  .content{ flex:1; min-width:0; padding:44px clamp(22px,4vw,64px) 96px; position:relative; }
+  /* ============ CONTENT ============ */
+  .content{
+    flex:1; min-width:0; padding:44px clamp(22px,4vw,64px) 96px;
+    position:relative;
+  }
   .page{ display:none; max-width:1180px; margin:0 auto; position:relative; }
   .page.active{ display:block; animation:fadeUp .35s cubic-bezier(.32,.72,0,1); }
   @keyframes fadeUp{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:none; } }
@@ -234,6 +215,7 @@
     font-family:'JetBrains Mono',monospace;
   }
 
+  /* ============ COUVERTURE ============ */
   .cover{ min-height:72vh; display:flex; flex-direction:column; justify-content:center; padding:40px 0; position:relative; }
   .cover-deco{
     position:absolute; top:12%; right:8%;
@@ -282,6 +264,7 @@
   .focus-field input:focus{ border-bottom-color:var(--accent); }
   .cover-actions{ display:flex; gap:14px; flex-wrap:wrap; }
 
+  /* ============ BOUTONS ============ */
   .btn{
     font-size:13px; font-weight:600; letter-spacing:.04em;
     padding:12px 24px; border-radius:99px;
@@ -688,7 +671,35 @@
   .purge-contact .pc-name{ font-weight:500; }
   .purge-contact .pc-detail{ font-size:11.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
-  /* ===== MOBILE NAV (bas uniquement, plus de barre haut) ===== */
+  /* ============ TOP BAR MOBILE ============ */
+  .top-bar{
+    display:none; position:fixed; top:0; left:0; right:0;
+    height:calc(54px + env(safe-area-inset-top));
+    padding-top:env(safe-area-inset-top);
+    padding-left:max(16px,calc(16px + env(safe-area-inset-left)));
+    padding-right:max(16px,calc(16px + env(safe-area-inset-right)));
+    background:var(--sidebar-bg); color:#fff; z-index:300;
+    align-items:center; justify-content:space-between;
+    backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .top-bar .tb-brand{ display:flex; align-items:center; gap:10px; font-family:'Cormorant Garamond',Georgia,serif; font-size:18px; font-weight:500; letter-spacing:.02em; }
+  .top-bar .tb-brand-mark{
+    width:32px; height:32px; border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-strong));
+    display:grid; place-items:center; font-size:14px; font-weight:700;
+    font-family:'Cormorant Garamond',Georgia,serif;
+  }
+  .top-bar .tb-page-title{ font-size:12px; color:rgba(255,255,255,.55); margin-left:8px; font-family:'JetBrains Mono',monospace; letter-spacing:.04em; }
+  .top-bar .tb-menu{
+    width:44px; height:44px; border-radius:12px;
+    background:rgba(255,255,255,.08); border:none; color:#fff;
+    font-size:20px; display:grid; place-items:center;
+    cursor:pointer; touch-action:manipulation;
+  }
+  .top-bar .tb-menu:active{ background:rgba(255,255,255,.2); }
+
   .mobile-nav{
     display:none; position:fixed; bottom:0; left:0; right:0;
     height:calc(60px + env(safe-area-inset-bottom));
@@ -698,7 +709,6 @@
     z-index:100; justify-content:space-around; align-items:stretch;
     backdrop-filter:saturate(180%) blur(20px);
     -webkit-backdrop-filter:saturate(180%) blur(20px);
-    transition: transform .35s cubic-bezier(.32,.72,0,1), opacity .28s ease;
   }
   .mobile-nav-btn{
     flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -711,7 +721,6 @@
   .mobile-nav-btn .mn-icon{ font-size:20px; line-height:1; display:block; }
   .mobile-nav-btn.active{ color:var(--accent); }
 
-  /* ===== BOTTOM SHEET ===== */
   .mobile-sheet{ display:none; position:fixed; inset:0; z-index:200; pointer-events:none; }
   .mobile-sheet.open{ display:block; }
   .mobile-sheet-overlay{ position:absolute; inset:0; background:rgba(30,20,15,.45); opacity:0; transition:opacity .28s; backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); pointer-events:auto; }
@@ -753,16 +762,6 @@
   }
   .mobile-sheet-month:active{ background:var(--accent-soft); }
 
-  .pref-row{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:14px 4px;
-    gap:14px;
-    border-bottom:1px solid var(--line);
-  }
-  .pref-row:last-child{ border-bottom:none; }
-  .pref-row span{ font-size:13px; color:var(--ink); }
-
-  /* ===== BADGES / BANNIÈRES ===== */
   .offline-badge{
     position:fixed; top:calc(14px + env(safe-area-inset-top));
     right:calc(14px + env(safe-area-inset-right)); z-index:400;
@@ -827,7 +826,9 @@
   .install-banner .ib-later{ background:var(--bg-soft); color:var(--ink); border:1.5px solid var(--line); }
   .ios-hint{ display:flex; align-items:center; gap:10px; padding:12px 14px; background:var(--bg-soft); border-radius:10px; font-size:12px; color:var(--muted); line-height:1.6; border:1px solid var(--line); }
 
-  /* ===== ANNOTATION ===== */
+  /* ============================================================
+     ANNOTATION (stylet / dessin / écriture)
+     ============================================================ */
   #annotation-canvas {
     position: absolute;
     top: 0; left: 0;
@@ -877,6 +878,7 @@
     color: var(--accent-strong);
     box-shadow: 0 0 0 3px var(--accent), 0 6px 22px rgba(0,0,0,0.25);
   }
+
   @media (max-width: 900px){
     .annotation-toggle {
       bottom: calc(84px + env(safe-area-inset-bottom));
@@ -985,102 +987,11 @@
     .annotation-hint { display: none; }
   }
 
-  /* ===== PLEIN ÉCRAN & AUTO-HIDE (bottom nav uniquement) ===== */
-  html:fullscreen,
-  html:-webkit-full-screen {
-    background: var(--bg);
-  }
-  html:fullscreen body,
-  html:-webkit-full-screen body {
-    height: 100dvh;
-    overflow: auto;
-  }
-
-  body.nav-hidden .mobile-nav {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-
-  body.overlay-open .mobile-nav,
-  body.annotating .mobile-nav {
-    transform: none !important;
-    opacity: 1 !important;
-  }
-
-  @media (max-width: 900px) {
-    .sidebar-tools { display: none; }
-  }
-
-  /* ===== RESPONSIVE ===== */
-  @media (max-width:1000px){ .day-grid{ grid-template-columns:1fr; } .week-grid{ grid-template-columns:repeat(2,1fr); } }
-  @media (max-width:900px){
-    .sidebar{ display:none !important; }
-    .mobile-nav{ display:flex !important; }
-    .app{ flex-direction:column; padding-bottom:calc(60px + env(safe-area-inset-bottom) + 8px); }
-    .content{
-      padding-top:calc(20px + env(safe-area-inset-top)) !important;
-      padding-left:calc(18px + env(safe-area-inset-left));
-      padding-right:calc(18px + env(safe-area-inset-right));
-      padding-bottom:18px;
-    }
-    .section-head{ padding-bottom:14px; margin-bottom:18px; }
-    .section-head h2{ font-size:34px; }
-    .day{ min-height:60px; padding:7px 9px 7px 20px; border-radius:10px; }
-    .day .dnum{ font-size:12px; }
-    .day.holiday .holiday-label{ font-size:8px; }
-    .nav-btn{ width:44px; height:44px; }
-    .holiday-bar{ padding:12px 14px; border-radius:12px; }
-    .holiday-toggles{ gap:14px; }
-    .holiday-legend{ font-size:10.5px; gap:12px; }
-    .contact-grid{ grid-template-columns:1fr; }
-    .panels{ grid-template-columns:1fr; }
-    .week-grid{ grid-template-columns:1fr; }
-    .week-col textarea{ min-height:120px; }
-    .cal-edit-row,.cal-edit-row.vac-row{ grid-template-columns:1fr 44px; gap:8px; padding:12px 0; }
-    .cal-edit-row input,.cal-edit-row select{ grid-column:1; min-height:42px; }
-    .cover{ min-height:58vh; padding:24px 0; }
-    .cover h1{ font-size:100px; }
-    .cover .tagline{ font-size:16px; margin-bottom:22px; }
-    #pdf-sections{ grid-template-columns:1fr 1fr; }
-    .stats-grid{ grid-template-columns:1fr 1fr; }
-    .contacts-toolbar .btn{ padding:10px 16px; font-size:12px; }
-  }
-  @media (max-width:480px){
-    .duplicate-actions{ flex-direction:column-reverse; }
-    .duplicate-actions .btn{ width:100%; }
-    .contact-card{ padding-left:52px !important; }
-    .contact-select{ top:20px; left:18px; }
-  }
-  @media (max-width:360px){
-    .mobile-nav-btn{ font-size:9px; }
-    .mobile-nav-btn .mn-icon{ font-size:18px; }
-    .mobile-sheet-grid{ grid-template-columns:repeat(3,1fr); }
-  }
-  @media (max-width:900px) and (orientation:landscape) and (max-height:520px){
-    .mobile-nav{ height:calc(48px + env(safe-area-inset-bottom)); }
-    .mobile-nav-btn{ flex-direction:row; gap:5px; font-size:10px; }
-    .mobile-nav-btn .mn-icon{ font-size:16px; }
-    .content{ padding-top:calc(16px + env(safe-area-inset-top)) !important; }
-  }
-  @supports (-webkit-touch-callout:none){
-    @media (display-mode:standalone){
-      .mobile-nav{ display:flex !important; }
-    }
-  }
-  @media (horizontal-viewport-segments:2){
-    .app{ display:grid; grid-template-columns:env(viewport-segment-width 0 0) env(viewport-segment-width 1 0); grid-template-rows:1fr; gap:0 env(viewport-segment-left 1 0); }
-    .sidebar{ grid-column:1; grid-row:1; height:100dvh; position:sticky; top:0; display:flex !important; }
-    .content{ grid-column:2; grid-row:1; overflow-y:auto; height:100dvh; }
-    .mobile-nav{ display:none !important; }
-    .mobile-sheet{ display:none !important; }
-  }
-
-  /* ===== PRINT ===== */
   @media print {
     @page { size: A4; margin: 12mm; }
 
-    .sidebar, .mobile-nav, .mobile-sheet,
-    .theme-picker, .sidebar-tools, .nav-pills, .nav-btn, .btn,
+    .sidebar, .top-bar, .mobile-nav, .mobile-sheet,
+    .theme-picker, .nav-pills, .nav-btn, .btn,
     .holiday-bar, .holiday-toggles, .holiday-legend,
     .contacts-toolbar, .alpha-tabs, .contact-del, .contact-select,
     .selection-bar, .goal-del, .habit-del, .cal-del, .cal-edit-row,
@@ -1088,9 +999,9 @@
     #add-vacation-btn, #reset-calendar-btn, #pdf-sections,
     .search-input, .section-head .eyebrow,
     .offline-badge, .update-banner, .install-banner,
-    .cover-deco, .cover-deco-2,
+    #tb-menu-btn, #tb-page-title, .cover-deco, .cover-deco-2,
     .mobile-nav-btn, .annotation-toggle, .annotation-toolbar, .annotation-hint,
-    #annotation-canvas, .pref-row { display: none !important; }
+    #annotation-canvas { display: none !important; }
 
     html, body {
       background: #fff !important;
@@ -1130,9 +1041,79 @@
     .page.print-include textarea { border: none !important; background: transparent !important; }
     .page.print-include .contact-select { display: none !important; }
   }
+
+  @media (max-width:1000px){ .day-grid{ grid-template-columns:1fr; } .week-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:900px){
+    .sidebar{ display:none !important; }
+    .top-bar{ display:flex !important; }
+    .mobile-nav{ display:flex !important; }
+    .app{ flex-direction:column; padding-bottom:calc(60px + env(safe-area-inset-bottom) + 8px); }
+    .content{ padding-top:calc(68px + env(safe-area-inset-top)) !important; padding-left:calc(18px + env(safe-area-inset-left)); padding-right:calc(18px + env(safe-area-inset-right)); padding-bottom:18px; }
+    .section-head{ padding-bottom:14px; margin-bottom:18px; }
+    .section-head h2{ font-size:34px; }
+    .day{ min-height:60px; padding:7px 9px 7px 20px; border-radius:10px; }
+    .day .dnum{ font-size:12px; }
+    .day.holiday .holiday-label{ font-size:8px; }
+    .nav-btn{ width:44px; height:44px; }
+    .holiday-bar{ padding:12px 14px; border-radius:12px; }
+    .holiday-toggles{ gap:14px; }
+    .holiday-legend{ font-size:10.5px; gap:12px; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .panels{ grid-template-columns:1fr; }
+    .week-grid{ grid-template-columns:1fr; }
+    .week-col textarea{ min-height:120px; }
+    .cal-edit-row,.cal-edit-row.vac-row{ grid-template-columns:1fr 44px; gap:8px; padding:12px 0; }
+    .cal-edit-row input,.cal-edit-row select{ grid-column:1; min-height:42px; }
+    .cover{ min-height:58vh; padding:24px 0; }
+    .cover h1{ font-size:100px; }
+    .cover .tagline{ font-size:16px; margin-bottom:22px; }
+    #pdf-sections{ grid-template-columns:1fr 1fr; }
+    .stats-grid{ grid-template-columns:1fr 1fr; }
+    .contacts-toolbar .btn{ padding:10px 16px; font-size:12px; }
+  }
+  @media (max-width:480px){
+    .duplicate-actions{ flex-direction:column-reverse; }
+    .duplicate-actions .btn{ width:100%; }
+    .contact-card{ padding-left:52px !important; }
+    .contact-select{ top:20px; left:18px; }
+  }
+  @media (max-width:360px){
+    .mobile-nav-btn{ font-size:9px; }
+    .mobile-nav-btn .mn-icon{ font-size:18px; }
+    .mobile-sheet-grid{ grid-template-columns:repeat(3,1fr); }
+  }
+  @media (max-width:900px) and (orientation:landscape) and (max-height:520px){
+    .mobile-nav{ height:calc(48px + env(safe-area-inset-bottom)); }
+    .mobile-nav-btn{ flex-direction:row; gap:5px; font-size:10px; }
+    .mobile-nav-btn .mn-icon{ font-size:16px; }
+    .content{ padding-top:calc(60px + env(safe-area-inset-top)) !important; }
+  }
+  @supports (-webkit-touch-callout:none){
+    @media (display-mode:standalone){
+      .top-bar{ display:flex !important; }
+      .mobile-nav{ display:flex !important; }
+    }
+  }
+  @media (horizontal-viewport-segments:2){
+    .app{ display:grid; grid-template-columns:env(viewport-segment-width 0 0) env(viewport-segment-width 1 0); grid-template-rows:1fr; gap:0 env(viewport-segment-left 1 0); }
+    .sidebar{ grid-column:1; grid-row:1; height:100dvh; position:sticky; top:0; display:flex !important; }
+    .content{ grid-column:2; grid-row:1; overflow-y:auto; height:100dvh; }
+    .mobile-nav{ display:none !important; }
+    .top-bar{ display:none !important; }
+    .mobile-sheet{ display:none !important; }
+  }
 </style>
 </head>
 <body>
+
+<div class="top-bar" id="top-bar">
+  <div class="tb-brand">
+    <span class="tb-brand-mark">27</span>
+    <span>Planner</span>
+    <span class="tb-page-title" id="tb-page-title"></span>
+  </div>
+  <button class="tb-menu" id="tb-menu-btn" aria-label="Menu">☰</button>
+</div>
 
 <div class="offline-badge" id="offline-badge"><span class="dot"></span><span>Hors ligne</span></div>
 <div class="update-banner" id="update-banner">
@@ -1164,16 +1145,6 @@
       <button class="theme-dot" data-theme="lavender" title="Lavande"></button>
       <button class="theme-dot" data-theme="sand" title="Sable"></button>
       <button class="theme-dot" data-theme="dark" title="Sombre"></button>
-    </div>
-    <div class="sidebar-tools">
-      <button class="sidebar-tool" id="fullscreen-toggle" title="Basculer en plein écran">
-        <span class="tool-icon">⛶</span>
-        <span class="tool-label">Plein écran</span>
-      </button>
-      <label class="sidebar-tool" title="Masquer la barre au défilement">
-        <input type="checkbox" id="auto-hide-toggle">
-        <span class="tool-label">Auto-masquer</span>
-      </label>
     </div>
     <nav class="nav-main">
       <button class="tab active" data-target="page-cover"><span class="tab-icon">✦</span> Accueil<span class="tab-anno-dot"></span></button>
@@ -1369,14 +1340,6 @@
       <div class="mobile-sheet-grid" id="ms-grid-main"></div>
       <div class="mobile-sheet-section-title">Mois 2027</div>
       <div class="mobile-sheet-months" id="ms-grid-months"></div>
-      <div class="mobile-sheet-section-title">Préférences</div>
-      <div class="pref-row">
-        <span>Masquer la barre au défilement</span>
-        <label class="holiday-toggle" style="gap: 0;">
-          <input type="checkbox" id="auto-hide-toggle-mobile">
-          <span class="toggle-track"><span class="toggle-thumb"></span></span>
-        </label>
-      </div>
     </div>
   </div>
 
@@ -2233,7 +2196,7 @@
     const qEsc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     return escaped.replace(new RegExp('('+qEsc+')', 'gi'), '<mark>$1</mark>');
   }
-  const SKIP_KEYS = new Set(['p2027_holidays','p2027_vacations','p2027_showHolidays','p2027_showVacations','p2027_theme','p2027_annotations','p2027_autoHide']);
+  const SKIP_KEYS = new Set(['p2027_holidays','p2027_vacations','p2027_showHolidays','p2027_showVacations','p2027_theme','p2027_annotations']);
 
   function performSearch(rawQuery){
     const q = rawQuery.toLowerCase().trim();
@@ -2357,7 +2320,9 @@
   document.getElementById('pdf-select-all').onclick = () => { PDF_SECTIONS.forEach(s => s.checked = true); renderPdfSections(); };
   document.getElementById('pdf-select-none').onclick = () => { PDF_SECTIONS.forEach(s => s.checked = false); renderPdfSections(); };
 
-  /* ============ ANNOTATION ============ */
+  /* ============================================================
+     ANNOTATION — stylet, doigt, souris
+     ============================================================ */
   let annoCanvas = null;
   let annoCtx = null;
   let currentStroke = null;
@@ -2378,18 +2343,27 @@
     annoCtx = annoCanvas.getContext('2d');
     resizeAnnotationCanvas();
     redrawAnnotations();
+    setupAnnotationEvents();
 
+    // Appliquer les valeurs sauvegardées des contrôles
     const colorInput = document.getElementById('annotation-color');
     const sizeInput = document.getElementById('annotation-size');
     if (colorInput) colorInput.value = state.annotationColor;
     if (sizeInput) sizeInput.value = state.annotationSize;
 
+    // Pointer down/move/up
     annoCanvas.addEventListener('pointerdown', onAnnoPointerDown);
     annoCanvas.addEventListener('pointermove', onAnnoPointerMove);
     annoCanvas.addEventListener('pointerup', onAnnoPointerUp);
     annoCanvas.addEventListener('pointercancel', onAnnoPointerUp);
     annoCanvas.addEventListener('pointerleave', onAnnoPointerUp);
+
+    // Prevent context menu on long press
     annoCanvas.addEventListener('contextmenu', e => e.preventDefault());
+  }
+
+  function setupAnnotationEvents() {
+    // Pas d'événements supplémentaires ici, tout est dans initAnnotationCanvas
   }
 
   function resizeAnnotationCanvas() {
@@ -2397,7 +2371,9 @@
     const c = document.getElementById('content');
     if (!c) return;
     const dpr = window.devicePixelRatio || 1;
+    // Largeur : toute la zone contenu (inclut les paddings)
     const w = c.clientWidth;
+    // Hauteur : hauteur du contenu réel
     const h = Math.max(c.scrollHeight, window.innerHeight);
     annoCanvas.style.width = w + 'px';
     annoCanvas.style.height = h + 'px';
@@ -2433,7 +2409,9 @@
     } else {
       annoCtx.beginPath();
       annoCtx.moveTo(pts[0].x, pts[0].y);
-      for (let i = 1; i < pts.length; i++) annoCtx.lineTo(pts[i].x, pts[i].y);
+      for (let i = 1; i < pts.length; i++) {
+        annoCtx.lineTo(pts[i].x, pts[i].y);
+      }
       annoCtx.stroke();
     }
     annoCtx.restore();
@@ -2451,7 +2429,9 @@
     const start = Math.max(1, fromIdx);
     annoCtx.beginPath();
     annoCtx.moveTo(pts[start - 1].x, pts[start - 1].y);
-    for (let i = start; i < pts.length; i++) annoCtx.lineTo(pts[i].x, pts[i].y);
+    for (let i = start; i < pts.length; i++) {
+      annoCtx.lineTo(pts[i].x, pts[i].y);
+    }
     annoCtx.stroke();
     annoCtx.restore();
   }
@@ -2462,8 +2442,12 @@
     if (e.pointerType === 'pen') lastPenTime = Date.now();
     if (e.pointerType === 'touch' && Date.now() - lastPenTime < 600) return;
 
+    // Vérifier si la page a changé
     const key = getCurrentPageKey();
-    if (key !== currentDrawnKey) { resizeAnnotationCanvas(); redrawAnnotations(); }
+    if (key !== currentDrawnKey) {
+      resizeAnnotationCanvas();
+      redrawAnnotations();
+    }
 
     e.preventDefault();
     try { annoCanvas.setPointerCapture(e.pointerId); } catch(_) {}
@@ -2483,9 +2467,11 @@
       points: [{ x, y, p: pressureFactor }]
     };
 
+    // Ajouter au state immédiatement
     if (!state.annotations[key]) state.annotations[key] = [];
     state.annotations[key].push(currentStroke);
 
+    // Dessiner le point initial
     drawStrokeFull(currentStroke);
     updateTabAnnotationDots();
   }
@@ -2509,12 +2495,18 @@
       currentStroke.points.push({ x, y, p: ev.pressure || 0.5 });
     }
 
-    if (currentStroke.points.length > oldLen) drawNewSegments(currentStroke, oldLen);
+    if (currentStroke.points.length > oldLen) {
+      drawNewSegments(currentStroke, oldLen);
+    }
   }
 
   function onAnnoPointerUp(e) {
     if (!currentStroke) return;
     try { annoCanvas.releasePointerCapture(e.pointerId); } catch(_) {}
+    // Ne conserver le trait que s'il a au moins 1 point
+    if (currentStroke.points.length < 2 && currentStroke.tool !== 'eraser') {
+      // Petit point, on garde quand même
+    }
     currentStroke = null;
     store.set('annotations', state.annotations);
   }
@@ -2524,6 +2516,7 @@
     resizeAnnotationCanvas();
     redrawAnnotations();
   }
+
   function refreshCanvasIfActive() {
     if (state.annotating) refreshCanvas();
   }
@@ -2536,10 +2529,12 @@
     if (toggleBtn) toggleBtn.classList.toggle('active', on);
 
     if (on) {
+      // Attendre que le DOM soit stabilisé
       setTimeout(() => {
         resizeAnnotationCanvas();
         redrawAnnotations();
         updateTabAnnotationDots();
+        // Hint qui disparaît
         const hint = document.getElementById('annotation-hint');
         if (hint) {
           hint.classList.remove('fade');
@@ -2547,7 +2542,9 @@
         }
       }, 60);
     } else {
-      if (annoCtx && annoCanvas) annoCtx.clearRect(0, 0, annoCanvas._cssW || 9999, annoCanvas._cssH || 9999);
+      if (annoCtx && annoCanvas) {
+        annoCtx.clearRect(0, 0, annoCanvas._cssW || 9999, annoCanvas._cssH || 9999);
+      }
       store.set('annotations', state.annotations);
     }
   }
@@ -2561,6 +2558,7 @@
       const has = state.annotations[key] && state.annotations[key].length > 0;
       tab.classList.toggle('has-annotations', !!has);
     });
+    // Mois
     MONTHS.forEach((name, m) => {
       const tab = document.querySelector('.nav-months .tab[data-target="page-m' + m + '"]');
       if (tab) {
@@ -2571,6 +2569,7 @@
     });
   }
 
+  /* Wiring toolbar */
   (function initAnnotationUI(){
     const toggle = document.getElementById('annotation-toggle');
     if (toggle) toggle.onclick = () => toggleAnnotationMode();
@@ -2621,6 +2620,7 @@
     const sizeInput = document.getElementById('annotation-size');
     if (sizeInput) sizeInput.addEventListener('input', e => { state.annotationSize = parseInt(e.target.value) || 3; });
 
+    // Redimensionnement
     let resizeTimeout;
     window.addEventListener('resize', () => {
       if (!state.annotating) return;
@@ -2628,6 +2628,7 @@
       resizeTimeout = setTimeout(refreshCanvas, 200);
     });
 
+    // Scroll : vérifier si les dimensions ont changé (contenu qui grandit)
     let scrollTimeout;
     window.addEventListener('scroll', () => {
       if (!state.annotating) return;
@@ -2643,140 +2644,16 @@
       }, 250);
     }, { passive: true });
 
+    // Vérification périodique du changement de page (au cas où)
     setInterval(() => {
       if (!state.annotating) return;
       const key = getCurrentPageKey();
-      if (key !== currentDrawnKey) { resizeAnnotationCanvas(); redrawAnnotations(); }
+      if (key !== currentDrawnKey) {
+        resizeAnnotationCanvas();
+        redrawAnnotations();
+      }
     }, 800);
   })();
-
-  /* ============ PLEIN ÉCRAN ============ */
-  function initFullscreen() {
-    const btn = document.getElementById('fullscreen-toggle');
-    if (!btn) return;
-
-    const getFs = () => document.fullscreenElement || document.webkitFullscreenElement ||
-                         document.mozFullScreenElement || document.msFullscreenElement;
-
-    const updateState = () => {
-      const isFs = !!getFs();
-      btn.classList.toggle('active', isFs);
-      const label = btn.querySelector('.tool-label');
-      if (label) label.textContent = isFs ? 'Quitter plein écran' : 'Plein écran';
-    };
-
-    btn.addEventListener('click', async () => {
-      try {
-        if (getFs()) {
-          if (document.exitFullscreen) await document.exitFullscreen();
-          else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
-          else if (document.mozCancelFullScreen) await document.mozCancelFullScreen();
-          else if (document.msExitFullscreen) await document.msExitFullscreen();
-        } else {
-          const el = document.documentElement;
-          if (el.requestFullscreen) await el.requestFullscreen();
-          else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
-          else if (el.mozRequestFullScreen) await el.mozRequestFullScreen();
-          else if (el.msRequestFullscreen) await el.msRequestFullscreen();
-          else {
-            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-            alert(isIOS
-              ? 'Le mode plein écran n\'est pas disponible sur iPhone/iPad dans Safari.\n\nAstuce : ajoutez le planner à l\'écran d\'accueil (Partager → Sur l\'écran d\'accueil) pour un mode plein écran natif.'
-              : 'Le mode plein écran n\'est pas disponible sur ce navigateur.');
-          }
-        }
-      } catch (err) { console.warn('[Fullscreen]', err); }
-    });
-
-    ['fullscreenchange','webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange']
-      .forEach(evt => document.addEventListener(evt, updateState));
-
-    updateState();
-  }
-
-  /* ============ AUTO-HIDE (bottom nav uniquement) ============ */
-  let autoHideEnabled = store.get('autoHide', true);
-  let lastScrollY = 0;
-  let navHideTimer = null;
-
-  function suppressAutoHide() {
-    return !!(
-      document.querySelector('.mobile-sheet.open, .duplicate-modal.open') ||
-      document.body.classList.contains('annotating')
-    );
-  }
-  function showNavs() {
-    document.body.classList.remove('nav-hidden');
-    resetNavHideTimer();
-  }
-  function hideNavs() {
-    if (suppressAutoHide() || !autoHideEnabled) return;
-    if (window.scrollY < 100) return;
-    document.body.classList.add('nav-hidden');
-  }
-  function resetNavHideTimer() {
-    clearTimeout(navHideTimer);
-    if (!autoHideEnabled || suppressAutoHide()) return;
-    if (window.scrollY < 150) return;
-    navHideTimer = setTimeout(hideNavs, 5000);
-  }
-
-  function initAutoHide() {
-    const cbDesktop = document.getElementById('auto-hide-toggle');
-    const cbMobile  = document.getElementById('auto-hide-toggle-mobile');
-
-    const applyToggle = (val) => {
-      if (cbDesktop) cbDesktop.checked = val;
-      if (cbMobile) cbMobile.checked = val;
-    };
-    applyToggle(autoHideEnabled);
-
-    const handleToggle = (e) => {
-      autoHideEnabled = e.target.checked;
-      store.set('autoHide', autoHideEnabled);
-      applyToggle(autoHideEnabled);
-      if (!autoHideEnabled) showNavs();
-      else resetNavHideTimer();
-    };
-    if (cbDesktop) cbDesktop.addEventListener('change', handleToggle);
-    if (cbMobile)  cbMobile.addEventListener('change', handleToggle);
-
-    window.addEventListener('scroll', () => {
-      if (!autoHideEnabled) return;
-      const y = Math.max(0, window.scrollY);
-      const delta = y - lastScrollY;
-      const atTop = y < 50;
-      const atBottom = (window.innerHeight + y) >= (document.documentElement.scrollHeight - 80);
-      if (atTop || atBottom) showNavs();
-      else if (Math.abs(delta) > 15) {
-        if (delta > 0) hideNavs();
-        else showNavs();
-      } else resetNavHideTimer();
-      lastScrollY = y;
-    }, { passive: true });
-
-    const onInteract = () => {
-      if (!autoHideEnabled) return;
-      if (document.body.classList.contains('nav-hidden')) showNavs();
-      else resetNavHideTimer();
-    };
-    document.addEventListener('touchstart', onInteract, { passive: true });
-    document.addEventListener('click', onInteract);
-    document.addEventListener('keydown', onInteract);
-
-    const observer = new MutationObserver(() => {
-      const hasOverlay = !!document.querySelector('.mobile-sheet.open, .duplicate-modal.open');
-      document.body.classList.toggle('overlay-open', hasOverlay);
-      if (hasOverlay) showNavs();
-    });
-    observer.observe(document.body, {
-      childList: true, subtree: true,
-      attributes: true, attributeFilter: ['class']
-    });
-
-    resetNavHideTimer();
-    window.__showNavs = showNavs;
-  }
 
   /* DATA */
   function renderStats(){
@@ -2807,7 +2684,7 @@
       const k = localStorage.key(i);
       if (k && k.startsWith('p2027_')) data[k] = localStorage.getItem(k);
     }
-    data['_meta'] = { exported: new Date().toISOString(), app:'Planner 2027 Student', version:12 };
+    data['_meta'] = { exported: new Date().toISOString(), app:'Planner 2027 Student', version:10 };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -2845,11 +2722,26 @@
     if (id === 'page-contacts') renderContacts();
     if (id === 'page-calendar'){ renderHolidaysEditor(); renderVacationsEditor(); }
     if (id === 'page-search') setTimeout(() => document.getElementById('global-search').focus(), 120);
+    updateTopBarTitle(id);
     setTimeout(refreshCanvasIfActive, 100);
-    if (window.__showNavs) window.__showNavs();
   }
 
+  function updateTopBarTitle(id){
+    const el = document.getElementById('tb-page-title');
+    if (!el) return;
+    const map = { 'page-cover':'Accueil','page-search':'Recherche','page-year':'Vue annuelle','page-week':'Semaine','page-day':'Jour','page-habits':'Habitudes','page-goals':'Objectifs','page-contacts':'Contacts','page-notes':'Notes','page-calendar':'Calendrier','page-pdf':'Impression','page-data':'Données' };
+    if (map[id]){ el.textContent = '· ' + map[id]; return; }
+    const m = id.match(/^page-m(\d+)$/);
+    if (m) el.textContent = '· ' + MONTHS[parseInt(m[1])];
+  }
+
+  /* CLIC DELEGATION */
   document.addEventListener('click', e => {
+    if (state.annotating) {
+      // En mode annotation, seuls les boutons de la toolbar et le toggle fonctionnent
+      // Les clics sur .page sont bloqués par pointer-events: none
+      // Les clics ailleurs (sidebar, toolbar) restent actifs
+    }
     const sr = e.target.closest('.search-result');
     if (sr){
       if (sr.dataset.weekOf){ const d=new Date(sr.dataset.weekOf+'T00:00:00'); if (!isNaN(d)){ state.weekStart=getMonday(d); renderWeek(); } showPage('page-week'); return; }
@@ -2908,11 +2800,13 @@
     if (mini){ e.preventDefault(); showPage(mini.dataset.goto); }
   });
 
+  /* MOBILE NAV */
   (function initMobile(){
     const sheet = document.getElementById('mobile-sheet');
     const sheetMain = document.getElementById('ms-grid-main');
     const sheetMonths = document.getElementById('ms-grid-months');
     const mobileNav = document.getElementById('mobile-nav');
+    const menuBtn = document.getElementById('tb-menu-btn');
     if (!sheet || !sheetMain || !mobileNav) return;
 
     const sheetItems = [
@@ -2935,9 +2829,10 @@
     mobileNav.addEventListener('click', e => {
       const btn = e.target.closest('[data-mnav]');
       if (!btn) return;
-      if (btn.dataset.mnav === '__more') openSheet();
-      else showPage(btn.dataset.mnav);
+      if (btn.dataset.mnav === '__more'){ openSheet(); }
+      else { showPage(btn.dataset.mnav); }
     });
+    if (menuBtn) menuBtn.addEventListener('click', openSheet);
     sheet.addEventListener('click', e => {
       if (e.target.closest('[data-mclose]')){ closeSheet(); return; }
       const btn = e.target.closest('[data-mnav]');
@@ -2947,6 +2842,7 @@
     });
   })();
 
+  /* PWA / OFFLINE */
   (function initOffline(){
     const supportsSW = 'serviceWorker' in navigator;
     const isHttps = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
@@ -2961,7 +2857,7 @@
           const newW = reg.installing;
           if (!newW) return;
           newW.addEventListener('statechange', () => {
-            if (newW.state === 'installed' && navigator.serviceWorker.controller) showUpdateBanner();
+            if (newW.state === 'installed' && navigator.serviceWorker.controller){ showUpdateBanner(); }
           });
         });
         if (navigator.onLine) reg.update().catch(() => {});
@@ -3032,9 +2928,6 @@
     const colors = { blush:'#f4e4e1', sage:'#e3ead8', ocean:'#d8e8f2', lavender:'#e6dcf0', sand:'#f0e6d6', dark:'#2e2a27' };
     meta.setAttribute('content', colors[state.theme] || '#f4e4e1');
   }
-
-  initFullscreen();
-  initAutoHide();
 
   renderWeek();
   renderDay();
