@@ -1,17 +1,17 @@
 {
-  "name": "Planner 2027",
+  "name": "Planner 2027 · Student Edition",
   "short_name": "Planner 27",
-  "description": "Planner digital complet — calendrier, contacts, habitudes, objectifs, jours fériés Martinique. 100% hors ligne.",
+  "description": "Planner digital esthétique pour étudiants — calendrier, contacts, habitudes, objectifs, notes. 100% hors ligne.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
-  "background_color": "#f4f1ea",
-  "theme_color": "#4a6b52",
+  "background_color": "#fdf6f4",
+  "theme_color": "#f4e4e1",
   "lang": "fr",
   "dir": "ltr",
-  "categories": ["productivity", "lifestyle"],
+  "categories": ["productivity", "lifestyle", "education"],
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
