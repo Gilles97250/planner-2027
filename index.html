@@ -109,7 +109,7 @@
   .app{ display:flex; min-height:100vh; }
   @supports (height:100dvh){ html,body{ height:100dvh; } .sidebar{ height:100dvh; } }
 
-  /* ============ SIDEBAR ============ */
+  /* ===== SIDEBAR ===== */
   .sidebar{
     width:260px; flex:0 0 260px;
     background:var(--sidebar-bg); color:var(--sidebar-text);
@@ -158,6 +158,28 @@
   .theme-dot[data-theme="sand"]{ background:linear-gradient(135deg,#ecdcc4,#c4a882); }
   .theme-dot[data-theme="dark"]{ background:linear-gradient(135deg,#4a3e36,#c99888); }
 
+  .sidebar-tools{
+    display:flex; gap:8px; padding:4px 10px 18px; flex-wrap:wrap;
+    border-bottom:1px solid rgba(255,255,255,.08); margin-bottom:14px;
+  }
+  .sidebar-tool{
+    display:flex; align-items:center; gap:8px;
+    padding:8px 12px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:8px;
+    color:var(--sidebar-text);
+    font-family:'Inter',sans-serif;
+    font-size:11.5px; font-weight:500;
+    cursor:pointer;
+    transition:background .15s, color .15s, border-color .15s;
+    touch-action:manipulation;
+  }
+  .sidebar-tool:hover{ background:rgba(255,255,255,.1); color:#fff; }
+  .sidebar-tool.active{ background:var(--accent); color:#fff; border-color:var(--accent); }
+  .sidebar-tool .tool-icon{ font-size:14px; line-height:1; }
+  .sidebar-tool input[type="checkbox"]{ width:14px; height:14px; accent-color:var(--accent); cursor:pointer; margin:0; }
+
   .nav-label{
     margin:16px 0 8px; padding:0 12px;
     font-size:9.5px; letter-spacing:.24em; text-transform:uppercase;
@@ -200,11 +222,8 @@
   }
   .tab.has-annotations .tab-anno-dot{ opacity:1; }
 
-  /* ============ CONTENT ============ */
-  .content{
-    flex:1; min-width:0; padding:44px clamp(22px,4vw,64px) 96px;
-    position:relative;
-  }
+  /* ===== CONTENT ===== */
+  .content{ flex:1; min-width:0; padding:44px clamp(22px,4vw,64px) 96px; position:relative; }
   .page{ display:none; max-width:1180px; margin:0 auto; position:relative; }
   .page.active{ display:block; animation:fadeUp .35s cubic-bezier(.32,.72,0,1); }
   @keyframes fadeUp{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:none; } }
@@ -215,7 +234,6 @@
     font-family:'JetBrains Mono',monospace;
   }
 
-  /* ============ COUVERTURE ============ */
   .cover{ min-height:72vh; display:flex; flex-direction:column; justify-content:center; padding:40px 0; position:relative; }
   .cover-deco{
     position:absolute; top:12%; right:8%;
@@ -264,7 +282,6 @@
   .focus-field input:focus{ border-bottom-color:var(--accent); }
   .cover-actions{ display:flex; gap:14px; flex-wrap:wrap; }
 
-  /* ============ BOUTONS ============ */
   .btn{
     font-size:13px; font-weight:600; letter-spacing:.04em;
     padding:12px 24px; border-radius:99px;
@@ -671,7 +688,7 @@
   .purge-contact .pc-name{ font-weight:500; }
   .purge-contact .pc-detail{ font-size:11.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
-  /* ============ TOP BAR MOBILE ============ */
+  /* ===== TOP BAR MOBILE ===== */
   .top-bar{
     display:none; position:fixed; top:0; left:0; right:0;
     height:calc(54px + env(safe-area-inset-top));
@@ -700,6 +717,7 @@
   }
   .top-bar .tb-menu:active{ background:rgba(255,255,255,.2); }
 
+  /* ===== MOBILE NAV ===== */
   .mobile-nav{
     display:none; position:fixed; bottom:0; left:0; right:0;
     height:calc(60px + env(safe-area-inset-bottom));
@@ -721,6 +739,7 @@
   .mobile-nav-btn .mn-icon{ font-size:20px; line-height:1; display:block; }
   .mobile-nav-btn.active{ color:var(--accent); }
 
+  /* ===== BOTTOM SHEET ===== */
   .mobile-sheet{ display:none; position:fixed; inset:0; z-index:200; pointer-events:none; }
   .mobile-sheet.open{ display:block; }
   .mobile-sheet-overlay{ position:absolute; inset:0; background:rgba(30,20,15,.45); opacity:0; transition:opacity .28s; backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); pointer-events:auto; }
@@ -762,6 +781,16 @@
   }
   .mobile-sheet-month:active{ background:var(--accent-soft); }
 
+  .pref-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 4px;
+    gap:14px;
+    border-bottom:1px solid var(--line);
+  }
+  .pref-row:last-child{ border-bottom:none; }
+  .pref-row span{ font-size:13px; color:var(--ink); }
+
+  /* ===== BADGES / BANNIÈRES ===== */
   .offline-badge{
     position:fixed; top:calc(14px + env(safe-area-inset-top));
     right:calc(14px + env(safe-area-inset-right)); z-index:400;
@@ -826,9 +855,7 @@
   .install-banner .ib-later{ background:var(--bg-soft); color:var(--ink); border:1.5px solid var(--line); }
   .ios-hint{ display:flex; align-items:center; gap:10px; padding:12px 14px; background:var(--bg-soft); border-radius:10px; font-size:12px; color:var(--muted); line-height:1.6; border:1px solid var(--line); }
 
-  /* ============================================================
-     ANNOTATION (stylet / dessin / écriture)
-     ============================================================ */
+  /* ===== ANNOTATION ===== */
   #annotation-canvas {
     position: absolute;
     top: 0; left: 0;
@@ -878,7 +905,6 @@
     color: var(--accent-strong);
     box-shadow: 0 0 0 3px var(--accent), 0 6px 22px rgba(0,0,0,0.25);
   }
-
   @media (max-width: 900px){
     .annotation-toggle {
       bottom: calc(84px + env(safe-area-inset-bottom));
@@ -987,61 +1013,44 @@
     .annotation-hint { display: none; }
   }
 
-  @media print {
-    @page { size: A4; margin: 12mm; }
-
-    .sidebar, .top-bar, .mobile-nav, .mobile-sheet,
-    .theme-picker, .nav-pills, .nav-btn, .btn,
-    .holiday-bar, .holiday-toggles, .holiday-legend,
-    .contacts-toolbar, .alpha-tabs, .contact-del, .contact-select,
-    .selection-bar, .goal-del, .habit-del, .cal-del, .cal-edit-row,
-    #add-habit, #add-goal, #add-contact, #add-holiday-btn,
-    #add-vacation-btn, #reset-calendar-btn, #pdf-sections,
-    .search-input, .section-head .eyebrow,
-    .offline-badge, .update-banner, .install-banner,
-    #tb-menu-btn, #tb-page-title, .cover-deco, .cover-deco-2,
-    .mobile-nav-btn, .annotation-toggle, .annotation-toolbar, .annotation-hint,
-    #annotation-canvas { display: none !important; }
-
-    html, body {
-      background: #fff !important;
-      padding: 0 !important;
-      margin: 0 !important;
-      height: auto !important;
-      min-height: 0 !important;
-      color: #000 !important;
-      background-image: none !important;
-    }
-    .app { display: block !important; padding: 0 !important; min-height: 0 !important; flex-direction: column !important; }
-    .content { padding: 0 !important; margin: 0 !important; max-width: none !important; }
-
-    .page { display: none !important; margin: 0 !important; padding: 0 !important; animation: none !important; }
-    .page.print-include { display: block !important; page-break-after: always; break-after: page; }
-    .page.print-include:last-of-type { page-break-after: auto; break-after: auto; }
-
-    .page.print-include .section-head { padding-bottom: 8mm; margin-bottom: 6mm; border-color: #ccc; }
-    .page.print-include .section-head h2 { font-size: 28pt; color: #000; }
-    .page.print-include .roman { color: #999; }
-    .page.print-include .card,
-    .page.print-include .mini,
-    .page.print-include .day,
-    .page.print-include .week-col,
-    .page.print-include .contact-card {
-      box-shadow: none !important;
-      border: 1px solid #ddd !important;
-      break-inside: avoid;
-    }
-    .page.print-include .day.out { border-color: transparent !important; }
-    .page.print-include .day.holiday { background: #fef3e6 !important; }
-    .page.print-include .day.vacation { background: #eaf2f7 !important; }
-    .page.print-include .big-notes { min-height: 200mm; }
-    .page.print-include .cover { min-height: auto !important; padding: 50mm 0 !important; }
-    .page.print-include .cover h1 { color: #000 !important; }
-    .page.print-include .contact-card { padding-left: 20px !important; }
-    .page.print-include textarea { border: none !important; background: transparent !important; }
-    .page.print-include .contact-select { display: none !important; }
+  /* ===== PLEIN ÉCRAN & AUTO-HIDE ===== */
+  html:fullscreen,
+  html:-webkit-full-screen {
+    background: var(--bg);
+  }
+  html:fullscreen body,
+  html:-webkit-full-screen body {
+    height: 100dvh;
+    overflow: auto;
   }
 
+  .top-bar,
+  .mobile-nav {
+    transition: transform .35s cubic-bezier(.32,.72,0,1), opacity .28s ease;
+  }
+
+  body.nav-hidden .top-bar {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  body.nav-hidden .mobile-nav {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  body.overlay-open .top-bar,
+  body.overlay-open .mobile-nav,
+  body.annotating .top-bar,
+  body.annotating .mobile-nav {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  @media (max-width: 900px) {
+    .sidebar-tools { display: none; }
+  }
+
+  /* ===== RESPONSIVE ===== */
   @media (max-width:1000px){ .day-grid{ grid-template-columns:1fr; } .week-grid{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:900px){
     .sidebar{ display:none !important; }
@@ -1102,6 +1111,62 @@
     .top-bar{ display:none !important; }
     .mobile-sheet{ display:none !important; }
   }
+
+  /* ===== PRINT ===== */
+  @media print {
+    @page { size: A4; margin: 12mm; }
+
+    .sidebar, .top-bar, .mobile-nav, .mobile-sheet,
+    .theme-picker, .sidebar-tools, .nav-pills, .nav-btn, .btn,
+    .holiday-bar, .holiday-toggles, .holiday-legend,
+    .contacts-toolbar, .alpha-tabs, .contact-del, .contact-select,
+    .selection-bar, .goal-del, .habit-del, .cal-del, .cal-edit-row,
+    #add-habit, #add-goal, #add-contact, #add-holiday-btn,
+    #add-vacation-btn, #reset-calendar-btn, #pdf-sections,
+    .search-input, .section-head .eyebrow,
+    .offline-badge, .update-banner, .install-banner,
+    #tb-menu-btn, #tb-page-title, .cover-deco, .cover-deco-2,
+    .mobile-nav-btn, .annotation-toggle, .annotation-toolbar, .annotation-hint,
+    #annotation-canvas, .pref-row { display: none !important; }
+
+    html, body {
+      background: #fff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      color: #000 !important;
+      background-image: none !important;
+    }
+    .app { display: block !important; padding: 0 !important; min-height: 0 !important; flex-direction: column !important; }
+    .content { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+
+    .page { display: none !important; margin: 0 !important; padding: 0 !important; animation: none !important; }
+    .page.print-include { display: block !important; page-break-after: always; break-after: page; }
+    .page.print-include:last-of-type { page-break-after: auto; break-after: auto; }
+
+    .page.print-include .section-head { padding-bottom: 8mm; margin-bottom: 6mm; border-color: #ccc; }
+    .page.print-include .section-head h2 { font-size: 28pt; color: #000; }
+    .page.print-include .roman { color: #999; }
+    .page.print-include .card,
+    .page.print-include .mini,
+    .page.print-include .day,
+    .page.print-include .week-col,
+    .page.print-include .contact-card {
+      box-shadow: none !important;
+      border: 1px solid #ddd !important;
+      break-inside: avoid;
+    }
+    .page.print-include .day.out { border-color: transparent !important; }
+    .page.print-include .day.holiday { background: #fef3e6 !important; }
+    .page.print-include .day.vacation { background: #eaf2f7 !important; }
+    .page.print-include .big-notes { min-height: 200mm; }
+    .page.print-include .cover { min-height: auto !important; padding: 50mm 0 !important; }
+    .page.print-include .cover h1 { color: #000 !important; }
+    .page.print-include .contact-card { padding-left: 20px !important; }
+    .page.print-include textarea { border: none !important; background: transparent !important; }
+    .page.print-include .contact-select { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -1145,6 +1210,16 @@
       <button class="theme-dot" data-theme="lavender" title="Lavande"></button>
       <button class="theme-dot" data-theme="sand" title="Sable"></button>
       <button class="theme-dot" data-theme="dark" title="Sombre"></button>
+    </div>
+    <div class="sidebar-tools">
+      <button class="sidebar-tool" id="fullscreen-toggle" title="Basculer en plein écran">
+        <span class="tool-icon">⛶</span>
+        <span class="tool-label">Plein écran</span>
+      </button>
+      <label class="sidebar-tool" title="Masquer les barres au défilement">
+        <input type="checkbox" id="auto-hide-toggle">
+        <span class="tool-label">Auto-masquer</span>
+      </label>
     </div>
     <nav class="nav-main">
       <button class="tab active" data-target="page-cover"><span class="tab-icon">✦</span> Accueil<span class="tab-anno-dot"></span></button>
@@ -1340,6 +1415,14 @@
       <div class="mobile-sheet-grid" id="ms-grid-main"></div>
       <div class="mobile-sheet-section-title">Mois 2027</div>
       <div class="mobile-sheet-months" id="ms-grid-months"></div>
+      <div class="mobile-sheet-section-title">Préférences</div>
+      <div class="pref-row">
+        <span>Masquer les barres au défilement</span>
+        <label class="holiday-toggle" style="gap: 0;">
+          <input type="checkbox" id="auto-hide-toggle-mobile">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
     </div>
   </div>
 
@@ -2196,7 +2279,7 @@
     const qEsc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     return escaped.replace(new RegExp('('+qEsc+')', 'gi'), '<mark>$1</mark>');
   }
-  const SKIP_KEYS = new Set(['p2027_holidays','p2027_vacations','p2027_showHolidays','p2027_showVacations','p2027_theme','p2027_annotations']);
+  const SKIP_KEYS = new Set(['p2027_holidays','p2027_vacations','p2027_showHolidays','p2027_showVacations','p2027_theme','p2027_annotations','p2027_autoHide']);
 
   function performSearch(rawQuery){
     const q = rawQuery.toLowerCase().trim();
@@ -2320,9 +2403,7 @@
   document.getElementById('pdf-select-all').onclick = () => { PDF_SECTIONS.forEach(s => s.checked = true); renderPdfSections(); };
   document.getElementById('pdf-select-none').onclick = () => { PDF_SECTIONS.forEach(s => s.checked = false); renderPdfSections(); };
 
-  /* ============================================================
-     ANNOTATION — stylet, doigt, souris
-     ============================================================ */
+  /* ============ ANNOTATION ============ */
   let annoCanvas = null;
   let annoCtx = null;
   let currentStroke = null;
@@ -2343,27 +2424,18 @@
     annoCtx = annoCanvas.getContext('2d');
     resizeAnnotationCanvas();
     redrawAnnotations();
-    setupAnnotationEvents();
 
-    // Appliquer les valeurs sauvegardées des contrôles
     const colorInput = document.getElementById('annotation-color');
     const sizeInput = document.getElementById('annotation-size');
     if (colorInput) colorInput.value = state.annotationColor;
     if (sizeInput) sizeInput.value = state.annotationSize;
 
-    // Pointer down/move/up
     annoCanvas.addEventListener('pointerdown', onAnnoPointerDown);
     annoCanvas.addEventListener('pointermove', onAnnoPointerMove);
     annoCanvas.addEventListener('pointerup', onAnnoPointerUp);
     annoCanvas.addEventListener('pointercancel', onAnnoPointerUp);
     annoCanvas.addEventListener('pointerleave', onAnnoPointerUp);
-
-    // Prevent context menu on long press
     annoCanvas.addEventListener('contextmenu', e => e.preventDefault());
-  }
-
-  function setupAnnotationEvents() {
-    // Pas d'événements supplémentaires ici, tout est dans initAnnotationCanvas
   }
 
   function resizeAnnotationCanvas() {
@@ -2371,9 +2443,7 @@
     const c = document.getElementById('content');
     if (!c) return;
     const dpr = window.devicePixelRatio || 1;
-    // Largeur : toute la zone contenu (inclut les paddings)
     const w = c.clientWidth;
-    // Hauteur : hauteur du contenu réel
     const h = Math.max(c.scrollHeight, window.innerHeight);
     annoCanvas.style.width = w + 'px';
     annoCanvas.style.height = h + 'px';
@@ -2409,9 +2479,7 @@
     } else {
       annoCtx.beginPath();
       annoCtx.moveTo(pts[0].x, pts[0].y);
-      for (let i = 1; i < pts.length; i++) {
-        annoCtx.lineTo(pts[i].x, pts[i].y);
-      }
+      for (let i = 1; i < pts.length; i++) annoCtx.lineTo(pts[i].x, pts[i].y);
       annoCtx.stroke();
     }
     annoCtx.restore();
@@ -2429,9 +2497,7 @@
     const start = Math.max(1, fromIdx);
     annoCtx.beginPath();
     annoCtx.moveTo(pts[start - 1].x, pts[start - 1].y);
-    for (let i = start; i < pts.length; i++) {
-      annoCtx.lineTo(pts[i].x, pts[i].y);
-    }
+    for (let i = start; i < pts.length; i++) annoCtx.lineTo(pts[i].x, pts[i].y);
     annoCtx.stroke();
     annoCtx.restore();
   }
@@ -2442,12 +2508,8 @@
     if (e.pointerType === 'pen') lastPenTime = Date.now();
     if (e.pointerType === 'touch' && Date.now() - lastPenTime < 600) return;
 
-    // Vérifier si la page a changé
     const key = getCurrentPageKey();
-    if (key !== currentDrawnKey) {
-      resizeAnnotationCanvas();
-      redrawAnnotations();
-    }
+    if (key !== currentDrawnKey) { resizeAnnotationCanvas(); redrawAnnotations(); }
 
     e.preventDefault();
     try { annoCanvas.setPointerCapture(e.pointerId); } catch(_) {}
@@ -2467,11 +2529,9 @@
       points: [{ x, y, p: pressureFactor }]
     };
 
-    // Ajouter au state immédiatement
     if (!state.annotations[key]) state.annotations[key] = [];
     state.annotations[key].push(currentStroke);
 
-    // Dessiner le point initial
     drawStrokeFull(currentStroke);
     updateTabAnnotationDots();
   }
@@ -2495,18 +2555,12 @@
       currentStroke.points.push({ x, y, p: ev.pressure || 0.5 });
     }
 
-    if (currentStroke.points.length > oldLen) {
-      drawNewSegments(currentStroke, oldLen);
-    }
+    if (currentStroke.points.length > oldLen) drawNewSegments(currentStroke, oldLen);
   }
 
   function onAnnoPointerUp(e) {
     if (!currentStroke) return;
     try { annoCanvas.releasePointerCapture(e.pointerId); } catch(_) {}
-    // Ne conserver le trait que s'il a au moins 1 point
-    if (currentStroke.points.length < 2 && currentStroke.tool !== 'eraser') {
-      // Petit point, on garde quand même
-    }
     currentStroke = null;
     store.set('annotations', state.annotations);
   }
@@ -2516,7 +2570,6 @@
     resizeAnnotationCanvas();
     redrawAnnotations();
   }
-
   function refreshCanvasIfActive() {
     if (state.annotating) refreshCanvas();
   }
@@ -2529,12 +2582,10 @@
     if (toggleBtn) toggleBtn.classList.toggle('active', on);
 
     if (on) {
-      // Attendre que le DOM soit stabilisé
       setTimeout(() => {
         resizeAnnotationCanvas();
         redrawAnnotations();
         updateTabAnnotationDots();
-        // Hint qui disparaît
         const hint = document.getElementById('annotation-hint');
         if (hint) {
           hint.classList.remove('fade');
@@ -2542,9 +2593,7 @@
         }
       }, 60);
     } else {
-      if (annoCtx && annoCanvas) {
-        annoCtx.clearRect(0, 0, annoCanvas._cssW || 9999, annoCanvas._cssH || 9999);
-      }
+      if (annoCtx && annoCanvas) annoCtx.clearRect(0, 0, annoCanvas._cssW || 9999, annoCanvas._cssH || 9999);
       store.set('annotations', state.annotations);
     }
   }
@@ -2558,7 +2607,6 @@
       const has = state.annotations[key] && state.annotations[key].length > 0;
       tab.classList.toggle('has-annotations', !!has);
     });
-    // Mois
     MONTHS.forEach((name, m) => {
       const tab = document.querySelector('.nav-months .tab[data-target="page-m' + m + '"]');
       if (tab) {
@@ -2569,7 +2617,6 @@
     });
   }
 
-  /* Wiring toolbar */
   (function initAnnotationUI(){
     const toggle = document.getElementById('annotation-toggle');
     if (toggle) toggle.onclick = () => toggleAnnotationMode();
@@ -2620,7 +2667,6 @@
     const sizeInput = document.getElementById('annotation-size');
     if (sizeInput) sizeInput.addEventListener('input', e => { state.annotationSize = parseInt(e.target.value) || 3; });
 
-    // Redimensionnement
     let resizeTimeout;
     window.addEventListener('resize', () => {
       if (!state.annotating) return;
@@ -2628,7 +2674,6 @@
       resizeTimeout = setTimeout(refreshCanvas, 200);
     });
 
-    // Scroll : vérifier si les dimensions ont changé (contenu qui grandit)
     let scrollTimeout;
     window.addEventListener('scroll', () => {
       if (!state.annotating) return;
@@ -2644,16 +2689,140 @@
       }, 250);
     }, { passive: true });
 
-    // Vérification périodique du changement de page (au cas où)
     setInterval(() => {
       if (!state.annotating) return;
       const key = getCurrentPageKey();
-      if (key !== currentDrawnKey) {
-        resizeAnnotationCanvas();
-        redrawAnnotations();
-      }
+      if (key !== currentDrawnKey) { resizeAnnotationCanvas(); redrawAnnotations(); }
     }, 800);
   })();
+
+  /* ============ PLEIN ÉCRAN ============ */
+  function initFullscreen() {
+    const btn = document.getElementById('fullscreen-toggle');
+    if (!btn) return;
+
+    const getFs = () => document.fullscreenElement || document.webkitFullscreenElement ||
+                         document.mozFullScreenElement || document.msFullscreenElement;
+
+    const updateState = () => {
+      const isFs = !!getFs();
+      btn.classList.toggle('active', isFs);
+      const label = btn.querySelector('.tool-label');
+      if (label) label.textContent = isFs ? 'Quitter plein écran' : 'Plein écran';
+    };
+
+    btn.addEventListener('click', async () => {
+      try {
+        if (getFs()) {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+          else if (document.mozCancelFullScreen) await document.mozCancelFullScreen();
+          else if (document.msExitFullscreen) await document.msExitFullscreen();
+        } else {
+          const el = document.documentElement;
+          if (el.requestFullscreen) await el.requestFullscreen();
+          else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+          else if (el.mozRequestFullScreen) await el.mozRequestFullScreen();
+          else if (el.msRequestFullscreen) await el.msRequestFullscreen();
+          else {
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            alert(isIOS
+              ? 'Le mode plein écran n\'est pas disponible sur iPhone/iPad dans Safari.\n\nAstuce : ajoutez le planner à l\'écran d\'accueil (Partager → Sur l\'écran d\'accueil) pour un mode plein écran natif.'
+              : 'Le mode plein écran n\'est pas disponible sur ce navigateur.');
+          }
+        }
+      } catch (err) { console.warn('[Fullscreen]', err); }
+    });
+
+    ['fullscreenchange','webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange']
+      .forEach(evt => document.addEventListener(evt, updateState));
+
+    updateState();
+  }
+
+  /* ============ AUTO-HIDE DES NAVS ============ */
+  let autoHideEnabled = store.get('autoHide', true);
+  let lastScrollY = 0;
+  let navHideTimer = null;
+
+  function suppressAutoHide() {
+    return !!(
+      document.querySelector('.mobile-sheet.open, .duplicate-modal.open') ||
+      document.body.classList.contains('annotating')
+    );
+  }
+  function showNavs() {
+    document.body.classList.remove('nav-hidden');
+    resetNavHideTimer();
+  }
+  function hideNavs() {
+    if (suppressAutoHide() || !autoHideEnabled) return;
+    if (window.scrollY < 100) return;
+    document.body.classList.add('nav-hidden');
+  }
+  function resetNavHideTimer() {
+    clearTimeout(navHideTimer);
+    if (!autoHideEnabled || suppressAutoHide()) return;
+    if (window.scrollY < 150) return;
+    navHideTimer = setTimeout(hideNavs, 5000);
+  }
+
+  function initAutoHide() {
+    const cbDesktop = document.getElementById('auto-hide-toggle');
+    const cbMobile  = document.getElementById('auto-hide-toggle-mobile');
+
+    const applyToggle = (val) => {
+      if (cbDesktop) cbDesktop.checked = val;
+      if (cbMobile) cbMobile.checked = val;
+    };
+    applyToggle(autoHideEnabled);
+
+    const handleToggle = (e) => {
+      autoHideEnabled = e.target.checked;
+      store.set('autoHide', autoHideEnabled);
+      applyToggle(autoHideEnabled);
+      if (!autoHideEnabled) showNavs();
+      else resetNavHideTimer();
+    };
+    if (cbDesktop) cbDesktop.addEventListener('change', handleToggle);
+    if (cbMobile)  cbMobile.addEventListener('change', handleToggle);
+
+    window.addEventListener('scroll', () => {
+      if (!autoHideEnabled) return;
+      const y = Math.max(0, window.scrollY);
+      const delta = y - lastScrollY;
+      const atTop = y < 50;
+      const atBottom = (window.innerHeight + y) >= (document.documentElement.scrollHeight - 80);
+      if (atTop || atBottom) showNavs();
+      else if (Math.abs(delta) > 15) {
+        if (delta > 0) hideNavs();
+        else showNavs();
+      } else resetNavHideTimer();
+      lastScrollY = y;
+    }, { passive: true });
+
+    const onInteract = () => {
+      if (!autoHideEnabled) return;
+      if (document.body.classList.contains('nav-hidden')) showNavs();
+      else resetNavHideTimer();
+    };
+    document.addEventListener('touchstart', onInteract, { passive: true });
+    document.addEventListener('click', onInteract);
+    document.addEventListener('keydown', onInteract);
+
+    const observer = new MutationObserver(() => {
+      const hasOverlay = !!document.querySelector('.mobile-sheet.open, .duplicate-modal.open');
+      document.body.classList.toggle('overlay-open', hasOverlay);
+      if (hasOverlay) showNavs();
+    });
+    observer.observe(document.body, {
+      childList: true, subtree: true,
+      attributes: true, attributeFilter: ['class']
+    });
+
+    resetNavHideTimer();
+    window.__showNavs = showNavs;
+  }
 
   /* DATA */
   function renderStats(){
@@ -2684,7 +2853,7 @@
       const k = localStorage.key(i);
       if (k && k.startsWith('p2027_')) data[k] = localStorage.getItem(k);
     }
-    data['_meta'] = { exported: new Date().toISOString(), app:'Planner 2027 Student', version:10 };
+    data['_meta'] = { exported: new Date().toISOString(), app:'Planner 2027 Student', version:11 };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -2724,6 +2893,7 @@
     if (id === 'page-search') setTimeout(() => document.getElementById('global-search').focus(), 120);
     updateTopBarTitle(id);
     setTimeout(refreshCanvasIfActive, 100);
+    if (window.__showNavs) window.__showNavs();
   }
 
   function updateTopBarTitle(id){
@@ -2735,13 +2905,7 @@
     if (m) el.textContent = '· ' + MONTHS[parseInt(m[1])];
   }
 
-  /* CLIC DELEGATION */
   document.addEventListener('click', e => {
-    if (state.annotating) {
-      // En mode annotation, seuls les boutons de la toolbar et le toggle fonctionnent
-      // Les clics sur .page sont bloqués par pointer-events: none
-      // Les clics ailleurs (sidebar, toolbar) restent actifs
-    }
     const sr = e.target.closest('.search-result');
     if (sr){
       if (sr.dataset.weekOf){ const d=new Date(sr.dataset.weekOf+'T00:00:00'); if (!isNaN(d)){ state.weekStart=getMonday(d); renderWeek(); } showPage('page-week'); return; }
@@ -2800,7 +2964,6 @@
     if (mini){ e.preventDefault(); showPage(mini.dataset.goto); }
   });
 
-  /* MOBILE NAV */
   (function initMobile(){
     const sheet = document.getElementById('mobile-sheet');
     const sheetMain = document.getElementById('ms-grid-main');
@@ -2829,8 +2992,8 @@
     mobileNav.addEventListener('click', e => {
       const btn = e.target.closest('[data-mnav]');
       if (!btn) return;
-      if (btn.dataset.mnav === '__more'){ openSheet(); }
-      else { showPage(btn.dataset.mnav); }
+      if (btn.dataset.mnav === '__more') openSheet();
+      else showPage(btn.dataset.mnav);
     });
     if (menuBtn) menuBtn.addEventListener('click', openSheet);
     sheet.addEventListener('click', e => {
@@ -2842,7 +3005,6 @@
     });
   })();
 
-  /* PWA / OFFLINE */
   (function initOffline(){
     const supportsSW = 'serviceWorker' in navigator;
     const isHttps = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
@@ -2857,7 +3019,7 @@
           const newW = reg.installing;
           if (!newW) return;
           newW.addEventListener('statechange', () => {
-            if (newW.state === 'installed' && navigator.serviceWorker.controller){ showUpdateBanner(); }
+            if (newW.state === 'installed' && navigator.serviceWorker.controller) showUpdateBanner();
           });
         });
         if (navigator.onLine) reg.update().catch(() => {});
@@ -2928,6 +3090,9 @@
     const colors = { blush:'#f4e4e1', sage:'#e3ead8', ocean:'#d8e8f2', lavender:'#e6dcf0', sand:'#f0e6d6', dark:'#2e2a27' };
     meta.setAttribute('content', colors[state.theme] || '#f4e4e1');
   }
+
+  initFullscreen();
+  initAutoHide();
 
   renderWeek();
   renderDay();
