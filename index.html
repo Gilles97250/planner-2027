@@ -82,7 +82,7 @@
   .app{ display:flex; min-height:100vh; }
   @supports (height:100dvh){ html,body{ height:100dvh; } .sidebar{ height:100dvh; } }
 
-  /* ===== SIDEBAR ===== */
+  /* SIDEBAR */
   .sidebar{
     width:250px; flex:0 0 250px;
     background:var(--sidebar-bg); color:var(--sidebar-text);
@@ -112,14 +112,14 @@
   .tab:hover{ color:#fff; background:var(--sidebar-hover); }
   .tab.active{ background:var(--accent); color:#fff; font-weight:500; }
 
-  /* ===== CONTENT ===== */
+  /* CONTENT */
   .content{ flex:1; min-width:0; padding:40px clamp(20px,3.5vw,56px) 80px; }
   .page{ display:none; max-width:1200px; margin:0 auto; }
   .page.active{ display:block; animation:fade .3s ease; }
   @keyframes fade{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
   .eyebrow{ margin:0 0 6px; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); font-weight:600; }
 
-  /* ===== COVER ===== */
+  /* COVER */
   .cover{ min-height:70vh; display:flex; flex-direction:column; justify-content:center; padding:30px 0; }
   .cover h1{ font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(80px,16vw,200px); font-weight:300; line-height:.86; letter-spacing:-.02em; margin:0 0 6px; color:var(--accent-strong); }
   .cover .tagline{ font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(18px,2.2vw,26px); font-weight:300; color:var(--muted); margin:0 0 30px; max-width:540px; line-height:1.45; }
@@ -141,7 +141,7 @@
   .nav-btn{ width:38px; height:38px; border-radius:50%; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:16px; display:grid; place-items:center; transition:.15s; touch-action:manipulation; }
   .nav-btn:hover{ border-color:var(--accent); color:var(--accent); }
 
-  /* ===== HOLIDAY BAR ===== */
+  /* HOLIDAY BAR */
   .holiday-bar{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 14px; margin-bottom:16px; background:var(--surface); border:1px solid var(--line); border-radius:10px; flex-wrap:wrap; }
   .holiday-toggles{ display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
   .holiday-toggle{ display:flex; align-items:center; gap:10px; cursor:pointer; font-size:12.5px; font-weight:500; touch-action:manipulation; }
@@ -157,7 +157,7 @@
   .legend-dot.observance{ background:transparent; border:1.5px solid var(--holiday-border); box-sizing:border-box; }
   .legend-dot.vacation{ background:var(--vacation-border); }
 
-  /* ===== CALENDAR ===== */
+  /* CALENDAR */
   .cal-head{ display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin-bottom:8px; }
   .cal-head-cell{ text-align:center; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:600; }
   .cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
@@ -182,7 +182,7 @@
   .day-banners{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
   .day-banners .day-holiday-banner{ margin:0; }
 
-  /* ===== CARDS ===== */
+  /* CARDS */
   .panels{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:28px; }
   .card{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px 24px; }
   .card h3{ font-family:'Cormorant Garamond',Georgia,serif; font-size:20px; font-weight:500; margin:0 0 14px; }
@@ -195,7 +195,7 @@
   .goal input[type="text"]{ flex:1; min-width:0; border:none; background:transparent; font-size:14px; padding:2px 0; outline:none; }
   .goal input[type="text"]::placeholder{ color:var(--line-strong); }
 
-  /* ===== YEAR ===== */
+  /* YEAR */
   .year-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:16px; }
   .mini{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px; text-align:left; transition:.18s; cursor:pointer; touch-action:manipulation; }
   .mini:hover{ border-color:var(--accent); transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.06); }
@@ -206,7 +206,7 @@
   .mday{ text-align:center; font-size:11px; padding:3px 0; border-radius:5px; color:var(--ink); }
   .mday.out{ color:var(--line-strong); }
 
-  /* ===== WEEK ===== */
+  /* WEEK */
   .week-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:10px; }
   .week-col{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px; min-width:0; }
   .week-col-head{ padding-bottom:8px; margin-bottom:8px; border-bottom:1px solid var(--line); }
@@ -217,7 +217,7 @@
   .week-col textarea{ width:100%; min-height:340px; border:none; background:transparent; resize:none; font-size:13px; line-height:1.7; outline:none; }
   .week-col textarea::placeholder{ color:var(--line-strong); }
 
-  /* ===== DAY ===== */
+  /* DAY */
   .prio-list{ display:flex; flex-direction:column; gap:6px; }
   .prio-list input{ width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); font-size:14px; outline:none; }
   .prio-list input:focus{ border-color:var(--accent); }
@@ -228,7 +228,7 @@
   .hour-row input{ width:100%; border:none; background:transparent; padding:5px 0; font-size:13.5px; outline:none; }
   .hour-row input:focus{ padding:5px 8px; background:var(--accent-soft); border-radius:5px; }
 
-  /* ===== HABITS ===== */
+  /* HABITS */
   .habits-controls{ display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:20px; }
   .hab-month{ font-family:'Cormorant Garamond',Georgia,serif; font-size:22px; font-weight:500; min-width:180px; text-align:center; }
   .habits-table{ overflow-x:auto; margin-bottom:16px; -webkit-overflow-scrolling:touch; }
@@ -246,7 +246,7 @@
   .habit-del:hover{ background:var(--accent-soft); color:var(--accent-strong); }
   .empty{ color:var(--muted); font-style:italic; padding:20px 0; text-align:center; }
 
-  /* ===== GOALS ===== */
+  /* GOALS */
   .goal-item{ display:grid; grid-template-columns:24px 1fr 130px 30px; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); }
   .goal-item:last-child{ border-bottom:none; }
   .goal-item input[type="checkbox"]{ width:17px; height:17px; accent-color:var(--accent); cursor:pointer; }
@@ -257,7 +257,7 @@
   .goal-del{ width:26px; height:26px; border-radius:50%; border:none; background:transparent; color:var(--muted); font-size:16px; display:grid; place-items:center; }
   .goal-del:hover{ background:var(--accent-soft); color:var(--accent-strong); }
 
-  /* ===== CONTACTS ===== */
+  /* CONTACTS */
   .contacts-toolbar{ display:flex; gap:12px; margin-bottom:16px; align-items:center; flex-wrap:wrap; }
   .contacts-toolbar input[type="search"]{ flex:1; min-width:200px; padding:10px 14px; border:1px solid var(--line); background:var(--surface); border-radius:8px; font-size:14px; outline:none; }
   .contacts-toolbar input[type="search"]:focus{ border-color:var(--accent); }
@@ -285,17 +285,17 @@
   .contact-field input:focus,.contact-field textarea:focus,.contact-field select:focus{ border-color:var(--accent); }
   .contact-field textarea{ resize:vertical; min-height:52px; }
 
-  /* ===== NOTES ===== */
+  /* NOTES */
   .big-notes{ width:100%; min-height:60vh; border:none; outline:none; resize:vertical; font-family:'Cormorant Garamond',Georgia,serif; font-size:17.5px; line-height:34px; padding:0 2px; background:repeating-linear-gradient(transparent,transparent 33px,var(--line) 33px,var(--line) 34px); background-attachment:local; }
   .big-notes::placeholder{ color:var(--line-strong); }
 
-  /* ===== STATS ===== */
+  /* STATS */
   .stats-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; }
   .stat{ text-align:center; padding:14px 8px; background:var(--bg); border-radius:10px; }
   .stat-num{ font-family:'Cormorant Garamond',Georgia,serif; font-size:32px; font-weight:500; color:var(--accent-strong); line-height:1; }
   .stat-lbl{ font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-top:6px; }
 
-  /* ===== SEARCH ===== */
+  /* SEARCH */
   .search-input{ width:100%; padding:14px 18px; border:1px solid var(--line); border-radius:10px; background:var(--surface); font-size:15px; outline:none; }
   .search-input:focus{ border-color:var(--accent); }
   .search-result{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:10px; cursor:pointer; transition:.15s; touch-action:manipulation; }
@@ -307,13 +307,13 @@
   .search-hint{ color:var(--muted); font-style:italic; padding:30px 0; text-align:center; }
   .search-count{ font-size:12px; color:var(--muted); margin-bottom:14px; }
 
-  /* ===== PDF ===== */
+  /* PDF */
   #pdf-sections{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; margin-bottom:20px; }
   .pdf-check{ display:flex; align-items:center; gap:10px; padding:10px 14px; background:var(--bg); border-radius:8px; cursor:pointer; font-size:13.5px; }
   .pdf-check:hover{ background:var(--accent-soft); }
   .pdf-check input{ accent-color:var(--accent); width:15px; height:15px; cursor:pointer; }
 
-  /* ===== CALENDAR EDITOR ===== */
+  /* CALENDAR EDITOR */
   .cal-edit-row{ display:grid; grid-template-columns:150px 1fr 150px 30px; gap:8px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); }
   .cal-edit-row:last-child{ border-bottom:none; }
   .cal-edit-row.vac-row{ grid-template-columns:1fr 150px 150px 30px; }
@@ -322,7 +322,7 @@
   .cal-del{ width:26px; height:26px; border-radius:50%; border:none; background:transparent; color:var(--muted); font-size:16px; display:grid; place-items:center; }
   .cal-del:hover{ background:var(--accent-soft); color:var(--accent-strong); }
 
-  /* ===== MODALS ===== */
+  /* MODALS */
   .duplicate-modal{ position:fixed; inset:0; z-index:600; display:none; align-items:center; justify-content:center; padding:20px; }
   .duplicate-modal.open{ display:flex; }
   .duplicate-overlay{ position:absolute; inset:0; background:rgba(0,0,0,.5); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
@@ -344,7 +344,7 @@
   .purge-contact .pc-name{ font-weight:500; }
   .purge-contact .pc-detail{ font-size:11.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
-  /* ===== TOP BAR ===== */
+  /* TOP BAR */
   .top-bar{ display:none; position:fixed; top:0; left:0; right:0; height:calc(52px + var(--safe-top)); padding-top:var(--safe-top); padding-left:max(12px,calc(12px + var(--safe-left))); padding-right:max(12px,calc(12px + var(--safe-right))); background:var(--sidebar-bg); color:#fff; z-index:300; align-items:center; justify-content:space-between; backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(255,255,255,.08); }
   .top-bar .tb-brand{ display:flex; align-items:center; gap:10px; font-family:'Cormorant Garamond',Georgia,serif; font-size:17px; font-weight:500; letter-spacing:.03em; }
   .top-bar .tb-brand-mark{ width:30px; height:30px; border-radius:8px; background:var(--accent); display:grid; place-items:center; font-size:13px; font-weight:600; font-family:'Cormorant Garamond',Georgia,serif; }
@@ -352,14 +352,14 @@
   .top-bar .tb-menu{ width:44px; height:44px; border-radius:10px; background:rgba(255,255,255,.08); border:none; color:#fff; font-size:20px; display:grid; place-items:center; cursor:pointer; touch-action:manipulation; }
   .top-bar .tb-menu:active{ background:rgba(255,255,255,.2); }
 
-  /* ===== MOBILE NAV ===== */
+  /* MOBILE NAV */
   .mobile-nav{ display:none; position:fixed; bottom:0; left:0; right:0; height:calc(58px + var(--safe-bottom)); padding-bottom:var(--safe-bottom); padding-left:var(--safe-left); padding-right:var(--safe-right); background:var(--sidebar-bg); border-top:1px solid rgba(255,255,255,.08); z-index:100; justify-content:space-around; align-items:stretch; backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); }
   .mobile-nav-btn{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:6px 4px; background:none; border:none; color:var(--sidebar-text); font-family:inherit; font-size:10px; font-weight:500; letter-spacing:.02em; min-height:44px; cursor:pointer; transition:color .15s; touch-action:manipulation; }
   .mobile-nav-btn:active{ opacity:.6; }
   .mobile-nav-btn .mn-icon{ font-size:20px; line-height:1; display:block; }
   .mobile-nav-btn.active{ color:var(--accent); }
 
-  /* ===== BOTTOM SHEET ===== */
+  /* BOTTOM SHEET */
   .mobile-sheet{ display:none; position:fixed; inset:0; z-index:200; pointer-events:none; }
   .mobile-sheet.open{ display:block; }
   .mobile-sheet-overlay{ position:absolute; inset:0; background:rgba(0,0,0,.4); opacity:0; transition:opacity .25s; backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px); pointer-events:auto; }
@@ -378,7 +378,7 @@
   .mobile-sheet-month{ padding:10px 6px; background:var(--bg); border:1px solid var(--line); border-radius:8px; font-size:12px; font-weight:500; color:var(--ink); cursor:pointer; text-align:center; min-height:40px; touch-action:manipulation; }
   .mobile-sheet-month:active{ background:var(--accent-soft); }
 
-  /* ===== BADGES / BANNERS ===== */
+  /* BADGES / BANNERS */
   .offline-badge{ position:fixed; top:calc(12px + var(--safe-top)); right:calc(12px + var(--safe-right)); z-index:400; display:inline-flex; align-items:center; gap:8px; padding:8px 14px; background:var(--surface); border:1px solid var(--line-strong); border-radius:99px; font-size:12px; font-weight:500; color:var(--ink); box-shadow:0 4px 16px rgba(0,0,0,.12); transform:translateY(-80px); opacity:0; transition:transform .3s,opacity .3s; pointer-events:none; }
   .offline-badge.visible{ transform:translateY(0); opacity:1; }
   .offline-badge .dot{ width:8px; height:8px; border-radius:50%; background:#c4654a; flex:0 0 8px; animation:pulse 1.6s infinite; }
@@ -410,7 +410,69 @@
   .install-banner .ib-later{ background:var(--bg); color:var(--ink); border:1px solid var(--line); }
   .ios-hint{ display:flex; align-items:center; gap:8px; padding:10px 12px; background:var(--bg); border-radius:10px; font-size:12px; color:var(--muted); line-height:1.5; }
 
-  /* ===== RESPONSIVE ===== */
+  /* PDF MODE (client-side generation) */
+  .pdf-mode .sidebar,
+  .pdf-mode .top-bar,
+  .pdf-mode .mobile-nav,
+  .pdf-mode .mobile-sheet,
+  .pdf-mode .theme-picker,
+  .pdf-mode .nav-pills,
+  .pdf-mode .nav-btn,
+  .pdf-mode .btn,
+  .pdf-mode .holiday-bar,
+  .pdf-mode .holiday-toggles,
+  .pdf-mode .selection-bar,
+  .pdf-mode .contacts-toolbar,
+  .pdf-mode .alpha-tabs,
+  .pdf-mode .contact-del,
+  .pdf-mode .contact-select,
+  .pdf-mode .goal-del,
+  .pdf-mode .habit-del,
+  .pdf-mode .cal-del,
+  .pdf-mode .cal-edit-row,
+  .pdf-mode #add-habit,
+  .pdf-mode #add-goal,
+  .pdf-mode #add-contact,
+  .pdf-mode #add-holiday-btn,
+  .pdf-mode #add-vacation-btn,
+  .pdf-mode #reset-calendar-btn,
+  .pdf-mode #pdf-sections,
+  .pdf-mode .offline-badge,
+  .pdf-mode .update-banner,
+  .pdf-mode .install-banner,
+  .pdf-mode .section-head .eyebrow,
+  .pdf-mode #pdf-help {
+    display: none !important;
+  }
+  .pdf-mode .page{
+    display: block !important;
+    padding: 0 !important;
+    max-width: none !important;
+    animation: none !important;
+  }
+  .pdf-mode .contact-card{
+    padding-left: 20px !important;
+  }
+  .pdf-mode .card,
+  .pdf-mode .mini,
+  .pdf-mode .day,
+  .pdf-mode .week-col,
+  .pdf-mode .contact-card{
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .pdf-mode .section-head{
+    break-after: avoid;
+  }
+  .pdf-mode .cover{
+    min-height: auto !important;
+    padding: 60mm 0 !important;
+  }
+  .pdf-mode .big-notes{
+    min-height: 220mm !important;
+  }
+
+  /* RESPONSIVE */
   @media (max-width:1000px){ .day-grid{ grid-template-columns:1fr; } .week-grid{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:900px){
     .sidebar{ display:none !important; }
@@ -476,7 +538,7 @@
     .goal-del,.habit-del,.nav-btn,#add-habit,#add-goal,#add-contact,
     .btn,.search-input,#pdf-sections,.section-head .eyebrow,.holiday-bar,
     .cal-edit-row,.cal-del,#add-holiday-btn,#add-vacation-btn,#reset-calendar-btn,
-    .cal-edit-help,.holiday-toggles,.mobile-nav,.top-bar,.mobile-sheet,
+    .holiday-toggles,.mobile-nav,.top-bar,.mobile-sheet,
     .offline-badge,.update-banner,.install-banner,.contact-select,.selection-bar
     { display:none !important; }
     body{ background:#fff !important; padding:0 !important; }
@@ -485,8 +547,6 @@
     .page{ display:none !important; margin:0 !important; }
     .page.print-include{ display:block !important; page-break-after:always; }
     .page.print-include:last-of-type{ page-break-after:auto; }
-    .card,.mini,.day,.week-col,.contact-card{ box-shadow:none !important; }
-    .section-head{ page-break-after:avoid; }
   }
 </style>
 </head>
@@ -654,7 +714,7 @@
     <section class="page" id="page-pdf">
       <header class="section-head"><div><p class="eyebrow">Impression sélective</p><h2>Export PDF</h2></div><span class="roman">⎙</span></header>
       <div class="card">
-        <p class="help" id="pdf-help">Cochez les sections à inclure, puis cliquez sur « Générer le PDF ». Dans la fenêtre d'impression : <b>Enregistrer au format PDF</b>, marges <b>Aucune</b>, échelle <b>100 %</b>, cocher <b>Graphiques d'arrière-plan</b>.</p>
+        <p class="help" id="pdf-help">Cochez les sections à inclure, puis cliquez sur « Générer le PDF ». Le PDF sera généré automatiquement et vous pourrez l'enregistrer dans Fichiers.</p>
         <div id="pdf-sections"></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
           <button class="btn" id="pdf-generate">⎙ Générer le PDF</button>
@@ -1044,7 +1104,7 @@
   }
   document.getElementById('add-goal').onclick = () => { state.goals.push({id:'g'+Date.now(), text:'', category:'Personnel', done:false}); store.set('goals',state.goals); renderGoals(); };
 
-  /* ===== CONTACTS ===== */
+  /* CONTACTS */
   function getFilteredContacts(){
     const search = (document.getElementById('contact-search').value || '').toLowerCase().trim();
     const filter = state.contactFilter;
@@ -1451,7 +1511,7 @@
     applyPurge(groups, action);
   };
 
-  /* ===== CALENDAR EDITOR ===== */
+  /* CALENDAR EDITOR */
   function renderHolidaysEditor(){
     const box = document.getElementById('holidays-editor');
     const sorted = state.holidays.slice().sort((a,b) => (a.date||'').localeCompare(b.date||''));
@@ -1537,7 +1597,7 @@
     saveCalendar(); renderHolidaysEditor(); renderVacationsEditor();
   };
 
-  /* ===== SEARCH ===== */
+  /* SEARCH */
   function previewAround(text, q){
     if (!text) return '';
     const idx = text.toLowerCase().indexOf(q);
@@ -1644,15 +1704,9 @@
 
   function triggerPrint(){
     const selected = PDF_SECTIONS.filter(s => s.checked);
-    if (selected.length === 0){
-      alert('Sélectionnez au moins une section à imprimer.');
-      return;
-    }
+    if (selected.length === 0){ alert('Sélectionnez au moins une section à imprimer.'); return; }
     const pages = selected.map(s => document.getElementById(s.id)).filter(Boolean);
-    if (pages.length === 0){
-      alert('Aucune section valide à imprimer.');
-      return;
-    }
+    if (pages.length === 0){ alert('Aucune section valide à imprimer.'); return; }
 
     pages.forEach((p, i) => {
       p.classList.add('print-include');
@@ -1672,34 +1726,121 @@
 
     window.addEventListener('afterprint', doCleanup, { once: true });
 
-    try {
-      window.print();
-    } catch (err) {
-      console.warn('Impression impossible :', err);
-      doCleanup();
-    }
+    try { window.print(); }
+    catch (err){ console.warn('Impression impossible :', err); doCleanup(); }
 
     setTimeout(doCleanup, 60000);
   }
 
-  document.getElementById('pdf-generate').onclick = () => {
-    const isIOSDevice = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    const isStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-
-    if (isIOSDevice && isStandaloneMode){
-      const goSafari = confirm(
-        'Sur iPhone en mode application, l\'impression n\'est pas disponible.\n\n' +
-        'Pour générer le PDF, le planner doit s\'ouvrir dans Safari.\n\n' +
-        'Ouvrir dans Safari maintenant ?'
-      );
-      if (goSafari){
-        const url = location.origin + location.pathname + '?print=1';
-        window.open(url, '_blank');
-      }
-      return;
+  /* Chargement html2pdf lazy */
+  let html2pdfLoading = null;
+  function loadHtml2Pdf(){
+    if (window.html2pdf) return Promise.resolve();
+    if (html2pdfLoading) return html2pdfLoading;
+    if (!navigator.onLine && !window.html2pdf){
+      return Promise.reject(new Error('Connexion Internet requise la première fois pour télécharger la bibliothèque PDF. Elle sera ensuite disponible hors ligne.'));
     }
+    html2pdfLoading = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+      s.onload = () => resolve();
+      s.onerror = () => { html2pdfLoading = null; reject(new Error('Impossible de télécharger la bibliothèque PDF.')); };
+      document.head.appendChild(s);
+    });
+    return html2pdfLoading;
+  }
 
-    triggerPrint();
+  function showPdfOverlay(text){
+    const div = document.createElement('div');
+    div.id = 'pdf-overlay';
+    div.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;display:flex;align-items:center;justify-content:center;color:#fff;font-family:inherit;font-size:15px;text-align:center;padding:24px;';
+    div.innerHTML = '<div><div style="font-size:44px;margin-bottom:16px;animation:spin 1.2s linear infinite;display:inline-block;">⏳</div><div style="margin-top:8px;">' + text + '</div></div><style>@keyframes spin{to{transform:rotate(360deg)}}</style>';
+    document.body.appendChild(div);
+    return div;
+  }
+
+  function downloadBlob(blob, filename){
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+  }
+
+  async function generatePdfClientSide(){
+    const selected = PDF_SECTIONS.filter(s => s.checked);
+    if (selected.length === 0){ alert('Sélectionnez au moins une section.'); return; }
+
+    const overlay = showPdfOverlay('Préparation du PDF…');
+
+    try {
+      await loadHtml2Pdf();
+      try { await document.fonts.ready; } catch(e){}
+      await new Promise(r => setTimeout(r, 300));
+
+      // Construire un conteneur temporaire
+      const temp = document.createElement('div');
+      temp.className = 'pdf-mode';
+      temp.style.cssText = 'position:fixed;left:-99999px;top:0;width:210mm;background:#fff;z-index:-1;';
+
+      selected.forEach(s => {
+        const orig = document.getElementById(s.id);
+        if (!orig) return;
+        const clone = orig.cloneNode(true);
+        clone.style.cssText = 'display:block !important;width:210mm;min-height:277mm;padding:15mm;box-sizing:border-box;background:#fff;page-break-after:always;break-after:page;position:relative;';
+        temp.appendChild(clone);
+      });
+
+      document.body.appendChild(temp);
+      await new Promise(r => setTimeout(r, 400));
+
+      overlay.querySelector('div').innerHTML = '<div style="font-size:44px;margin-bottom:16px;display:inline-block;">⏳</div><div>Génération du PDF…</div><div style="opacity:.7;font-size:12px;margin-top:6px;">Cela peut prendre 10–30 secondes</div>';
+
+      const pdfBlob = await html2pdf()
+        .set({
+          margin: 0,
+          filename: 'planner-2027-' + new Date().toISOString().slice(0,10) + '.pdf',
+          image: { type: 'jpeg', quality: 0.92 },
+          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false, allowTaint: true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
+          pagebreak: { mode: ['css', 'legacy'] }
+        })
+        .from(temp)
+        .outputPdf('blob');
+
+      document.body.removeChild(temp);
+      overlay.remove();
+
+      const filename = 'planner-2027-' + new Date().toISOString().slice(0,10) + '.pdf';
+      const file = new File([pdfBlob], filename, { type: 'application/pdf' });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })){
+        try {
+          await navigator.share({ files: [file], title: 'Planner 2027', text: 'Export du planner' });
+          return;
+        } catch(err){
+          if (err.name === 'AbortError') return;
+        }
+      }
+      downloadBlob(pdfBlob, filename);
+
+    } catch(err){
+      console.error('[PDF]', err);
+      if (overlay && overlay.parentNode) overlay.remove();
+      alert('Erreur lors de la génération du PDF :\n\n' + err.message);
+    }
+  }
+
+  document.getElementById('pdf-generate').onclick = async () => {
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    if (isIOS){
+      await generatePdfClientSide();
+    } else {
+      triggerPrint();
+    }
   };
 
   document.getElementById('pdf-select-all').onclick = () => { PDF_SECTIONS.forEach(s => s.checked = true); renderPdfSections(); };
@@ -1707,19 +1848,12 @@
 
   window.addEventListener('afterprint', cleanupPrint);
 
-  /* Auto-impression si ?print=1 */
-  (function autoPrintIfRequested(){
-    const params = new URLSearchParams(location.search);
-    if (params.get('print') === '1'){
-      try { history.replaceState({}, '', location.pathname); } catch(e){}
-      setTimeout(() => {
-        showPage('page-pdf');
-        setTimeout(triggerPrint, 500);
-      }, 400);
-    }
-  })();
+  /* Précharger html2pdf en arrière-plan */
+  if (navigator.onLine){
+    setTimeout(() => { loadHtml2Pdf().catch(() => {}); }, 4000);
+  }
 
-  /* ===== DATA ===== */
+  /* DATA */
   function renderStats(){
     const el = document.getElementById('data-stats');
     if (!el) return;
@@ -1745,7 +1879,7 @@
       const k = localStorage.key(i);
       if (k && k.startsWith('p2027_')) data[k] = localStorage.getItem(k);
     }
-    data['_meta'] = { exported: new Date().toISOString(), app:'Planner 2027', version:6 };
+    data['_meta'] = { exported: new Date().toISOString(), app:'Planner 2027', version:7 };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -1772,7 +1906,7 @@
     e.target.value = '';
   };
 
-  /* ===== NAVIGATION ===== */
+  /* NAVIGATION */
   function showPage(id){
     if (!document.getElementById(id)) return;
     document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id));
@@ -1795,7 +1929,7 @@
     if (m) el.textContent = '· ' + MONTHS[parseInt(m[1])];
   }
 
-  /* ===== CLIC DELEGATION ===== */
+  /* CLIC DELEGATION */
   document.addEventListener('click', e => {
     const sr = e.target.closest('.search-result');
     if (sr){
@@ -1848,7 +1982,7 @@
     if (mini){ e.preventDefault(); showPage(mini.dataset.goto); }
   });
 
-  /* ===== MOBILE NAV + SHEET ===== */
+  /* MOBILE NAV */
   (function initMobile(){
     const sheet = document.getElementById('mobile-sheet');
     const sheetMain = document.getElementById('ms-grid-main');
@@ -1890,7 +2024,7 @@
     });
   })();
 
-  /* ===== PWA / OFFLINE ===== */
+  /* PWA / OFFLINE */
   (function initOffline(){
     const supportsSW = 'serviceWorker' in navigator;
     const isHttps = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
@@ -1967,7 +2101,7 @@
     window.addEventListener('appinstalled', () => installBanner.classList.remove('visible'));
   })();
 
-  /* ===== INIT ===== */
+  /* INIT */
   document.documentElement.dataset.theme = state.theme;
   const activeThemeBtn = document.querySelector('.theme-dot[data-theme="'+state.theme+'"]');
   if (activeThemeBtn) document.querySelectorAll('.theme-dot').forEach(b => b.classList.toggle('active', b === activeThemeBtn));
