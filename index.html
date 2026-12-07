@@ -642,35 +642,120 @@
   position: fixed;
   bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   left: 50%;
-  transform: translate(-50%, 140%);
+  transform: translate(-50%, 200%);
   z-index: 500;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 18px;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 20px;
+  padding-left:  max(20px, calc(20px + env(safe-area-inset-left, 0px)));
+  padding-right: max(20px, calc(20px + env(safe-area-inset-right, 0px)));
   background: var(--accent);
   color: #fff;
-  border-radius: 99px;
-  font-size: 13px;
+  border-radius: 16px;
+  font-size: 13.5px;
   font-weight: 500;
-  box-shadow: 0 8px 24px rgba(0,0,0,.2);
-  transition: transform .35s cubic-bezier(.32,.72,0,1);
-  max-width: calc(100vw - 32px);
+  line-height: 1.35;
+  box-shadow: 0 8px 28px rgba(0,0,0,.28);
+  transition: transform .4s cubic-bezier(.32,.72,0,1);
+  width: max-content;
+  max-width: min(calc(100vw - 32px), 480px);
+  flex-wrap: wrap;
+  pointer-events: auto;
 }
+
 .update-banner.visible {
   transform: translate(-50%, 0);
 }
+
+.update-banner .ub-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 .update-banner button {
-  background: rgba(255,255,255,.2);
+  flex: 0 0 auto;
+  background: rgba(255,255,255,.22);
   color: #fff;
   border: none;
-  padding: 6px 14px;
+  padding: 8px 18px;
   border-radius: 99px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
+  letter-spacing: .02em;
   cursor: pointer;
+  min-height: 38px;
+  white-space: nowrap;
+  transition: background .15s;
+  -webkit-tap-highlight-color: transparent;
 }
-.update-banner button:hover { background: rgba(255,255,255,.3); }
+.update-banner button:hover  { background: rgba(255,255,255,.32); }
+.update-banner button:active { background: rgba(255,255,255,.45); }
+
+/* --- Tablette / petit desktop : on remonte si la nav mobile est présente --- */
+@media (max-width: 768px) {
+  .update-banner {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* --- Mobile : layout vertical, pleine largeur utile --- */
+@media (max-width: 480px) {
+  .update-banner {
+    flex-direction: column;
+    width: calc(100vw - 24px);
+    max-width: none;
+    padding: 14px 16px;
+    border-radius: 14px;
+    gap: 10px;
+    font-size: 13px;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+  .update-banner button {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 16px;
+    font-size: 13px;
+  }
+}
+
+/* --- Très petits écrans (iPhone SE, mini) --- */
+@media (max-width: 360px) {
+  .update-banner {
+    font-size: 12.5px;
+    padding: 12px 14px;
+    gap: 8px;
+  }
+  .update-banner button {
+    font-size: 12.5px;
+    min-height: 42px;
+  }
+}
+
+/* --- Paysage mobile : peu de hauteur, on garde horizontal --- */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
+  .update-banner {
+    flex-direction: row;
+    width: auto;
+    max-width: calc(100vw - 40px);
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 16px;
+    font-size: 12.5px;
+  }
+  .update-banner button {
+    width: auto;
+    min-height: 34px;
+    padding: 6px 14px;
+  }
+}
+
+/* Respect des préférences d'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+  .update-banner { transition: none; }
+}
 
 /* ============ BANNIÈRE INSTALLATION ============ */
 .install-banner {
