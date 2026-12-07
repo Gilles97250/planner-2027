@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="nature">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5">
+<meta name="theme-color" content="#4a6b52">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Planner 27">
+<link rel="apple-touch-icon" href="icon.svg">
+
+<!-- iOS detection -->
+<meta name="format-detection" content="telephone=no">
+<title>Planner 2027 — Édition complète</title>
+
+<style>
+  :root, [data-theme="nature"]{
+    --bg:#f4f1ea; --surface:#fffdf9; --ink:#23201c; --muted:#8d857a;
+    --line:#e6e0d5; --line-strong:#d8d0c2;
+    --accent:#4a6b52; --accent-soft:#e9efe7; --accent-strong:#2f4a37;
+    --sidebar-bg:#22201d; --sidebar-text:#cfc8bc; --sidebar-hover:#413c35;
+    --holiday-bg:#fff4e6; --holiday-border:#e8a87c; --holiday-text:#b85c2a;
+    --vacation-bg:#e8f0f5; --vacation-border:#7ba8c4; --vacation-text:#406480;
+  }
+  [data-theme="minimal"]{
+    --bg:#f5f4f2; --surface:#ffffff; --ink:#1a1a1a; --muted:#8a8a8a;
+    --line:#e0e0e0; --line-strong:#d0d0d0;
+    --accent:#2a2a2a; --accent-soft:#f0f0f0; --accent-strong:#000;
+    --sidebar-bg:#1a1a1a; --sidebar-text:#cccccc; --sidebar-hover:#333;
+    --holiday-bg:#f5ebe0; --holiday-border:#c9a68a; --holiday-text:#8b6540;
+    --vacation-bg:#e8eef2; --vacation-border:#8aa0b0; --vacation-text:#4a5a6a;
+  }
+  [data-theme="ocean"]{
+    --bg:#eef3f7; --surface:#ffffff; --ink:#1e2a35; --muted:#6a7d8e;
+    --line:#d8e2eb; --line-strong:#c4d2de;
+    --accent:#2c5f8a; --accent-soft:#e3eef7; --accent-strong:#1a405f;
+    --sidebar-bg:#1a2b3a; --sidebar-text:#b8c9d6; --sidebar-hover:#2a4055;
+    --holiday-bg:#ffeedd; --holiday-border:#f0a868; --holiday-text:#c06a2a;
+    --vacation-bg:#e0f0f5; --vacation-border:#5cb0d0; --vacation-text:#2a6a85;
+  }
+  [data-theme="sunset"]{
+    --bg:#faf2ec; --surface:#fffbf7; --ink:#3a2620; --muted:#997a6a;
+    --line:#efdcd0; --line-strong:#e4cbb9;
+    --accent:#c4654a; --accent-soft:#f7e6de; --accent-strong:#8f3f28;
+    --sidebar-bg:#3a241c; --sidebar-text:#d9c2b6; --sidebar-hover:#523528;
+    --holiday-bg:#fff0e0; --holiday-border:#e09060; --holiday-text:#a04820;
+    --vacation-bg:#e8eef5; --vacation-border:#8aa0c0; --vacation-text:#4a6080;
+  }
+  [data-theme="lavender"]{
+    --bg:#f3f0f8; --surface:#fdfbff; --ink:#2d2540; --muted:#8a7da0;
+    --line:#e2dcee; --line-strong:#d3cbe3;
+    --accent:#7a5a9c; --accent-soft:#ebe3f4; --accent-strong:#553a75;
+    --sidebar-bg:#2a2038; --sidebar-text:#c4b8d6; --sidebar-hover:#3d2e52;
+    --holiday-bg:#ffeee8; --holiday-border:#e8a8a0; --holiday-text:#b05050;
+    --vacation-bg:#e8eaf5; --vacation-border:#a0a8d0; --vacation-text:#505880;
+  }
+  [data-theme="dark"]{
+    --bg:#1a1a1a; --surface:#252525; --ink:#e8e4de; --muted:#999;
+    --line:#3a3a3a; --line-strong:#4a4a4a;
+    --accent:#7fb88a; --accent-soft:#2a3a2e; --accent-strong:#a8d4b1;
+    --sidebar-bg:#0f0f0f; --sidebar-text:#b8b8b8; --sidebar-hover:#2a2a2a;
+    --holiday-bg:#3a2a1a; --holiday-border:#a06a3a; --holiday-text:#f0b87a;
+    --vacation-bg:#1a2a3a; --vacation-border:#4a7a9a; --vacation-text:#8ac4e0;
+  }
+
+  *, *::before, *::after{ box-sizing:border-box; }
+  html, body{ height:100%; }
+  body{
+    margin:0; font-family:'Inter', system-ui, -apple-system, sans-serif;
+    background:var(--bg); color:var(--ink);
+    font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
+    transition:background .3s, color .3s;
+  }
+  button, input, textarea, select{ font-family:inherit; color:inherit; }
+  button{ cursor:pointer; }
+  .app{ display:flex; min-height:100vh; }
+
+  .sidebar{
+    width:250px; flex:0 0 250px;
+    background:var(--sidebar-bg); color:var(--sidebar-text);
+    padding:24px 14px; position:sticky; top:0; height:100vh;
+    overflow-y:auto; display:flex; flex-direction:column; gap:3px;
+  }
+  .sidebar::-webkit-scrollbar{ width:6px; }
+  .sidebar::-webkit-scrollbar-thumb{ background:var(--sidebar-hover); border-radius:3px; }
+
+  .brand{ display:flex; align-items:center; gap:11px; padding:0 8px 16px; }
+  .brand-mark{
+    width:38px; height:38px; flex:0 0 38px;
+    display:grid; place-items:center; border-radius:11px;
+    background:var(--accent); color:#fff;
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-size:17px; font-weight:600; letter-spacing:.02em;
+  }
+  .brand strong{ display:block; color:#f3efe7; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+  .brand small{ display:block; font-size:10.5px; color:#8e877b; letter-spacing:.18em; }
+
+  .theme-picker{
+    display:flex; gap:8px; padding:4px 12px 14px; flex-wrap:wrap;
+    border-bottom:1px solid rgba(255,255,255,.08); margin-bottom:8px;
+  }
+  .theme-dot{
+    width:18px; height:18px; border-radius:50%;
+    border:2px solid transparent; padding:0;
+    transition:transform .15s;
+    outline:2px solid transparent; outline-offset:2px;
+  }
+  .theme-dot:hover{ transform:scale(1.2); }
+  .theme-dot.active{ outline-color:rgba(255,255,255,.4); }
+  .theme-dot[data-theme="nature"]{ background:#4a6b52; }
+  .theme-dot[data-theme="minimal"]{ background:#2a2a2a; }
+  .theme-dot[data-theme="ocean"]{ background:#2c5f8a; }
+  .theme-dot[data-theme="sunset"]{ background:#c4654a; }
+  .theme-dot[data-theme="lavender"]{ background:#7a5a9c; }
+  .theme-dot[data-theme="dark"]{ background:#7fb88a; }
+
+  .nav-main, .nav-months{ display:flex; flex-direction:column; gap:1px; }
+  .nav-label{
+    margin:14px 0 6px; padding:0 12px;
+    font-size:10px; letter-spacing:.2em; text-transform:uppercase;
+    color:#6f6a60; font-weight:600;
+  }
+  .tab{
+    display:block; width:100%; text-align:left;
+    background:none; border:none; color:var(--sidebar-text);
+    padding:8px 12px; border-radius:9px;
+    font-size:13.5px; letter-spacing:.01em;
+    transition:background .15s, color .15s;
+  }
+  .tab:hover{ color:#fff; background:var(--sidebar-hover); }
+  .tab.active{ background:var(--accent); color:#fff; font-weight:500; }
+
+  .content{ flex:1; min-width:0; padding:40px clamp(20px, 3.5vw, 56px) 80px; }
+  .page{ display:none; max-width:1200px; margin:0 auto; }
+  .page.active{ display:block; animation:fade .3s ease; }
+  @keyframes fade{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+
+  .eyebrow{ margin:0 0 6px; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+
+  .cover{ min-height:70vh; display:flex; flex-direction:column; justify-content:center; padding:30px 0; }
+  .cover h1{
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-size:clamp(80px, 16vw, 200px); font-weight:300; line-height:.86;
+    letter-spacing:-.02em; margin:0 0 6px; color:var(--accent-strong);
+  }
+  .cover .tagline{
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-size:clamp(18px, 2.2vw, 26px); font-weight:300;
+    color:var(--muted); margin:0 0 30px; max-width:540px; line-height:1.45;
+  }
+  .focus-field{ max-width:520px; margin-bottom:30px; }
+  .focus-field label{
+    display:block; font-size:10.5px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:8px;
+  }
+  .focus-field input{
+    width:100%; padding:10px 0; background:transparent;
+    border:none; border-bottom:1px solid var(--line);
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-size:19px; outline:none; transition:border-color .2s;
+  }
+  .focus-field input:focus{ border-bottom-color:var(--accent); }
+  .cover-actions{ display:flex; gap:12px; flex-wrap:wrap; }
+
+  .btn{
+    font-size:13.5px; font-weight:500; letter-spacing:.03em;
+    padding:11px 22px; border-radius:999px;
+    border:1px solid var(--accent); background:var(--accent); color:#fff;
+    transition:.18s;
+  }
+  .btn:hover{ background:var(--accent-strong); border-color:var(--accent-strong); transform:translateY(-1px); }
+  .btn.ghost{ background:transparent; color:var(--accent); }
+  .btn.ghost:hover{ background:var(--accent-soft); transform:translateY(-1px); }
+
+  .section-head{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    gap:20px; padding-bottom:18px; margin-bottom:22px;
+    border-bottom:1px solid var(--line);
+  }
+  .section-head h2{
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-size:clamp(34px, 4.5vw, 52px); font-weight:400; line-height:1;
+    margin:0; letter-spacing:-.01em;
+  }
+  .roman{
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-size:clamp(28px, 3.6vw, 44px); font-weight:300;
+    color:var(--line-strong); letter-spacing:.06em; user-select:none;
+  }
+  .nav-pills{ display:flex; gap:8px; }
+  .nav-btn{
+    width:38px; height:38px; border-radius:50%;
+    border:1px solid var(--line-strong); background:var(--surface);
+    color:var(--ink); font-size:16px; display:grid; place-items:center;
+    transition:.15s;
+  }
+  .nav-btn:hover{ border-color:var(--accent); color:var(--accent); }
+
+  /* ===== HOLIDAY BAR ===== */
+  .holiday-bar{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px; padding:10px 14px; margin-bottom:16px;
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:10px; flex-wrap:wrap;
+  }
+  .holiday-toggles{ display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+  .holiday-toggle{ display:flex; align-items:center; gap:10px; cursor:pointer; font-size:12.5px; font-weight:500; }
+  .holiday-toggle input{ display:none; }
+  .toggle-track{
+    width:36px; height:20px; border-radius:99px;
+    background:var(--line-strong); position:relative; transition:background .2s;
+    flex:0 0 36px;
+  }
+  .holiday-toggle input:checked + .toggle-track{ background:var(--accent); }
+  .toggle-thumb{
+    position:absolute; top:2px; left:2px; width:16px; height:16px;
+    border-radius:50%; background:#fff; transition:transform .2s;
+  }
+  .holiday-toggle input:checked + .toggle-track .toggle-thumb{ transform:translateX(16px); }
+  .holiday-legend{ display:flex; gap:14px; font-size:11.5px; color:var(--muted); flex-wrap:wrap; }
+  .legend-item{ display:inline-flex; align-items:center; gap:6px; }
+  .legend-dot{ width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .legend-dot.legal{ background:var(--holiday-border); }
+  .legend-dot.observance{ background:transparent; border:1.5px solid var(--holiday-border); box-sizing:border-box; }
+  .legend-dot.vacation{ background:var(--vacation-border); }
+
+  /* ===== CALENDRIER ===== */
+  .cal-head{ display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin-bottom:8px; }
+  .cal-head-cell{ text-align:center; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  .cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .day{
+    position:relative; min-height:92px;
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:11px; padding:9px 11px 9px 20px; text-align:left;
+    color:inherit; transition:.15s;
+  }
+  .day:hover{ border-color:var(--accent); transform:translateY(-1px); }
+  .day.out{ color:#cdc6b9; background:transparent; border-color:transparent; pointer-events:none; }
+  .day.marked{ background:var(--accent-soft); border-color:var(--accent); }
+  .day.marked::after{
+    content:''; position:absolute; top:11px; right:11px;
+    width:6px; height:6px; border-radius:50%; background:var(--accent);
+  }
+  .dnum{ font-size:13px; font-weight:500; }
+  .day.marked .dnum{ color:var(--accent-strong); font-weight:600; }
+
+  .day.holiday{ background:var(--holiday-bg); border-color:var(--holiday-border); }
+  .day.holiday .dnum{ color:var(--holiday-text); font-weight:600; }
+  .day.holiday::before{
+    content:''; position:absolute; top:11px; left:9px;
+    width:6px; height:6px; border-radius:50%;
+    background:var(--holiday-border);
+  }
+  .day.holiday.observance::before{
+    background:transparent;
+    border:1.5px solid var(--holiday-border); box-sizing:border-box;
+  }
+  .day.holiday .holiday-label{
+    display:block; font-size:9px; line-height:1.15; margin-top:4px;
+    color:var(--holiday-text); font-weight:500;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .day.vacation{ box-shadow: inset 0 -4px 0 var(--vacation-border); }
+  .day.vacation .dnum{ color:var(--vacation-text); }
+  .mday.holiday-mini{ background:var(--holiday-bg); color:var(--holiday-text); font-weight:600; }
+  .mday.vacation-mini{ box-shadow: inset 0 -2px 0 var(--vacation-border); color:var(--vacation-text); }
+
+  .day-holiday-banner{
+    margin:0 0 16px; padding:10px 16px;
+    background:var(--holiday-bg); border:1px solid var(--holiday-border);
+    border-radius:10px; color:var(--holiday-text);
+    font-size:13.5px; font-weight:500;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .day-holiday-banner.vacation{
+    background:var(--vacation-bg); border-color:var(--vacation-border); color:var(--vacation-text);
+  }
+  .day-banners{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+  .day-banners .day-holiday-banner{ margin:0; }
+
+  .panels{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:28px; }
+  .card{
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:14px; padding:22px 24px;
+  }
+  .card h3{
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-size:20px; font-weight:500; margin:0 0 14px;
+  }
+  .card p.help{ color:var(--muted); margin:0 0 16px; font-size:13.5px; line-height:1.6; }
+  .card textarea{
+    width:100%; min-height:150px; border:none; background:transparent;
+    resize:vertical; font-size:14px; line-height:1.65; outline:none; padding:0;
+  }
+  .card textarea::placeholder{ color:var(--line-strong); }
+
+  .goal{ display:flex; align-items:center; gap:11px; padding:8px 0; border-bottom:1px dashed var(--line); }
+  .goal:last-child{ border-bottom:none; }
+  .goal input[type="checkbox"]{ width:16px; height:16px; flex:0 0 16px; accent-color:var(--accent); cursor:pointer; }
+  .goal input[type="text"]{
+    flex:1; min-width:0; border:none; background:transparent;
+    font-size:14px; padding:2px 0; outline:none;
+  }
+  .goal input[type="text"]::placeholder{ color:var(--line-strong); }
+
+  .year-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:16px; }
+  .mini{
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:14px; padding:16px; text-align:left;
+    transition:.18s; cursor:pointer;
+  }
+  .mini:hover{ border-color:var(--accent); transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.06); }
+  .mini h4{ margin:0 0 12px; font-family:'Cormorant Garamond', Georgia, serif; font-size:18px; font-weight:500; }
+  .mini-cal .cal-head{ gap:2px; margin-bottom:6px; }
+  .mini-cal .cal-head-cell{ font-size:9px; letter-spacing:.04em; color:var(--muted); }
+  .mini-cal .cal-grid{ gap:2px; }
+  .mday{ text-align:center; font-size:11px; padding:3px 0; border-radius:5px; color:var(--ink); }
+  .mday.out{ color:var(--line-strong); }
+
+  .week-grid{ display:grid; grid-template-columns:repeat(7, 1fr); gap:10px; }
+  .week-col{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px; min-width:0; }
+  .week-col-head{ padding-bottom:8px; margin-bottom:8px; border-bottom:1px solid var(--line); }
+  .week-day{ font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; display:block; }
+  .week-date{ font-family:'Cormorant Garamond', Georgia, serif; font-size:19px; font-weight:500; display:block; }
+  .week-holiday-badge{
+    display:block; margin-top:4px; font-size:10px;
+    color:var(--holiday-text); font-weight:500;
+    background:var(--holiday-bg); padding:2px 6px; border-radius:4px;
+    border:1px solid var(--holiday-border);
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .week-holiday-badge.vacation{
+    background:var(--vacation-bg); color:var(--vacation-text); border-color:var(--vacation-border);
+  }
+  .week-col textarea{
+    width:100%; min-height:340px; border:none; background:transparent;
+    resize:none; font-size:13px; line-height:1.7; outline:none;
+  }
+  .week-col textarea::placeholder{ color:var(--line-strong); }
+
+  .prio-list{ display:flex; flex-direction:column; gap:6px; }
+  .prio-list input{
+    width:100%; padding:9px 12px; border-radius:8px;
+    border:1px solid var(--line); background:var(--bg);
+    font-size:14px; outline:none; transition:border-color .15s;
+  }
+  .prio-list input:focus{ border-color:var(--accent); }
+  .day-grid{ display:grid; grid-template-columns:1.4fr 1fr; gap:18px; }
+  .hour-row{ display:grid; grid-template-columns:56px 1fr; gap:14px; align-items:center; padding:6px 0; border-bottom:1px solid var(--line); }
+  .hour-row:last-child{ border-bottom:none; }
+  .hour-label{ font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; font-weight:500; }
+  .hour-row input{ width:100%; border:none; background:transparent; padding:5px 0; font-size:13.5px; outline:none; }
+  .hour-row input:focus{ padding:5px 8px; background:var(--accent-soft); border-radius:5px; }
+
+  .habits-controls{ display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:20px; }
+  .hab-month{ font-family:'Cormorant Garamond', Georgia, serif; font-size:22px; font-weight:500; min-width:180px; text-align:center; }
+  .habits-table{ overflow-x:auto; margin-bottom:16px; }
+  .habit-head{ display:grid; grid-template-columns:200px repeat(31, 22px) 30px; gap:3px; margin-bottom:6px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  .habit-day-head{ font-size:9.5px; color:var(--muted); text-align:center; }
+  .habit-row{ display:grid; grid-template-columns:200px repeat(31, 22px) 30px; gap:3px; align-items:center; padding:4px 0; }
+  .habit-name{ border:none; background:transparent; font-size:13px; padding:5px 6px; border-radius:5px; outline:none; width:100%; }
+  .habit-name:focus{ background:var(--accent-soft); }
+  .habit-check{ display:grid; place-items:center; cursor:pointer; }
+  .habit-check input{ display:none; }
+  .habit-check span{
+    width:18px; height:18px; border-radius:4px;
+    border:1.5px solid var(--line-strong); background:var(--surface);
+    display:block; transition:.15s; position:relative;
+  }
+  .habit-check input:checked + span{ background:var(--accent); border-color:var(--accent); }
+  .habit-check input:checked + span::after{
+    content:''; position:absolute; left:5px; top:2px;
+    width:4px; height:8px; border:solid #fff;
+    border-width:0 2px 2px 0; transform:rotate(45deg);
+  }
+  .habit-del{ width:22px; height:22px; border-radius:50%; border:none; background:transparent; color:var(--muted); font-size:15px; display:grid; place-items:center; }
+  .habit-del:hover{ background:var(--accent-soft); color:var(--accent-strong); }
+  .empty{ color:var(--muted); font-style:italic; padding:20px 0; text-align:center; }
+
+  .goal-item{
+    display:grid; grid-template-columns:24px 1fr 130px 30px; gap:10px;
+    align-items:center; padding:10px 0; border-bottom:1px solid var(--line);
+  }
+  .goal-item:last-child{ border-bottom:none; }
+  .goal-item input[type="checkbox"]{ width:17px; height:17px; accent-color:var(--accent); cursor:pointer; }
+  .goal-item input[type="text"]{ border:none; background:transparent; font-size:14px; padding:4px 0; outline:none; width:100%; }
+  .goal-item input[type="text"]:focus{ background:var(--accent-soft); border-radius:5px; padding:4px 8px; }
+  .goal-item select{ border:1px solid var(--line); background:var(--bg); border-radius:6px; padding:5px 8px; font-size:12px; outline:none; }
+  .goal-item input[type="checkbox"]:checked + input[type="text"]{ text-decoration:line-through; color:var(--muted); }
+  .goal-del{ width:26px; height:26px; border-radius:50%; border:none; background:transparent; color:var(--muted); font-size:16px; display:grid; place-items:center; }
+  .goal-del:hover{ background:var(--accent-soft); color:var(--accent-strong); }
+
+  .contacts-toolbar{ display:flex; gap:12px; margin-bottom:16px; align-items:center; flex-wrap:wrap; }
+  .contacts-toolbar input[type="search"]{
+    flex:1; min-width:200px; padding:10px 14px;
+    border:1px solid var(--line); background:var(--surface); border-radius:8px;
+    font-size:14px; outline:none; transition:border-color .15s;
+  }
+  .contacts-toolbar input[type="search"]:focus{ border-color:var(--accent); }
+
+  .alpha-tabs{
+    display:flex; flex-wrap:wrap; gap:4px;
+    margin-bottom:22px; padding-bottom:16px;
+    border-bottom:1px solid var(--line);
+  }
+  .alpha-tab{
+    min-width:30px; height:30px; padding:0 8px;
+    border-radius:6px; border:1px solid var(--line);
+    background:var(--surface); color:var(--ink);
+    font-size:12px; font-weight:600;
+    transition:.15s;
+  }
+  .alpha-tab:hover{ border-color:var(--accent); color:var(--accent); }
+  .alpha-tab.active{ background:var(--accent); color:#fff; border-color:var(--accent); }
+  .alpha-tab.empty{ opacity:.35; }
+
+  .contact-card{
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:14px; padding:18px 20px 16px;
+    position:relative; margin-bottom:12px;
+    transition:border-color .15s, outline-color .2s;
+  }
+  .contact-card:hover{ border-color:var(--line-strong); }
+  .contact-card .contact-name{
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-size:21px; font-weight:500;
+    border:none; background:transparent; outline:none;
+    width:calc(100% - 34px); padding:2px 0;
+    border-bottom:1px solid transparent;
+    transition:border-color .15s;
+  }
+  .contact-card .contact-name:focus{ border-bottom-color:var(--accent); }
+  .contact-card .contact-name::placeholder{ color:var(--line-strong); }
+  .contact-del{
+    position:absolute; top:14px; right:14px;
+    width:26px; height:26px; border-radius:50%; border:none;
+    background:transparent; color:var(--muted); font-size:16px;
+    display:grid; place-items:center;
+  }
+  .contact-del:hover{ background:var(--accent-soft); color:var(--accent-strong); }
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; margin-top:12px; }
+  .contact-field{ display:flex; flex-direction:column; gap:3px; }
+  .contact-field.full{ grid-column:1 / -1; }
+  .contact-field label{ font-size:9.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  .contact-field input, .contact-field textarea, .contact-field select{
+    border:1px solid var(--line); background:var(--bg); border-radius:6px;
+    padding:7px 10px; font-size:13.5px; outline:none;
+    width:100%; transition:border-color .15s;
+  }
+  .contact-field input:focus, .contact-field textarea:focus, .contact-field select:focus{ border-color:var(--accent); }
+  .contact-field textarea{ resize:vertical; min-height:52px; }
+
+  .big-notes{
+    width:100%; min-height:60vh; border:none; outline:none; resize:vertical;
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-size:17.5px; line-height:34px; padding:0 2px;
+    background:repeating-linear-gradient(transparent, transparent 33px, var(--line) 33px, var(--line) 34px);
+    background-attachment:local;
+  }
+  .big-notes::placeholder{ color:var(--line-strong); }
+
+  .stats-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:12px; }
+  .stat{ text-align:center; padding:14px 8px; background:var(--bg); border-radius:10px; }
+  .stat-num{ font-family:'Cormorant Garamond', Georgia, serif; font-size:32px; font-weight:500; color:var(--accent-strong); line-height:1; }
+  .stat-lbl{ font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-top:6px; }
+
+  .search-input{
+    width:100%; padding:14px 18px;
+    border:1px solid var(--line); border-radius:10px;
+    background:var(--surface); font-size:15px; outline:none;
+    transition:border-color .15s;
+  }
+  .search-input:focus{ border-color:var(--accent); }
+
+  .search-result{
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:12px; padding:14px 18px; margin-bottom:10px;
+    cursor:pointer; transition:border-color .15s, transform .15s;
+  }
+  .search-result:hover{ border-color:var(--accent); transform:translateX(2px); }
+  .search-result .sr-type{
+    display:inline-block; font-size:9.5px; letter-spacing:.15em;
+    text-transform:uppercase; color:var(--accent);
+    font-weight:600; margin-bottom:4px;
+  }
+  .search-result .sr-title{
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-size:18px; font-weight:500; margin-bottom:3px;
+  }
+  .search-result .sr-preview{ font-size:13px; color:var(--muted); line-height:1.5; }
+  .search-result mark{
+    background:var(--accent-soft); color:var(--accent-strong);
+    padding:1px 2px; border-radius:2px; font-weight:500;
+  }
+  .search-hint{ color:var(--muted); font-style:italic; padding:30px 0; text-align:center; }
+  .search-count{
+    font-size:12px; color:var(--muted);
+    margin-bottom:14px; letter-spacing:.05em;
+  }
+
+  #pdf-sections{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));
+    gap:10px; margin-bottom:20px;
+  }
+  .pdf-check{
+    display:flex; align-items:center; gap:10px;
+    padding:10px 14px; background:var(--bg);
+    border-radius:8px; cursor:pointer; font-size:13.5px;
+    transition:background .15s;
+  }
+  .pdf-check:hover{ background:var(--accent-soft); }
+  .pdf-check input{ accent-color:var(--accent); width:15px; height:15px; cursor:pointer; }
+
+  /* ===== CALENDAR EDITOR ===== */
+  .cal-edit-row{
+    display:grid;
+    grid-template-columns: 150px 1fr 150px 30px;
+    gap:8px; align-items:center;
+    padding:8px 0; border-bottom:1px solid var(--line);
+  }
+  .cal-edit-row:last-child{ border-bottom:none; }
+  .cal-edit-row.vac-row{ grid-template-columns: 1fr 150px 150px 30px; }
+  .cal-edit-row input, .cal-edit-row select{
+    border:1px solid var(--line);
+    background:var(--bg);
+    border-radius:6px;
+    padding:6px 10px;
+    font-size:13px;
+    outline:none;
+    width:100%;
+    transition:border-color .15s;
+  }
+  .cal-edit-row input:focus, .cal-edit-row select:focus{ border-color:var(--accent); }
+  .cal-del{
+    width:26px; height:26px; border-radius:50%;
+    border:none; background:transparent; color:var(--muted);
+    font-size:16px; display:grid; place-items:center;
+  }
+  .cal-del:hover{ background:var(--accent-soft); color:var(--accent-strong); }
+  .cal-edit-help{
+    font-size:11.5px; color:var(--muted); margin-top:8px; font-style:italic;
+  }
+
+  @media print{
+    .sidebar, .theme-picker, .nav-pills, .cover-actions,
+    .contacts-toolbar, .alpha-tabs, .contact-del,
+    .goal-del, .habit-del, .nav-btn,
+    #add-habit, #add-goal, #add-contact,
+    .btn, .search-input, #pdf-sections, .section-head .eyebrow,
+    .holiday-bar, .cal-edit-row, .cal-del, #add-holiday-btn, #add-vacation-btn,
+    #reset-calendar-btn, .cal-edit-help, .holiday-toggles
+    { display:none !important; }
+
+    body{ background:#fff !important; }
+    .content{ padding:0 !important; max-width:none !important; }
+    .app{ display:block !important; }
+    .page{ display:none !important; margin:0 !important; }
+    .page.print-include{ display:block !important; page-break-after:always; }
+    .page.print-include:last-of-type{ page-break-after:auto; }
+    .card, .mini, .day, .week-col, .contact-card{ box-shadow:none !important; }
+    .section-head{ page-break-after:avoid; }
+  }
+
+  @media (max-width:1000px){ .day-grid{ grid-template-columns:1fr; } .week-grid{ grid-template-columns:repeat(2, 1fr); } }
+  @media (max-width:900px){
+    .app{ flex-direction:column; }
+    .sidebar{
+      width:100%; flex:0 0 auto; height:auto; position:sticky; top:0; z-index:30;
+      flex-direction:row; align-items:center; gap:10px;
+      padding:10px 12px; overflow-x:auto; overflow-y:hidden;
+    }
+    .sidebar::-webkit-scrollbar{ height:0; }
+    .brand{ padding:0 6px 0 0; flex:0 0 auto; }
+    .brand strong, .brand small{ display:none; }
+    .brand-mark{ width:32px; height:32px; flex:0 0 32px; font-size:14px; border-radius:9px; }
+    .theme-picker{ padding:0; border:none; margin:0; flex:0 0 auto; }
+    .nav-label{ display:none; }
+    .nav-main, .nav-months{ flex-direction:row; gap:6px; flex:0 0 auto; }
+    .tab{ width:auto; white-space:nowrap; padding:8px 13px; font-size:13px; }
+    .content{ padding:24px 16px 70px; }
+    .panels{ grid-template-columns:1fr; }
+    .week-grid{ grid-template-columns:1fr; }
+    .week-col textarea{ min-height:140px; }
+    .day{ min-height:64px; padding:6px 7px 6px 18px; border-radius:8px; }
+    .dnum{ font-size:11.5px; }
+    .day.holiday .holiday-label{ font-size:8px; }
+    .cal-grid, .cal-head{ gap:5px; }
+    .cover{ min-height:auto; padding:24px 0; }
+    .goal-item{ grid-template-columns:24px 1fr 30px; }
+    .goal-item select{ grid-column:2; }
+    .habit-head, .habit-row{ grid-template-columns:140px repeat(31, 20px) 26px; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .holiday-bar{ flex-direction:column; align-items:flex-start; gap:8px; }
+    .cal-edit-row{ grid-template-columns: 1fr 30px; }
+    .cal-edit-row.vac-row{ grid-template-columns: 1fr 30px; }
+    .cal-edit-row select, .cal-edit-row input[type="date"]{ grid-column:1; }
+  }
+  /* ============ BADGE HORS LIGNE ============ */
+.offline-badge {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  z-index: 400;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  box-shadow: 0 4px 16px rgba(0,0,0,.12);
+  transform: translateY(-80px);
+  opacity: 0;
+  transition: transform .3s, opacity .3s;
+  pointer-events: none;
+}
+.offline-badge.visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+.offline-badge .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #c4654a;
+  flex: 0 0 8px;
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .4; }
+}
+
+/* ============ BANNIÈRE MISE À JOUR ============ */
+.update-banner {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translate(-50%, 140%);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+  transition: transform .35s cubic-bezier(.32,.72,0,1);
+  max-width: calc(100vw - 32px);
+}
+.update-banner.visible {
+  transform: translate(-50%, 0);
+}
+.update-banner button {
+  background: rgba(255,255,255,.2);
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.update-banner button:hover { background: rgba(255,255,255,.3); }
+
+/* ============ BANNIÈRE INSTALLATION ============ */
+.install-banner {
+  position: fixed;
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translate(-50%, 200%);
+  z-index: 450;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 14px 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.15);
+  max-width: calc(100vw - 32px);
+  width: 340px;
+  transition: transform .4s cubic-bezier(.32,.72,0,1);
+  color: var(--ink);
+}
+.install-banner.visible {
+  transform: translate(-50%, 0);
+}
+.install-banner h4 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+.install-banner p {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.install-banner .ib-actions {
+  display: flex;
+  gap: 8px;
+}
+.install-banner button {
+  flex: 1;
+  padding: 9px 14px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+.install-banner .ib-install {
+  background: var(--accent);
+  color: #fff;
+}
+.install-banner .ib-later {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+/* Bandeau "installer sur iOS" (détection iPhone) */
+.ios-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border-radius: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.ios-hint svg { flex: 0 0 22px; }
+
+/* Désactive les animations si prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .offline-badge, .update-banner, .install-banner {
+    transition: none;
+  }
+  .offline-badge .dot { animation: none; }
+}
+</style>
+</head>
+<body>
+<!-- Indicateur hors ligne -->
+<div class="offline-badge" id="offline-badge">
+  <span class="dot"></span>
+  <span>Hors ligne</span>
+</div>
+
+<!-- Bannière de mise à jour -->
+<div class="update-banner" id="update-banner">
+  <span>Nouvelle version disponible</span>
+  <button onclick="__reloadApp()">Actualiser</button>
+</div>
+
+<!-- Bannière d'installation -->
+<div class="install-banner" id="install-banner">
+  <h4>Installer Planner 2027</h4>
+  <p>Accédez à votre planner hors ligne, comme une vraie application.</p>
+  <div class="ib-actions">
+    <button class="ib-later" onclick="__dismissInstall()">Plus tard</button>
+    <button class="ib-install" id="install-btn" style="display:none;">Installer</button>
+  </div>
+  <div id="ios-install-hint" style="display:none; margin-top:10px;">
+    <div class="ios-hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 2v13M8 7l4-4 4 4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+      </svg>
+      <span>Appuyez sur <b>Partager</b> puis <b>« Sur l'écran d'accueil »</b> pour installer.</span>
+    </div>
+  </div>
+</div>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">27</span>
+      <div><strong>Planner</strong><small>2027</small></div>
+    </div>
+
+    <div class="theme-picker" id="theme-picker">
+      <button class="theme-dot active" data-theme="nature" title="Nature"></button>
+      <button class="theme-dot" data-theme="minimal" title="Minimal"></button>
+      <button class="theme-dot" data-theme="ocean" title="Océan"></button>
+      <button class="theme-dot" data-theme="sunset" title="Coucher de soleil"></button>
+      <button class="theme-dot" data-theme="lavender" title="Lavande"></button>
+      <button class="theme-dot" data-theme="dark" title="Sombre"></button>
+    </div>
+
+    <nav class="nav-main">
+      <button class="tab active" data-target="page-cover">Accueil</button>
+      <button class="tab" data-target="page-search">🔍 Recherche</button>
+      <button class="tab" data-target="page-year">Vue annuelle</button>
+      <button class="tab" data-target="page-week">Semaine</button>
+      <button class="tab" data-target="page-day">Jour</button>
+      <button class="tab" data-target="page-habits">Habitudes</button>
+      <button class="tab" data-target="page-goals">Objectifs</button>
+      <button class="tab" data-target="page-contacts">Contacts</button>
+      <button class="tab" data-target="page-notes">Notes</button>
+      <button class="tab" data-target="page-calendar">⚙ Calendrier</button>
+      <button class="tab" data-target="page-pdf">⎙ Export PDF</button>
+      <button class="tab" data-target="page-data">Données</button>
+    </nav>
+
+    <p class="nav-label">Mois</p>
+    <nav class="nav-months" id="nav-months"></nav>
+  </aside>
+
+  <main class="content" id="content">
+
+    <section class="page active" id="page-cover">
+      <div class="cover">
+        <p class="eyebrow">Planner digital · Édition complète</p>
+        <h1>2027</h1>
+        <p class="tagline">Un espace pour organiser, créer et respirer.</p>
+        <div class="focus-field">
+          <label>Intention pour 2027</label>
+          <input type="text" data-key="focus-2027" placeholder="Une phrase, un mot, une direction…">
+        </div>
+        <div class="cover-actions">
+          <button class="btn" data-goto="page-year">Vue annuelle</button>
+          <button class="btn ghost" data-goto="page-m0">Commencer en janvier</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-search">
+      <header class="section-head">
+        <div><p class="eyebrow">Recherche globale</p><h2>Recherche</h2></div>
+        <span class="roman">⌕</span>
+      </header>
+      <div class="card" style="margin-bottom:20px; padding:16px 20px;">
+        <input type="search" id="global-search" class="search-input"
+          placeholder="Rechercher partout : contacts, notes, objectifs, habitudes, jours fériés…">
+      </div>
+      <div id="search-results">
+        <p class="search-hint">Tapez un mot-clé pour chercher dans tout le planner.</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-year">
+      <header class="section-head">
+        <div><p class="eyebrow">Vue d'ensemble</p><h2>2027</h2></div>
+        <span class="roman">MMXXVII</span>
+      </header>
+      <div id="year-holiday-bar"></div>
+      <div class="year-grid" id="year-grid"></div>
+    </section>
+
+    <section class="page" id="page-week"><div id="week-content"></div></section>
+
+    <section class="page" id="page-day"><div id="day-content"></div></section>
+
+    <section class="page" id="page-habits">
+      <header class="section-head">
+        <div><p class="eyebrow">Suivi annuel</p><h2>Habitudes</h2></div>
+        <span class="roman">✧</span>
+      </header>
+      <div class="card">
+        <div class="habits-controls">
+          <button id="hab-prev" class="nav-btn">←</button>
+          <span class="hab-month" id="hab-month-label">Janvier 2027</span>
+          <button id="hab-next" class="nav-btn">→</button>
+        </div>
+        <div id="habits-list"></div>
+        <button class="btn ghost" id="add-habit" style="margin-top:14px;">+ Ajouter une habitude</button>
+      </div>
+    </section>
+
+    <section class="page" id="page-goals">
+      <header class="section-head">
+        <div><p class="eyebrow">Cap sur 2027</p><h2>Objectifs</h2></div>
+        <span class="roman">✦</span>
+      </header>
+      <div class="card">
+        <div id="goals-list"></div>
+        <button class="btn ghost" id="add-goal" style="margin-top:14px;">+ Ajouter un objectif</button>
+      </div>
+    </section>
+
+    <section class="page" id="page-contacts">
+      <header class="section-head">
+        <div><p class="eyebrow">Carnet d'adresses</p><h2>Contacts</h2></div>
+        <span class="roman">☎</span>
+      </header>
+      <div class="contacts-toolbar">
+        <input type="search" id="contact-search" placeholder="Rechercher un nom, téléphone, email…">
+        <button class="btn" id="add-contact">+ Nouveau contact</button>
+      </div>
+      <div class="alpha-tabs" id="alpha-tabs"></div>
+      <div id="contacts-list"></div>
+    </section>
+
+    <section class="page" id="page-notes">
+      <header class="section-head">
+        <div><p class="eyebrow">Espace libre</p><h2>Notes</h2></div>
+        <span class="roman">✎</span>
+      </header>
+      <div class="card">
+        <textarea class="big-notes" data-key="free-notes" placeholder="Idées, projets, listes, pensées du moment…"></textarea>
+      </div>
+    </section>
+
+    <!-- CALENDAR SETTINGS -->
+    <section class="page" id="page-calendar">
+      <header class="section-head">
+        <div><p class="eyebrow">Personnalisation</p><h2>Calendrier</h2></div>
+        <span class="roman">⚙</span>
+      </header>
+
+      <div class="card" style="margin-bottom:20px;">
+        <h3>Jours fériés</h3>
+        <p class="help">
+          Modifiez les dates, ajoutez ou supprimez des jours fériés. Les modifications s'appliquent immédiatement à tous les calendriers.
+        </p>
+        <div id="holidays-editor"></div>
+        <button class="btn ghost" id="add-holiday-btn" style="margin-top:14px;">+ Ajouter un jour férié</button>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <h3>Vacances scolaires</h3>
+        <p class="help">
+          Définissez les périodes de vacances (une date de début et une date de fin). Elles apparaîtront en surbrillance dans les calendriers.
+          <br><b>Note :</b> les dates proposées par défaut sont approximatives — vérifiez auprès du rectorat de Martinique pour les dates officielles.
+        </p>
+        <div id="vacations-editor"></div>
+        <button class="btn ghost" id="add-vacation-btn" style="margin-top:14px;">+ Ajouter une période de vacances</button>
+      </div>
+
+      <div class="card">
+        <h3>Réinitialiser</h3>
+        <p class="help">Restaurer les valeurs par défaut : jours fériés Martinique 2027 et calendrier scolaire approximatif.</p>
+        <button class="btn ghost" id="reset-calendar-btn">↺ Réinitialiser aux valeurs par défaut</button>
+      </div>
+    </section>
+
+    <section class="page" id="page-pdf">
+      <header class="section-head">
+        <div><p class="eyebrow">Impression sélective</p><h2>Export PDF</h2></div>
+        <span class="roman">⎙</span>
+      </header>
+      <div class="card">
+        <p class="help">
+          Cochez les sections à inclure, puis cliquez sur « Générer le PDF ».<br>
+          Dans la fenêtre d'impression : destination <b>Enregistrer au format PDF</b>, marges <b>Aucune</b>,
+          échelle <b>100 %</b>, cocher <b>Graphiques d'arrière-plan</b>.
+        </p>
+        <div id="pdf-sections"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+          <button class="btn" id="pdf-generate">⎙ Générer le PDF</button>
+          <button class="btn ghost" id="pdf-select-all">Tout sélectionner</button>
+          <button class="btn ghost" id="pdf-select-none">Tout décocher</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-data">
+      <header class="section-head">
+        <div><p class="eyebrow">Sauvegarde & restauration</p><h2>Données</h2></div>
+        <span class="roman">⇅</span>
+      </header>
+      <div class="panels">
+        <div class="card">
+          <h3>Exporter</h3>
+          <p class="help">Téléchargez toutes vos données — planner, notes, habitudes, objectifs, contacts, jours fériés et vacances — dans un fichier JSON.</p>
+          <button class="btn" id="export-btn">⬇ Exporter mes données</button>
+        </div>
+        <div class="card">
+          <h3>Importer</h3>
+          <p class="help">Restaurez vos données depuis un fichier JSON. ⚠️ L'import <b>remplacera</b> les données actuelles.</p>
+          <input type="file" id="import-input" accept=".json,application/json" style="display:none">
+          <button class="btn ghost" id="import-btn">⬆ Importer un fichier</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:20px;">
+        <h3>Statistiques</h3>
+        <div class="stats-grid" id="data-stats"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  const YEAR = 2027;
+  const MONTHS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+  const DAY_LONG = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+  const DAY_FULL = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+  const DAY_SHORT = ['L','M','M','J','V','S','D'];
+  const CATEGORIES = ['Personnel','Travail','Santé','Apprentissage','Finances','Relations','Famille','Autre'];
+
+  /* ============ VALEURS PAR DÉFAUT ============ */
+  const DEFAULT_HOLIDAYS = [
+    { id:'h1',  date:'2027-01-01', name:"Jour de l'An",           type:'legal' },
+    { id:'h2',  date:'2027-02-08', name:'Lundi de Carnaval',      type:'observance' },
+    { id:'h3',  date:'2027-03-26', name:'Vendredi Saint',         type:'observance' },
+    { id:'h4',  date:'2027-03-29', name:'Lundi de Pâques',        type:'legal' },
+    { id:'h5',  date:'2027-05-01', name:'Fête du Travail',        type:'legal' },
+    { id:'h6',  date:'2027-05-06', name:'Ascension',              type:'legal' },
+    { id:'h7',  date:'2027-05-08', name:'Victoire 1945',          type:'legal' },
+    { id:'h8',  date:'2027-05-17', name:'Lundi de Pentecôte',     type:'legal' },
+    { id:'h9',  date:'2027-05-22', name:"Abolition de l'esclavage", type:'legal' },
+    { id:'h10', date:'2027-07-14', name:'Fête nationale',         type:'legal' },
+    { id:'h11', date:'2027-08-15', name:'Assomption',             type:'legal' },
+    { id:'h12', date:'2027-11-01', name:'Toussaint',              type:'legal' },
+    { id:'h13', date:'2027-11-11', name:'Armistice 1918',         type:'legal' },
+    { id:'h14', date:'2027-12-25', name:'Noël',                   type:'legal' }
+  ];
+
+  const DEFAULT_VACATIONS = [
+    { id:'v1', name:'Vacances de Noël',         start:'2026-12-19', end:'2027-01-04' },
+    { id:'v2', name:'Vacances de Carnaval',     start:'2027-02-06', end:'2027-02-22' },
+    { id:'v3', name:'Vacances de Printemps',    start:'2027-04-03', end:'2027-04-19' },
+    { id:'v4', name:"Vacances d'été",           start:'2027-07-06', end:'2027-08-31' },
+    { id:'v5', name:'Vacances de la Toussaint', start:'2027-10-16', end:'2027-11-02' },
+    { id:'v6', name:'Vacances de Noël',         start:'2027-12-18', end:'2028-01-04' }
+  ];
+
+  const store = {
+    get(k, def){ try { const v = localStorage.getItem('p2027_'+k); return v !== null ? JSON.parse(v) : def; } catch(e){ return def; } },
+    set(k, v){ try { localStorage.setItem('p2027_'+k, JSON.stringify(v)); } catch(e){} },
+    getRaw(k){ try { return localStorage.getItem('p2027_'+k); } catch(e){ return null; } },
+    setRaw(k, v){ try { localStorage.setItem('p2027_'+k, v); } catch(e){} }
+  };
+
+  function cloneDefaults(){
+    return {
+      holidays: DEFAULT_HOLIDAYS.map(h => ({...h})),
+      vacations: DEFAULT_VACATIONS.map(v => ({...v}))
+    };
+  }
+
+  const state = {
+    theme: store.getRaw('theme') || 'nature',
+    showHolidays: store.get('showHolidays', true),
+    showVacations: store.get('showVacations', true),
+    holidays: store.get('holidays', null) || cloneDefaults().holidays,
+    vacations: store.get('vacations', null) || cloneDefaults().vacations,
+    weekStart: getMonday(new Date(YEAR, 0, 4)),
+    currentDay: new Date(YEAR, 0, 4),
+    habitsMonth: 0,
+    habits: store.get('habits', []),
+    goals: store.get('goals', []),
+    contacts: store.get('contacts', []),
+    contactFilter: 'ALL',
+    marked: new Set(store.get('marked', []))
+  };
+
+  /* ============ HELPERS ============ */
+  function getMonday(date){
+    const d = new Date(date);
+    const day = d.getDay() || 7;
+    d.setDate(d.getDate() - day + 1);
+    d.setHours(0,0,0,0);
+    return d;
+  }
+  function isoWeek(date){
+    const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+    const dayNum = d.getUTCDay() || 7;
+    d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+  }
+  function dateKey(d){
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function esc(s){
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function firstLetter(name){
+    const f = (name || '').trim().charAt(0).toUpperCase();
+    return /[A-Z]/.test(f) ? f : '#';
+  }
+  function formatDate(dk){
+    if (!dk) return '';
+    const parts = dk.split('-');
+    if (parts.length !== 3) return dk;
+    return parts[2] + '/' + parts[1] + '/' + parts[0];
+  }
+
+  function buildHolidayMap(){
+    const m = {};
+    state.holidays.forEach(h => { if (h.date) m[h.date] = h; });
+    return m;
+  }
+  function isVacation(dk){
+    if (!state.showVacations) return false;
+    return state.vacations.some(v => v.start && v.end && dk >= v.start && dk <= v.end);
+  }
+  function getVacationFor(dk){
+    if (!state.showVacations) return null;
+    return state.vacations.find(v => v.start && v.end && dk >= v.start && dk <= v.end);
+  }
+
+  /* ============ BARRE DE TOGGLES + LÉGENDE ============ */
+  function holidayBarHTML(){
+    const hChk = state.showHolidays ? ' checked' : '';
+    const vChk = state.showVacations ? ' checked' : '';
+    return '<div class="holiday-bar">' +
+      '<div class="holiday-toggles">' +
+        '<label class="holiday-toggle">' +
+          '<input type="checkbox" data-holiday-toggle' + hChk + '>' +
+          '<span class="toggle-track"><span class="toggle-thumb"></span></span>' +
+          '<span>Jours fériés</span>' +
+        '</label>' +
+        '<label class="holiday-toggle">' +
+          '<input type="checkbox" data-vacation-toggle' + vChk + '>' +
+          '<span class="toggle-track"><span class="toggle-thumb"></span></span>' +
+          '<span>Vacances scolaires</span>' +
+        '</label>' +
+      '</div>' +
+      '<div class="holiday-legend">' +
+        '<span class="legend-item"><span class="legend-dot legal"></span>Férié</span>' +
+        '<span class="legend-item"><span class="legend-dot observance"></span>Observance</span>' +
+        '<span class="legend-item"><span class="legend-dot vacation"></span>Vacances</span>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ============ CALENDRIER ============ */
+  function calendarHTML(y, m, mini){
+    const holidayMap = buildHolidayMap();
+    const off = (new Date(y, m, 1).getDay() + 6) % 7;
+    const dim = new Date(y, m + 1, 0).getDate();
+    const prev = new Date(y, m, 0).getDate();
+    const total = Math.ceil((off + dim) / 7) * 7;
+    const labels = mini ? DAY_SHORT : DAY_LONG;
+
+    let h = '<div class="cal-head">';
+    labels.forEach(d => h += '<div class="cal-head-cell">' + d + '</div>');
+    h += '</div><div class="cal-grid">';
+
+    for (let i = 0; i < total; i++){
+      const n = i - off + 1;
+      const out = n < 1 || n > dim;
+      const num = n < 1 ? prev + n : n > dim ? n - dim : n;
+
+      if (mini){
+        const dk = !out ? dateKey(new Date(y, m, num)) : '';
+        const isHoliday = dk && state.showHolidays && !!holidayMap[dk];
+        const isVac = dk && isVacation(dk);
+        let cls = 'mday';
+        if (out) cls += ' out';
+        if (isHoliday) cls += ' holiday-mini';
+        if (isVac) cls += ' vacation-mini';
+        h += '<div class="' + cls + '" data-mini-date="' + dk + '">' + num + '</div>';
+      } else if (out){
+        h += '<button class="day out" tabindex="-1" disabled><span class="dnum">' + num + '</span></button>';
+      } else {
+        const dk = dateKey(new Date(y, m, num));
+        const holiday = state.showHolidays ? holidayMap[dk] : null;
+        const isVac = isVacation(dk);
+        let cls = 'day';
+        if (holiday) cls += ' holiday' + (holiday.type === 'observance' ? ' observance' : '');
+        if (isVac) cls += ' vacation';
+        const lbl = holiday ? '<span class="holiday-label">' + esc(holiday.name) + '</span>' : '';
+        h += '<button class="' + cls + '" data-date="' + dk + '"><span class="dnum">' + num + '</span>' + lbl + '</button>';
+      }
+    }
+    return h + '</div>';
+  }
+
+  /* ============ PAGES DES MOIS ============ */
+  function monthPageHTML(m){
+    let goalsHTML = '';
+    for (let i = 0; i < 5; i++){
+      goalsHTML += '<div class="goal">' +
+        '<input type="checkbox" data-key="g' + m + '-' + i + '-c">' +
+        '<input type="text" data-key="g' + m + '-' + i + '-t" placeholder="…">' +
+      '</div>';
+    }
+    return '<header class="section-head">' +
+        '<div><p class="eyebrow">Année 2027</p><h2>' + MONTHS[m] + '</h2></div>' +
+        '<span class="roman">' + ROMAN[m] + '</span>' +
+      '</header>' +
+      holidayBarHTML() +
+      calendarHTML(YEAR, m, false) +
+      '<div class="panels">' +
+        '<div class="card"><h3>Objectifs du mois</h3>' + goalsHTML + '</div>' +
+        '<div class="card"><h3>Notes</h3><textarea data-key="notes-' + m + '" placeholder="Idées, rendez-vous, intentions…"></textarea></div>' +
+      '</div>';
+  }
+
+  function buildMonthPage(m){
+    const sec = document.getElementById('page-m' + m);
+    if (!sec) return;
+    sec.innerHTML = monthPageHTML(m);
+    initFields(sec);
+  }
+
+  function buildYearGrid(){
+    const grid = document.getElementById('year-grid');
+    if (!grid) return;
+    let html = '';
+    MONTHS.forEach((name, m) => {
+      html += '<div class="mini" data-goto="page-m' + m + '" role="button" tabindex="0">' +
+        '<h4>' + name + '</h4><div class="mini-cal">' + calendarHTML(YEAR, m, true) + '</div></div>';
+    });
+    grid.innerHTML = html;
+  }
+
+  function applyMarked(){
+    document.querySelectorAll('.day[data-date]').forEach(el => {
+      el.classList.toggle('marked', state.marked.has(el.dataset.date));
+    });
+  }
+
+  function refreshAllCalendars(){
+    // month pages
+    MONTHS.forEach((name, m) => buildMonthPage(m));
+    // year grid + bar
+    const yBar = document.getElementById('year-holiday-bar');
+    if (yBar) yBar.innerHTML = holidayBarHTML();
+    buildYearGrid();
+    // week + day
+    renderWeek();
+    renderDay();
+    // re-apply marked
+    applyMarked();
+  }
+
+  /* ============ CONSTRUCTION INITIALE ============ */
+  const content = document.getElementById('content');
+  const navMonths = document.getElementById('nav-months');
+
+  MONTHS.forEach((name, m) => {
+    const b = document.createElement('button');
+    b.className = 'tab'; b.dataset.target = 'page-m' + m; b.textContent = name;
+    navMonths.appendChild(b);
+  });
+
+  MONTHS.forEach((name, m) => {
+    const sec = document.createElement('section');
+    sec.className = 'page'; sec.id = 'page-m' + m;
+    sec.innerHTML = monthPageHTML(m);
+    content.appendChild(sec);
+    initFields(sec);
+  });
+
+  document.getElementById('year-holiday-bar').innerHTML = holidayBarHTML();
+  buildYearGrid();
+  applyMarked();
+
+  function initFields(root){
+    root.querySelectorAll('[data-key]').forEach(el => {
+      if (el.dataset.initialized) return;
+      el.dataset.initialized = 'true';
+      const key = 'p2027_' + el.dataset.key;
+      const val = localStorage.getItem(key);
+      if (el.type === 'checkbox'){ if (val === '1') el.checked = true; }
+      else if (val !== null){ el.value = val; }
+      const save = () => {
+        try { localStorage.setItem(key, el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value); } catch(e){}
+      };
+      el.addEventListener('input', save);
+      el.addEventListener('change', save);
+    });
+  }
+  initFields(document);
+
+  /* ============ SEMAINE ============ */
+  function renderWeek(){
+    const start = state.weekStart;
+    const wn = isoWeek(start);
+    const end = new Date(start); end.setDate(end.getDate() + 6);
+    const label = start.getDate() + ' ' + MONTHS[start.getMonth()].toLowerCase() +
+                  ' – ' + end.getDate() + ' ' + MONTHS[end.getMonth()].toLowerCase() + ' ' + end.getFullYear();
+    const holidayMap = buildHolidayMap();
+
+    let html = '<header class="section-head">' +
+        '<div><p class="eyebrow">Semaine ' + String(wn).padStart(2,'0') + '</p><h2>' + label + '</h2></div>' +
+        '<div class="nav-pills"><button class="nav-btn" id="week-prev">←</button><button class="nav-btn" id="week-next">→</button></div>' +
+      '</header>' +
+      holidayBarHTML() +
+      '<div class="week-grid">';
+
+    for (let i = 0; i < 7; i++){
+      const d = new Date(start); d.setDate(d.getDate() + i);
+      const dk = dateKey(d);
+      const holiday = state.showHolidays ? holidayMap[dk] : null;
+      const vac = getVacationFor(dk);
+      let badges = '';
+      if (holiday) badges += '<span class="week-holiday-badge">' + esc(holiday.name) + '</span>';
+      if (vac) badges += '<span class="week-holiday-badge vacation">' + esc(vac.name) + '</span>';
+      html += '<div class="week-col">' +
+        '<div class="week-col-head"><span class="week-day">' + DAY_FULL[i] + '</span>' +
+        '<span class="week-date">' + d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0,4) + '</span>' +
+        badges + '</div>' +
+        '<textarea data-key="wk-' + dk + '" placeholder="Tâches, rendez-vous…"></textarea></div>';
+    }
+    html += '</div>';
+
+    const box = document.getElementById('week-content');
+    box.innerHTML = html;
+    initFields(box);
+    document.getElementById('week-prev').onclick = () => { const d = new Date(state.weekStart); d.setDate(d.getDate() - 7); state.weekStart = d; renderWeek(); };
+    document.getElementById('week-next').onclick = () => { const d = new Date(state.weekStart); d.setDate(d.getDate() + 7); state.weekStart = d; renderWeek(); };
+  }
+
+  /* ============ JOUR ============ */
+  function renderDay(){
+    const d = state.currentDay;
+    const dayName = DAY_FULL[(d.getDay() + 6) % 7];
+    const dk = dateKey(d);
+    const holidayMap = buildHolidayMap();
+    const holiday = state.showHolidays ? holidayMap[dk] : null;
+    const vac = getVacationFor(dk);
+
+    let banners = '';
+    if (holiday) banners += '<div class="day-holiday-banner">🗓️ ' + esc(holiday.name) +
+      (holiday.type === 'observance' ? ' <span style="opacity:.75;font-weight:400;">(observance)</span>' : '') + '</div>';
+    if (vac) banners += '<div class="day-holiday-banner vacation">🏖️ ' + esc(vac.name) + '</div>';
+
+    let html = '<header class="section-head">' +
+        '<div><p class="eyebrow">Jour</p><h2>' + dayName + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()].toLowerCase() + ' ' + d.getFullYear() + '</h2></div>' +
+        '<div class="nav-pills"><button class="nav-btn" id="day-prev">←</button><button class="nav-btn" id="day-next">→</button></div>' +
+      '</header>' +
+      (banners ? '<div class="day-banners">' + banners + '</div>' : '') +
+      holidayBarHTML() +
+      '<div class="card" style="margin-bottom:18px;"><h3>Top 3 priorités</h3><div class="prio-list">' +
+        '<input type="text" data-key="prio-' + dk + '-1" placeholder="1.">' +
+        '<input type="text" data-key="prio-' + dk + '-2" placeholder="2.">' +
+        '<input type="text" data-key="prio-' + dk + '-3" placeholder="3.">' +
+      '</div></div><div class="day-grid"><div class="card"><h3>Planning</h3>';
+
+    for (let h = 6; h <= 22; h++){
+      const hStr = String(h).padStart(2, '0') + ':00';
+      html += '<div class="hour-row"><span class="hour-label">' + hStr + '</span>' +
+        '<input type="text" data-key="day-' + dk + '-' + h + '"></div>';
+    }
+    html += '</div><div class="card"><h3>Notes</h3>' +
+      '<textarea data-key="day-' + dk + '-notes" style="min-height:260px;" placeholder="Notes, ressenti, idées…"></textarea></div></div>';
+
+    const box = document.getElementById('day-content');
+    box.innerHTML = html;
+    initFields(box);
+    document.getElementById('day-prev').onclick = () => { const x = new Date(state.currentDay); x.setDate(x.getDate() - 1); state.currentDay = x; renderDay(); };
+    document.getElementById('day-next').onclick = () => { const x = new Date(state.currentDay); x.setDate(x.getDate() + 1); state.currentDay = x; renderDay(); };
+  }
+
+  /* ============ HABITUDES ============ */
+  function renderHabits(){
+    const m = state.habitsMonth;
+    const dim = new Date(YEAR, m + 1, 0).getDate();
+    document.getElementById('hab-month-label').textContent = MONTHS[m] + ' ' + YEAR;
+    let html = '';
+    if (state.habits.length === 0){
+      html = '<p class="empty">Aucune habitude suivie. Ajoutez-en une ci-dessous.</p>';
+    } else {
+      html = '<div class="habits-table"><div class="habit-head"><div></div>';
+      for (let d = 1; d <= dim; d++) html += '<div class="habit-day-head">' + d + '</div>';
+      html += '<div></div></div>';
+      state.habits.forEach(h => {
+        html += '<div class="habit-row"><input class="habit-name" value="' + esc(h.name) + '" data-habit-id="' + h.id + '">';
+        for (let d = 1; d <= dim; d++){
+          const dk = YEAR + '-' + String(m+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+          const checked = h.checks[dk] ? 'checked' : '';
+          html += '<label class="habit-check"><input type="checkbox" data-habit-id="' + h.id + '" data-date="' + dk + '" ' + checked + '><span></span></label>';
+        }
+        html += '<button class="habit-del" data-habit-id="' + h.id + '">×</button></div>';
+      });
+      html += '</div>';
+    }
+    document.getElementById('habits-list').innerHTML = html;
+    document.querySelectorAll('#habits-list input[type="checkbox"]').forEach(cb => {
+      cb.onchange = () => {
+        const h = state.habits.find(x => x.id === cb.dataset.habitId); if (!h) return;
+        if (cb.checked) h.checks[cb.dataset.date] = true; else delete h.checks[cb.dataset.date];
+        store.set('habits', state.habits);
+      };
+    });
+    document.querySelectorAll('#habits-list .habit-name').forEach(inp => {
+      inp.oninput = () => {
+        const h = state.habits.find(x => x.id === inp.dataset.habitId); if (!h) return;
+        h.name = inp.value; store.set('habits', state.habits);
+      };
+    });
+    document.querySelectorAll('#habits-list .habit-del').forEach(btn => {
+      btn.onclick = () => {
+        state.habits = state.habits.filter(x => x.id !== btn.dataset.habitId);
+        store.set('habits', state.habits); renderHabits();
+      };
+    });
+  }
+  document.getElementById('hab-prev').onclick = () => { state.habitsMonth = (state.habitsMonth + 11) % 12; renderHabits(); };
+  document.getElementById('hab-next').onclick = () => { state.habitsMonth = (state.habitsMonth + 1) % 12; renderHabits(); };
+  document.getElementById('add-habit').onclick = () => {
+    state.habits.push({ id: 'h' + Date.now(), name: 'Nouvelle habitude', checks: {} });
+    store.set('habits', state.habits); renderHabits();
+  };
+
+  /* ============ OBJECTIFS ============ */
+  function renderGoals(){
+    const box = document.getElementById('goals-list');
+    if (state.goals.length === 0){
+      box.innerHTML = '<p class="empty">Aucun objectif pour l\'instant. Ajoutez-en un ci-dessous.</p>';
+      return;
+    }
+    let html = '';
+    state.goals.forEach(g => {
+      const opts = CATEGORIES.map(c => '<option value="' + c + '"' + (g.category === c ? ' selected' : '') + '>' + c + '</option>').join('');
+      html += '<div class="goal-item">' +
+        '<input type="checkbox" data-goal-id="' + g.id + '"' + (g.done ? ' checked' : '') + '>' +
+        '<input type="text" value="' + esc(g.text) + '" data-goal-id="' + g.id + '" placeholder="Décrivez votre objectif…">' +
+        '<select data-goal-id="' + g.id + '">' + opts + '</select>' +
+        '<button class="goal-del" data-goal-id="' + g.id + '">×</button></div>';
+    });
+    box.innerHTML = html;
+    box.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.onchange = () => { const g = state.goals.find(x => x.id === cb.dataset.goalId); if (!g) return; g.done = cb.checked; store.set('goals', state.goals); };
+    });
+    box.querySelectorAll('input[type="text"]').forEach(inp => {
+      inp.oninput = () => { const g = state.goals.find(x => x.id === inp.dataset.goalId); if (!g) return; g.text = inp.value; store.set('goals', state.goals); };
+    });
+    box.querySelectorAll('select').forEach(sel => {
+      sel.onchange = () => { const g = state.goals.find(x => x.id === sel.dataset.goalId); if (!g) return; g.category = sel.value; store.set('goals', state.goals); };
+    });
+    box.querySelectorAll('.goal-del').forEach(btn => {
+      btn.onclick = () => { state.goals = state.goals.filter(x => x.id !== btn.dataset.goalId); store.set('goals', state.goals); renderGoals(); };
+    });
+  }
+  document.getElementById('add-goal').onclick = () => {
+    state.goals.push({ id: 'g' + Date.now(), text: '', category: 'Personnel', done: false });
+    store.set('goals', state.goals); renderGoals();
+  };
+
+  /* ============ CONTACTS ============ */
+  function renderAlphaTabs(){
+    const available = new Set();
+    state.contacts.forEach(c => available.add(firstLetter(c.name)));
+    const filter = state.contactFilter;
+    let html = '<button class="alpha-tab' + (filter === 'ALL' ? ' active' : '') + '" data-letter="ALL">Tous</button>';
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(L => {
+      const cls = 'alpha-tab' + (filter === L ? ' active' : '') + (!available.has(L) ? ' empty' : '');
+      html += '<button class="' + cls + '" data-letter="' + L + '">' + L + '</button>';
+    });
+    html += '<button class="alpha-tab' + (filter === '#' ? ' active' : '') + (!available.has('#') ? ' empty' : '') + '" data-letter="#">#</button>';
+    document.getElementById('alpha-tabs').innerHTML = html;
+  }
+
+  function renderContactList(){
+    const search = (document.getElementById('contact-search').value || '').toLowerCase().trim();
+    const filter = state.contactFilter;
+    let list = state.contacts.slice();
+    if (search){
+      list = list.filter(c =>
+        (c.name || '').toLowerCase().includes(search) ||
+        (c.phone || '').toLowerCase().includes(search) ||
+        (c.email || '').toLowerCase().includes(search) ||
+        (c.category || '').toLowerCase().includes(search) ||
+        (c.notes || '').toLowerCase().includes(search));
+    } else if (filter !== 'ALL'){
+      list = list.filter(c => firstLetter(c.name) === filter);
+    }
+    list.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'fr'));
+    const box = document.getElementById('contacts-list');
+    if (list.length === 0){
+      box.innerHTML = '<p class="empty">' +
+        (state.contacts.length === 0 ? 'Aucun contact pour l\'instant. Ajoutez-en un ci-dessus.' :
+         search ? 'Aucun résultat pour « ' + esc(search) + ' ».' :
+         'Aucun contact dans cette section.') + '</p>';
+      return;
+    }
+    let html = '';
+    list.forEach(c => {
+      const opts = CATEGORIES.map(cat => '<option value="' + cat + '"' + (c.category === cat ? ' selected' : '') + '>' + cat + '</option>').join('');
+      html += '<div class="contact-card" data-contact-id="' + c.id + '">' +
+        '<button class="contact-del" data-contact-id="' + c.id + '" title="Supprimer">×</button>' +
+        '<input class="contact-name" data-field="name" data-contact-id="' + c.id + '" value="' + esc(c.name) + '" placeholder="Nom complet">' +
+        '<div class="contact-grid">' +
+          '<div class="contact-field"><label>Téléphone</label><input type="tel" data-field="phone" data-contact-id="' + c.id + '" value="' + esc(c.phone) + '" placeholder="+596 6 12 34 56 78"></div>' +
+          '<div class="contact-field"><label>Email</label><input type="email" data-field="email" data-contact-id="' + c.id + '" value="' + esc(c.email) + '" placeholder="nom@exemple.com"></div>' +
+          '<div class="contact-field full"><label>Adresse</label><input type="text" data-field="address" data-contact-id="' + c.id + '" value="' + esc(c.address) + '" placeholder="Rue, ville, code postal"></div>' +
+          '<div class="contact-field"><label>Catégorie</label><select data-field="category" data-contact-id="' + c.id + '">' + opts + '</select></div>' +
+          '<div class="contact-field full"><label>Notes</label><textarea data-field="notes" data-contact-id="' + c.id + '" placeholder="Anniversaire, contexte, détails…">' + esc(c.notes) + '</textarea></div>' +
+        '</div></div>';
+    });
+    box.innerHTML = html;
+    box.querySelectorAll('[data-field]').forEach(el => {
+      const save = () => {
+        const c = state.contacts.find(x => x.id === el.dataset.contactId); if (!c) return;
+        c[el.dataset.field] = el.value;
+        store.set('contacts', state.contacts);
+      };
+      el.addEventListener('input', save);
+      el.addEventListener('change', save);
+      if (el.dataset.field === 'name') el.addEventListener('blur', renderAlphaTabs);
+    });
+    box.querySelectorAll('.contact-del').forEach(btn => {
+      btn.onclick = () => {
+        if (!confirm('Supprimer ce contact ?')) return;
+        state.contacts = state.contacts.filter(x => x.id !== btn.dataset.contactId);
+        store.set('contacts', state.contacts);
+        renderAlphaTabs(); renderContactList();
+      };
+    });
+  }
+  function renderContacts(){ renderAlphaTabs(); renderContactList(); }
+
+  document.getElementById('add-contact').onclick = () => {
+    state.contacts.push({ id: 'c' + Date.now(), name: '', phone: '', email: '', address: '', category: 'Personnel', notes: '' });
+    store.set('contacts', state.contacts);
+    state.contactFilter = 'ALL';
+    document.getElementById('contact-search').value = '';
+    renderContacts();
+    const cards = document.querySelectorAll('.contact-card');
+    if (cards.length) cards[cards.length - 1].querySelector('.contact-name').focus();
+  };
+
+  document.getElementById('contact-search').addEventListener('input', () => {
+    renderContactList();
+  });
+
+  /* ============ CALENDRIER : ÉDITEURS ============ */
+  function renderHolidaysEditor(){
+    const box = document.getElementById('holidays-editor');
+    const sorted = state.holidays.slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    if (sorted.length === 0){
+      box.innerHTML = '<p class="empty">Aucun jour férié configuré.</p>';
+      return;
+    }
+    let html = '';
+    sorted.forEach(h => {
+      html += '<div class="cal-edit-row">' +
+        '<input type="date" value="' + esc(h.date) + '" data-h-date="' + h.id + '">' +
+        '<input type="text" value="' + esc(h.name) + '" data-h-name="' + h.id + '" placeholder="Nom du jour férié">' +
+        '<select data-h-type="' + h.id + '">' +
+          '<option value="legal"' + (h.type === 'legal' ? ' selected' : '') + '>Férié légal</option>' +
+          '<option value="observance"' + (h.type === 'observance' ? ' selected' : '') + '>Observance</option>' +
+        '</select>' +
+        '<button class="cal-del" data-h-del="' + h.id + '" title="Supprimer">×</button>' +
+      '</div>';
+    });
+    box.innerHTML = html;
+
+    box.querySelectorAll('[data-h-date]').forEach(inp => {
+      inp.onchange = () => {
+        const h = state.holidays.find(x => x.id === inp.dataset.hDate); if (!h) return;
+        h.date = inp.value;
+        saveAndRefresh();
+      };
+    });
+    box.querySelectorAll('[data-h-name]').forEach(inp => {
+      inp.oninput = () => {
+        const h = state.holidays.find(x => x.id === inp.dataset.hName); if (!h) return;
+        h.name = inp.value;
+        saveAndRefresh(false);
+      };
+    });
+    box.querySelectorAll('[data-h-type]').forEach(sel => {
+      sel.onchange = () => {
+        const h = state.holidays.find(x => x.id === sel.dataset.hType); if (!h) return;
+        h.type = sel.value;
+        saveAndRefresh();
+      };
+    });
+    box.querySelectorAll('[data-h-del]').forEach(btn => {
+      btn.onclick = () => {
+        if (!confirm('Supprimer ce jour férié ?')) return;
+        state.holidays = state.holidays.filter(x => x.id !== btn.dataset.hDel);
+        saveAndRefresh();
+        renderHolidaysEditor();
+      };
+    });
+  }
+
+  function renderVacationsEditor(){
+    const box = document.getElementById('vacations-editor');
+    const sorted = state.vacations.slice().sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+    if (sorted.length === 0){
+      box.innerHTML = '<p class="empty">Aucune période de vacances configurée.</p>';
+      return;
+    }
+    let html = '';
+    sorted.forEach(v => {
+      html += '<div class="cal-edit-row vac-row">' +
+        '<input type="text" value="' + esc(v.name) + '" data-v-name="' + v.id + '" placeholder="Nom des vacances">' +
+        '<input type="date" value="' + esc(v.start) + '" data-v-start="' + v.id + '">' +
+        '<input type="date" value="' + esc(v.end) + '" data-v-end="' + v.id + '">' +
+        '<button class="cal-del" data-v-del="' + v.id + '" title="Supprimer">×</button>' +
+      '</div>';
+    });
+    box.innerHTML = html;
+
+    box.querySelectorAll('[data-v-name]').forEach(inp => {
+      inp.oninput = () => {
+        const v = state.vacations.find(x => x.id === inp.dataset.vName); if (!v) return;
+        v.name = inp.value;
+        saveAndRefresh(false);
+      };
+    });
+    box.querySelectorAll('[data-v-start]').forEach(inp => {
+      inp.onchange = () => {
+        const v = state.vacations.find(x => x.id === inp.dataset.vStart); if (!v) return;
+        v.start = inp.value;
+        saveAndRefresh();
+      };
+    });
+    box.querySelectorAll('[data-v-end]').forEach(inp => {
+      inp.onchange = () => {
+        const v = state.vacations.find(x => x.id === inp.dataset.vEnd); if (!v) return;
+        v.end = inp.value;
+        saveAndRefresh();
+      };
+    });
+    box.querySelectorAll('[data-v-del]').forEach(btn => {
+      btn.onclick = () => {
+        if (!confirm('Supprimer cette période de vacances ?')) return;
+        state.vacations = state.vacations.filter(x => x.id !== btn.dataset.vDel);
+        saveAndRefresh();
+        renderVacationsEditor();
+      };
+    });
+  }
+
+  function saveAndRefresh(rerenderCalendars){
+    store.set('holidays', state.holidays);
+    store.set('vacations', state.vacations);
+    if (rerenderCalendars !== false){
+      refreshAllCalendars();
+    } else {
+      // pour les changements de nom uniquement : pas besoin de reconstruire les calendriers
+      // mais les tooltips des jours et la recherche changent
+      // un update léger suffit
+      applyCalendarVisibility();
+    }
+  }
+
+  /* Mise à jour légère sans reconstruire les calendriers */
+  function applyCalendarVisibility(){
+    const holidayMap = buildHolidayMap();
+    document.querySelectorAll('.day[data-date]').forEach(btn => {
+      const dk = btn.dataset.date;
+      const h = state.showHolidays ? holidayMap[dk] : null;
+      const v = isVacation(dk);
+      btn.classList.toggle('holiday', !!h);
+      btn.classList.toggle('observance', !!h && h.type === 'observance');
+      btn.classList.toggle('vacation', v);
+      let lbl = btn.querySelector('.holiday-label');
+      if (h){
+        if (!lbl){ lbl = document.createElement('span'); lbl.className = 'holiday-label'; btn.appendChild(lbl); }
+        lbl.textContent = h.name;
+      } else if (lbl){ lbl.remove(); }
+    });
+    document.querySelectorAll('.mday[data-mini-date]').forEach(el => {
+      const dk = el.dataset.miniDate;
+      el.classList.toggle('holiday-mini', state.showHolidays && !!holidayMap[dk]);
+      el.classList.toggle('vacation-mini', !!dk && isVacation(dk));
+    });
+    document.querySelectorAll('[data-holiday-toggle]').forEach(cb => cb.checked = state.showHolidays);
+    document.querySelectorAll('[data-vacation-toggle]').forEach(cb => cb.checked = state.showVacations);
+  }
+
+  document.getElementById('add-holiday-btn').onclick = () => {
+    state.holidays.push({ id: 'h' + Date.now(), date: '2027-01-01', name: 'Nouveau jour férié', type: 'legal' });
+    saveAndRefresh();
+    renderHolidaysEditor();
+    // focus the name field of the newly added row (last in sorted order = wherever it lands)
+    setTimeout(() => {
+      const inp = document.querySelector('#holidays-editor [data-h-name="' + state.holidays[state.holidays.length-1].id + '"]');
+      if (inp){ inp.focus(); inp.select(); }
+    }, 50);
+  };
+
+  document.getElementById('add-vacation-btn').onclick = () => {
+    const id = 'v' + Date.now();
+    state.vacations.push({ id, name: 'Nouvelle période de vacances', start: '2027-01-01', end: '2027-01-08' });
+    saveAndRefresh();
+    renderVacationsEditor();
+    setTimeout(() => {
+      const inp = document.querySelector('#vacations-editor [data-v-name="' + id + '"]');
+      if (inp){ inp.focus(); inp.select(); }
+    }, 50);
+  };
+
+  document.getElementById('reset-calendar-btn').onclick = () => {
+    if (!confirm('Réinitialiser les jours fériés et les vacances aux valeurs par défaut ? Vos modifications seront perdues.')) return;
+    const d = cloneDefaults();
+    state.holidays = d.holidays;
+    state.vacations = d.vacations;
+    saveAndRefresh();
+    renderHolidaysEditor();
+    renderVacationsEditor();
+  };
+
+  /* ============ RECHERCHE GLOBALE ============ */
+  function previewAround(text, q){
+    if (!text) return '';
+    const idx = text.toLowerCase().indexOf(q);
+    if (idx === -1) return text.slice(0, 100);
+    const start = Math.max(0, idx - 40);
+    const end = Math.min(text.length, idx + q.length + 60);
+    return (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+  }
+  function highlight(text, q){
+    if (!text) return '';
+    const escaped = esc(text);
+    const qEsc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return escaped.replace(new RegExp('(' + qEsc + ')', 'gi'), '<mark>$1</mark>');
+  }
+
+  const SKIP_KEYS = new Set([
+    'p2027_holidays', 'p2027_vacations',
+    'p2027_showHolidays', 'p2027_showVacations',
+    'p2027_theme'
+  ]);
+
+  function performSearch(rawQuery){
+    const q = rawQuery.toLowerCase().trim();
+    const results = [];
+    if (!q) return results;
+
+    state.contacts.forEach(c => {
+      const hay = [c.name, c.phone, c.email, c.address, c.category, c.notes].join(' ').toLowerCase();
+      if (hay.includes(q)){
+        results.push({ type:'Contact', title:c.name||'(sans nom)',
+          preview:[c.phone,c.email,c.notes].filter(Boolean).join(' • '),
+          goto:'page-contacts', contactId:c.id });
+      }
+    });
+    state.goals.forEach(g => {
+      if (((g.text || '') + ' ' + (g.category || '')).toLowerCase().includes(q)){
+        results.push({ type:'Objectif', title:g.text||'(sans texte)',
+          preview:g.category + (g.done ? ' • Terminé' : ''), goto:'page-goals' });
+      }
+    });
+    state.habits.forEach(h => {
+      if ((h.name || '').toLowerCase().includes(q)){
+        results.push({ type:'Habitude', title:h.name, preview:'Suivi mensuel', goto:'page-habits' });
+      }
+    });
+
+    // Jours fériés
+    state.holidays.forEach(h => {
+      if (!h.date) return;
+      if ((h.name || '').toLowerCase().includes(q)){
+        const m = parseInt(h.date.slice(5, 7)) - 1;
+        if (m >= 0 && m < 12){
+          results.push({ type:'Jour férié', title:h.name, preview:formatDate(h.date), goto:'page-m' + m });
+        }
+      }
+    });
+
+    // Vacances
+    state.vacations.forEach(v => {
+      if ((v.name || '').toLowerCase().includes(q)){
+        results.push({ type:'Vacances', title:v.name,
+          preview:formatDate(v.start) + ' → ' + formatDate(v.end),
+          goto:'page-calendar' });
+      }
+    });
+
+    for (let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith('p2027_') || SKIP_KEYS.has(k)) continue;
+      const v = localStorage.getItem(k) || '';
+      if (!v || !v.toLowerCase().includes(q)) continue;
+      const shortK = k.replace('p2027_', '');
+      let entry = null;
+      if (shortK === 'free-notes') entry = { type:'Notes', title:'Notes libres', goto:'page-notes' };
+      else if (shortK === 'focus-2027') entry = { type:'Intention', title:'Intention 2027', goto:'page-cover' };
+      else if (/^notes-\d+$/.test(shortK)){
+        const m = parseInt(shortK.replace('notes-', ''));
+        entry = { type:'Mois', title:MONTHS[m] + ' — Notes', goto:'page-m' + m };
+      } else if (/^g\d+-\d+-t$/.test(shortK)){
+        const m = parseInt(shortK.split('-')[0].slice(1));
+        entry = { type:'Mois', title:MONTHS[m] + ' — Objectif', goto:'page-m' + m };
+      } else if (shortK.startsWith('wk-')){
+        entry = { type:'Semaine', title:'Semaine du ' + shortK.replace('wk-', ''), goto:'page-week', weekOf:shortK.replace('wk-', '') };
+      } else if (shortK.startsWith('day-') && shortK.endsWith('-notes')){
+        entry = { type:'Jour', title:'Jour ' + shortK.replace('day-', '').replace('-notes', '') + ' — Notes', goto:'page-day', dayOf:shortK.replace('day-', '').replace('-notes', '') };
+      } else if (shortK.startsWith('prio-')){
+        entry = { type:'Jour', title:'Jour ' + shortK.replace('prio-', '').replace(/-\d$/, '') + ' — Priorité', goto:'page-day', dayOf:shortK.replace('prio-', '').replace(/-\d$/, '') };
+      }
+      if (entry){ entry.preview = previewAround(v, q); results.push(entry); }
+    }
+    return results;
+  }
+
+  function renderSearchResults(query){
+    const box = document.getElementById('search-results');
+    if (!query.trim()){
+      box.innerHTML = '<p class="search-hint">Tapez un mot-clé pour chercher dans tout le planner.</p>';
+      return;
+    }
+    const results = performSearch(query);
+    if (results.length === 0){
+      box.innerHTML = '<p class="search-hint">Aucun résultat pour « ' + esc(query) + ' ».</p>';
+      return;
+    }
+    let html = '<p class="search-count">' + results.length + ' résultat' + (results.length > 1 ? 's' : '') + '</p>';
+    html += results.map(r => {
+      const attrs = ' data-goto="' + r.goto + '"' +
+        (r.weekOf ? ' data-week-of="' + r.weekOf + '"' : '') +
+        (r.dayOf ? ' data-day-of="' + r.dayOf + '"' : '') +
+        (r.contactId ? ' data-contact-id="' + r.contactId + '"' : '');
+      return '<div class="search-result"' + attrs + '>' +
+        '<span class="sr-type">' + r.type + '</span>' +
+        '<div class="sr-title">' + highlight(r.title, query) + '</div>' +
+        '<div class="sr-preview">' + highlight(r.preview, query) + '</div>' +
+      '</div>';
+    }).join('');
+    box.innerHTML = html;
+  }
+
+  document.getElementById('global-search').addEventListener('input', e => {
+    renderSearchResults(e.target.value);
+  });
+  document.getElementById('global-search').addEventListener('keydown', e => {
+    if (e.key === 'Escape'){ e.target.value = ''; renderSearchResults(''); }
+  });
+
+  /* ============ EXPORT PDF SÉLECTIF ============ */
+  const PDF_SECTIONS = [
+    { id:'page-cover', label:'Couverture', checked:true },
+    { id:'page-year', label:'Vue annuelle', checked:true }
+  ].concat(MONTHS.map((name, i) => ({ id:'page-m' + i, label:name, checked:false })))
+   .concat([
+    { id:'page-week',     label:'Semaine',          checked:false },
+    { id:'page-day',      label:'Jour',             checked:false },
+    { id:'page-habits',   label:'Habitudes',        checked:false },
+    { id:'page-goals',    label:'Objectifs',        checked:true },
+    { id:'page-contacts', label:'Contacts',         checked:true },
+    { id:'page-notes',    label:'Notes libres',     checked:true },
+    { id:'page-calendar', label:'Calendrier (fériés & vacances)', checked:false }
+   ]);
+
+  function renderPdfSections(){
+    const box = document.getElementById('pdf-sections');
+    box.innerHTML = PDF_SECTIONS.map((s, i) =>
+      '<label class="pdf-check"><input type="checkbox" data-idx="' + i + '"' + (s.checked ? ' checked' : '') + '><span>' + s.label + '</span></label>'
+    ).join('');
+    box.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.onchange = () => { PDF_SECTIONS[parseInt(cb.dataset.idx)].checked = cb.checked; };
+    });
+  }
+
+  function cleanupPrint(){
+    document.querySelectorAll('.page.print-include').forEach(p => {
+      p.classList.remove('print-include');
+      p.style.pageBreakAfter = '';
+    });
+  }
+  window.addEventListener('afterprint', cleanupPrint);
+
+  document.getElementById('pdf-generate').onclick = () => {
+    const selected = PDF_SECTIONS.filter(s => s.checked);
+    if (selected.length === 0){ alert('Sélectionnez au moins une section.'); return; }
+    const pages = selected.map(s => document.getElementById(s.id)).filter(Boolean);
+    pages.forEach((p, i) => {
+      p.classList.add('print-include');
+      p.style.pageBreakAfter = (i === pages.length - 1) ? 'auto' : 'always';
+    });
+    setTimeout(() => {
+      window.print();
+      setTimeout(cleanupPrint, 300);
+    }, 60);
+  };
+
+  document.getElementById('pdf-select-all').onclick = () => { PDF_SECTIONS.forEach(s => s.checked = true); renderPdfSections(); };
+  document.getElementById('pdf-select-none').onclick = () => { PDF_SECTIONS.forEach(s => s.checked = false); renderPdfSections(); };
+
+  /* ============ DONNÉES ============ */
+  function renderStats(){
+    const el = document.getElementById('data-stats');
+    if (!el) return;
+    let chars = 0;
+    for (let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if (k && k.startsWith('p2027_') && k.includes('notes')){
+        chars += (localStorage.getItem(k) || '').length;
+      }
+    }
+    const items = [
+      [state.contacts.length, 'Contacts'],
+      [state.habits.length, 'Habitudes'],
+      [state.goals.length, 'Objectifs'],
+      [state.marked.size, 'Jours marqués'],
+      [state.holidays.length, 'Jours fériés'],
+      [state.vacations.length, 'Vacances'],
+      [chars, 'Caractères notes']
+    ];
+    el.innerHTML = items.map(([n, l]) =>
+      '<div class="stat"><div class="stat-num">' + n + '</div><div class="stat-lbl">' + l + '</div></div>'
+    ).join('');
+  }
+
+  document.getElementById('export-btn').onclick = () => {
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if (k && k.startsWith('p2027_')) data[k] = localStorage.getItem(k);
+    }
+    data['_meta'] = { exported: new Date().toISOString(), app: 'Planner 2027', version: 4 };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'planner-2027-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  document.getElementById('import-btn').onclick = () => { document.getElementById('import-input').click(); };
+
+  document.getElementById('import-input').onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (!confirm('Importer ce fichier va remplacer toutes vos données actuelles. Continuer ?')){
+      e.target.value = ''; return;
+    }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        let count = 0;
+        Object.keys(data).forEach(k => {
+          if (k.startsWith('p2027_')){ localStorage.setItem(k, data[k]); count++; }
+        });
+        alert(count + ' éléments restaurés. La page va se recharger.');
+        location.reload();
+      } catch(err){ alert('Fichier invalide : ' + err.message); }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+
+  /* ============ NAVIGATION ============ */
+  function showPage(id){
+    if (!document.getElementById(id)) return;
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id));
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.target === id));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (id === 'page-data') renderStats();
+    if (id === 'page-contacts') renderContacts();
+    if (id === 'page-calendar'){ renderHolidaysEditor(); renderVacationsEditor(); }
+    if (id === 'page-search') setTimeout(() => document.getElementById('global-search').focus(), 120);
+  }
+
+  /* ============ CLICS DÉLÉGUÉS ============ */
+  document.addEventListener('click', e => {
+    const sr = e.target.closest('.search-result');
+    if (sr){
+      if (sr.dataset.weekOf){
+        const d = new Date(sr.dataset.weekOf + 'T00:00:00');
+        if (!isNaN(d)){ state.weekStart = getMonday(d); renderWeek(); }
+        showPage('page-week'); return;
+      }
+      if (sr.dataset.dayOf){
+        const d = new Date(sr.dataset.dayOf + 'T00:00:00');
+        if (!isNaN(d)){ state.currentDay = d; renderDay(); }
+        showPage('page-day'); return;
+      }
+      if (sr.dataset.contactId){
+        showPage('page-contacts');
+        state.contactFilter = 'ALL';
+        document.getElementById('contact-search').value = '';
+        renderContacts();
+        setTimeout(() => {
+          const card = document.querySelector('.contact-card[data-contact-id="' + sr.dataset.contactId + '"]');
+          if (card){
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.style.outline = '2px solid var(--accent)';
+            card.style.outlineOffset = '2px';
+            setTimeout(() => { card.style.outline = ''; card.style.outlineOffset = ''; }, 1800);
+          }
+        }, 120);
+        return;
+      }
+      showPage(sr.dataset.goto);
+      return;
+    }
+
+    const day = e.target.closest('.day[data-date]');
+    if (day){
+      const dk = day.dataset.date;
+      if (state.marked.has(dk)){ state.marked.delete(dk); day.classList.remove('marked'); }
+      else { state.marked.add(dk); day.classList.add('marked'); }
+      store.set('marked', Array.from(state.marked));
+      return;
+    }
+
+    const alpha = e.target.closest('.alpha-tab');
+    if (alpha){ state.contactFilter = alpha.dataset.letter; renderContacts(); return; }
+
+    const goto = e.target.closest('[data-goto]');
+    if (goto){ showPage(goto.dataset.goto); return; }
+
+    const tab = e.target.closest('.tab');
+    if (tab){ showPage(tab.dataset.target); return; }
+
+    const themeBtn = e.target.closest('.theme-dot');
+    if (themeBtn){
+      state.theme = themeBtn.dataset.theme;
+      document.documentElement.dataset.theme = state.theme;
+      store.setRaw('theme', state.theme);
+      document.querySelectorAll('.theme-dot').forEach(b => b.classList.toggle('active', b === themeBtn));
+    }
+  });
+
+  /* Changements : toggles jours fériés / vacances */
+  document.addEventListener('change', e => {
+    if (e.target.matches('[data-holiday-toggle]')){
+      state.showHolidays = e.target.checked;
+      store.set('showHolidays', state.showHolidays);
+      refreshAllCalendars();
+    }
+    if (e.target.matches('[data-vacation-toggle]')){
+      state.showVacations = e.target.checked;
+      store.set('showVacations', state.showVacations);
+      refreshAllCalendars();
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const mini = e.target.closest('.mini[data-goto]');
+    if (mini){ e.preventDefault(); showPage(mini.dataset.goto); }
+  });
+
+  /* ============ INIT ============ */
+  document.documentElement.dataset.theme = state.theme;
+  const activeThemeBtn = document.querySelector('.theme-dot[data-theme="' + state.theme + '"]');
+  if (activeThemeBtn) document.querySelectorAll('.theme-dot').forEach(b => b.classList.toggle('active', b === activeThemeBtn));
+
+  renderWeek();
+  renderDay();
+  renderHabits();
+  renderGoals();
+  renderContacts();
+  renderStats();
+  renderPdfSections();
+  renderHolidaysEditor();
+  renderVacationsEditor();
+
+})();
+</script>
+<script>
+/* ============ ENREGISTREMENT SERVICE WORKER ============ */
+(function initOffline(){
+
+  const supportsSW = 'serviceWorker' in navigator;
+  const isHttps = location.protocol === 'https:' ||
+                  location.hostname === 'localhost' ||
+                  location.hostname === '127.0.0.1';
+
+  if (!supportsSW || !isHttps){
+    console.log('[Offline] Service Worker non disponible (HTTPS requis).');
+    return;
+  }
+
+  // --- Enregistrement ---
+  let swRegistration = null;
+
+  navigator.serviceWorker.register('sw.js', { scope: './' })
+    .then(reg => {
+      swRegistration = reg;
+      console.log('[Offline] Service Worker enregistré :', reg.scope);
+
+      // Détection d'une mise à jour en attente
+      reg.addEventListener('updatefound', () => {
+        const newWorker = reg.installing;
+        if (!newWorker) return;
+        newWorker.addEventListener('statechange', () => {
+          if (newWorker.state === 'installed' && navigator.serviceWorker.controller){
+            showUpdateBanner();
+          }
+        });
+      });
+
+      // Vérifier les mises à jour toutes les heures
+      setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+    })
+    .catch(err => console.warn('[Offline] Échec enregistrement SW :', err));
+
+  // --- Bannière mise à jour ---
+  window.__reloadApp = function(){
+    if (swRegistration && swRegistration.waiting){
+      swRegistration.waiting.postMessage('SKIP_WAITING');
+    }
+    window.location.reload();
+  };
+
+  function showUpdateBanner(){
+    const b = document.getElementById('update-banner');
+    if (b) b.classList.add('visible');
+  }
+
+  // Recharger quand le nouveau SW prend la main
+  if (navigator.serviceWorker.controller){
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!window.__reloading){
+        window.__reloading = true;
+        window.location.reload();
+      }
+    });
+  }
+
+  // --- Indicateur hors ligne ---
+  const badge = document.getElementById('offline-badge');
+
+  function updateOnlineStatus(){
+    if (!badge) return;
+    if (navigator.onLine){
+      badge.classList.remove('visible');
+    } else {
+      badge.classList.add('visible');
+    }
+  }
+
+  window.addEventListener('online', updateOnlineStatus);
+  window.addEventListener('offline', updateOnlineStatus);
+  updateOnlineStatus();
+
+  // --- Installation PWA ---
+  const installBanner = document.getElementById('install-banner');
+  const installBtn = document.getElementById('install-btn');
+  const iosHint = document.getElementById('ios-install-hint');
+  let deferredPrompt = null;
+
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+                       window.navigator.standalone === true;
+  const dismissed = localStorage.getItem('p2027_install_dismissed');
+
+  // Chrome / Edge / Android : beforeinstallprompt
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (!isStandalone && !dismissed){
+      installBtn.style.display = 'block';
+      iosHint.style.display = 'none';
+      setTimeout(() => installBanner.classList.add('visible'), 3000);
+    }
+  });
+
+  // iOS : pas d'event, on affiche un hint manuel
+  if (isIOS && !isStandalone && !dismissed){
+    installBtn.style.display = 'none';
+    iosHint.style.display = 'block';
+    setTimeout(() => installBanner.classList.add('visible'), 3500);
+  }
+
+  installBtn && installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted'){
+      installBanner.classList.remove('visible');
+    }
+    deferredPrompt = null;
+  });
+
+  window.__dismissInstall = function(){
+    installBanner.classList.remove('visible');
+    localStorage.setItem('p2027_install_dismissed', '1');
+  };
+
+  // Détecter quand l'app est installée
+  window.addEventListener('appinstalled', () => {
+    installBanner.classList.remove('visible');
+    console.log('[PWA] Application installée');
+  });
+
+})();
+</script>
+</body>
+</html>
