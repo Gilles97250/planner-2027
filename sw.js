@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'planner-2027-v5';
+const CACHE_VERSION = 'planner-2027-v6';
 const HTML_CACHE = CACHE_VERSION + '-html';
 const ASSETS_CACHE = CACHE_VERSION + '-assets';
 
